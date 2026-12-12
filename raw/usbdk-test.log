@@ -1,0 +1,75 @@
+usbdk=True set_option rc=0
+usbdk=False set_option rc=-2
+[usbdk] 1 device(s), target hits=0
+waiting... 0s
+[usbdk] 1 device(s), target hits=0
+[usbdk] 1 device(s), target hits=0
+[usbdk] 1 device(s), target hits=0
+[usbdk] 1 device(s), target hits=0
+[usbdk] 1 device(s), target hits=0
+waiting... 5s
+[usbdk] 1 device(s), target hits=0
+[usbdk] 1 device(s), target hits=0
+[usbdk] 1 device(s), target hits=0
+[usbdk] 1 device(s), target hits=0
+[usbdk] enumerate error: [Errno None] Other error
+waiting... 10s
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+waiting... 15s
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+waiting... 20s
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+waiting... 25s
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+waiting... 30s
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+waiting... 35s
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+waiting... 40s
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+waiting... 45s
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+waiting... 50s
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+waiting... 55s
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+[usbdk] enumerate error: [Errno None] Other error
+RESULT: target never seen

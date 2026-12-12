@@ -1,0 +1,13 @@
+DAconfig - Using custom loader: tools\downloads\MT6833_geek_2025_sig0.bin
+== DA connected
+XFlashExt - Generating sej rpmbkey...
+Sej - AES128 CBC - HACC init
+Sej - AES128 CBC - HACC run
+Sej - AES128 CBC - HACC terminate
+XFlashExt - Setting rpmbkey: ok
+XFlashExt
+XFlashExt - [LIB]: [31mFailed to derive a valid rpmb key.[0m
+== old-protocol rpmb init (mode=1) -> False
+XFlashExt
+XFlashExt - [LIB]: [31mError on sector 0x0: Unknown RPMB error: 0x0)[0m
+== sector 0x0: empty

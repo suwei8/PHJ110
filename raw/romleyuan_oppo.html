@@ -1,0 +1,1633 @@
+<html>
+<head>
+    <title>OPPO ROM下载-专注于打造全网优质特色ROM刷机包下载官方网站</title>
+    <meta name="keywords" content="ROM乐园,一键刷机,ROOT教程,ROM,ROM下载,手机刷机,刷机包下载,"/>
+    <meta name="description" content="ROM乐园-优质ROM刷机包下载中心，汇集当下热门机型，支持各种UI适配；保证ROM高兼容性，支持刷机精灵等工具，让你轻松一键畅快刷机"/>
+    <link rel="stylesheet" type="text/css" href="http://www.romleyuan.com:80/css/common.css">
+    <script type="text/javascript" src="http://www.romleyuan.com:80/js/jquery.min.js"></script>
+    <style type="text/css">
+        .nav-box {
+            width: 100%;
+            background: #f5f5f5;
+        }
+
+        .news-box {
+            width: 100%;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .news-content {
+            width: 75%;
+            float: left;
+            background: #fff;
+        }
+
+        .new-box {
+            height: 145px;
+            text-align: center;
+        }
+
+        .new-pic {
+            float: left;
+            padding: 20px;
+        }
+
+        .new-content {
+            float: left;
+            width: 70%;
+            padding-top: 20px;
+        }
+
+        .new-title a {
+            font-size: 18px;
+            color: #000000;
+            float: left;
+        }
+
+        .new-title a h3 {
+            width: 100%;
+            overflow: hidden;
+            font-weight: 500;
+        }
+
+        .new-title p {
+            float: left;
+            width: 98%;
+            height: 80px;
+            line-height: 20px;
+            color: #9c9c9c;
+            text-align: left;
+        }
+
+        .new-label {
+            position: relative;
+            bottom: 0;
+        }
+
+        .new-label .label-group {
+            float: left;
+            height: 40px;
+            line-height: 20px;
+            text-align: left;
+            color: #9c9c9c;
+        }
+
+        .new-box img {
+            width: 202px;
+            height: 126px;
+        }
+
+        .new-label .label-group a {
+        }
+
+        .new-label p {
+            float: right;
+            margin-right: 2%;
+            height: 40px;
+            line-height: 20px;
+            color: #9c9c9c;
+            text-align: left;
+        }
+
+        .news-content ul li {
+            border-bottom: 1px solid #1cbb9b;
+            padding: 0 0 22px 0;
+        }
+
+        .fl-box {
+            width: 100%;
+            /*overflow: hidden;*/
+            background: #ddd;
+        }
+
+        .fl-menu {
+            overflow: hidden;
+            padding: 15px;
+            border: #DDD solid 1px;
+            margin-top: 20px;
+            background: #fff;
+
+        }
+
+        .fl-m-ch {
+            float: left;
+            width: 8%;
+            font-size: 14px;
+        }
+
+        .fl-m-ul {
+            float: left;
+            width: 92%;
+        }
+
+        .fl-menu ul {
+        }
+
+        .fl-m-ul ul li {
+            float: left;
+            _display: inline;
+            width: 116px;
+            height: 48px;
+            padding: 0;
+            border: 1px solid #DDD;
+            margin: -1px -1px 0 0;
+            background: #FFF;
+            text-align: center;
+        }
+
+        .fl-m-ch2 {
+            float: left;
+            width: 8%;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        .fl-m-ul2 {
+            float: left;
+            width: 92%;
+            margin-top: 20px;
+        }
+
+        .fl-m-ul2 ul li {
+            float: left;
+            _display: inline;
+            background: #FFF;
+            text-align: center;
+            padding-left: 15px;
+        }
+
+        .fl-menu li a img {
+            margin: 5px 6px;
+            vertical-align: top;
+        }
+
+        .device-list {
+            width: 100%;
+            margin-top: 10px;
+            display: flex;
+            /*overflow: hidden;*/
+            /*border: #ddd solid 1px;*/
+        }
+
+        .device-list .mlist {
+            width: 75%;
+            overflow: hidden;
+            float: left;
+            border-left: #ddd solid 1px;
+            background: #fff;
+            min-height: 500px;
+        }
+
+        .device-list .toplist {
+            width: 24%;
+            background: #fff;
+            overflow: hidden;
+            float: right;
+        }
+
+        .toplist .t-list {
+            padding: 5px 20px;
+            min-height: 850px;
+        }
+
+        .toplist .t-list ul li {
+            font-size: 16px;
+            height: 45px;
+            line-height: 35px;
+            padding-top: 40px;
+        }
+
+        .device-list .mlist2 {
+            overflow: hidden;
+            min-height: 900px;
+        }
+
+        .device-list .mlist2 ul li {
+            padding: 0;
+            float: left;
+            width: 33.2%;
+            height: 130px;
+            border-left: #ddd solid 1px;
+            border-bottom: #ddd solid 1px;
+            background: #fff;
+        }
+
+        .device {
+            width: 96%;
+            height: 130px;
+        }
+
+        .d-img {
+            float: left;
+            text-align: center;
+            vertical-align: middle;
+            padding: 15px;
+            width: 25%;
+        }
+
+        .d-img img {
+            width: 70px;
+            height: 100px;
+        }
+
+        .d-content {
+            float: left;
+            margin-top: 20px;
+        }
+
+        .d-content h3 {
+            height: 45px;
+            font-size: 16px;
+            color: #000000;
+        }
+
+        .d-content span {
+            text-align: left;
+            width: 170px;
+            height: 20px;
+            line-height: 20px;
+            color: #000000;
+        }
+
+        .d-content span b {
+
+            color: #1cbb9b;
+        }
+
+        .box-title {
+            width: 100%;
+            height: 25px;
+            line-height: 25px;
+            font-weight: 400;
+            font-size: 16px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #1cbb9b;
+            text-indent: 4px;
+        }
+
+        .box-title3 {
+            width: 100%;
+            height: 25px;
+            line-height: 25px;
+            font-weight: 400;
+            font-size: 16px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #1cbb9b;
+            text-indent: 4px;
+            margin-left: 10px;
+        }
+
+        .am-cf {
+            width: 80%;
+            margin: 0 auto;
+        }
+
+        .am-cf:after, .am-cf:before {
+            content: " ";
+            display: table
+        }
+
+        .am-cf:after {
+            clear: both
+        }
+
+        .am-fl {
+            float: left
+        }
+
+        .am-fr {
+            float: right
+        }
+
+        .am-fr ul li {
+            float: left;
+            padding: 10px;
+        }
+
+        .toplist .t-list ul li a span {
+            color: #1cbb9b;
+            font-weight: 300;
+        }
+
+        .fl-m-ul2 ul li a.active {
+            color: #1cbb9b;
+            font-size: 12px;
+        }
+
+        .fl-m-ul2 ul li a:hover {
+            color: #666;
+            /*font-size: 12px;*/
+        }
+
+        .fl-m-ul2 ul li a {
+            color: #666;
+            /*font-size: 12px;*/
+        }
+
+        .mlist2 ul li .device:hover {
+            background-color: #ddd;
+        }
+
+        .fl-m-ul ul li img:hover {
+            background-color: #ddd;
+        }
+
+        .fl-m-ul ul li img.active {
+            background-color: #ddd;
+        }
+
+        .mlist2-a {
+            color: #000;
+        }
+
+        .mlist2-a:hover {
+            color: #1cbb9b;
+        }
+
+        .pagenav ul li a {
+            color: #000;
+        }
+
+        .pagenav a.active {
+            color: #00c853;
+
+        }
+
+        .advertis {
+            position: fixed;
+            top: 100%;
+            left: 100%;
+            margin-left: -225px;
+            margin-top: -220px;
+            width: 200px;
+            height: 200px;
+            /*background-color: red;*/
+        }
+    </style>
+
+    <script type="text/javascript">
+        $(function () {
+            // hotMobiles();
+            // gettop10mobile("","");
+            $("#linksDiv").hide();
+
+            console.log();
+        });
+
+        function changeNavCur(obj) {
+            console.log('text');
+            $('.nav').find('li').each(function (index, element) {
+                console.log(index);
+            })
+            $(obj).addClass('cur');
+        }
+
+        function hotMobiles() {
+            var url = 'http://www.romleyuan.com:80/gethotMobiles?name=';
+            url = encodeURI(encodeURI(url));
+            $.post(url, function (result) {
+                //构建之前都要清空
+                $(".mlist ul").empty();
+                var html = "";
+                var d = result.list;
+                for (var i = 0; i < d.length; i++) {
+                    var content = d[i].model;
+                    var len = 10;//定义需要换行的字数（也就是当文字超过多少数字时换行以及每行显示的数量）
+                    if (content.length != 0 && content.length > len) {//超过指定数量则换行
+                        var contentStr = insertEnter(content, len);//拼接换行的字符串
+                    } else {
+                        contentStr = content;
+                    }
+                    html += '<li><a href="javascript:void(0)" onclick="getmobileromlist(\'' + d[i].id + '\')"><div class="device"><div class="d-img"><img src="http://www.romleyuan.com:80//logo/' + d[i].picname + '"/></div>';
+                    html += '<div class="d-content"><h3>' + contentStr + '</h3><br/><span>ROM: <b>' + d[i].rommount + '</b></span><br/><span></span>';
+                    html += '</div></div></a></li>';
+
+                }
+                $(".mlist ul").html(html);
+                $("#pageinfo").empty();
+                $("#pageinfo")
+                    .append("当前第" + result.pageNum + "页，" +
+                        "共" + result.pages + " 页，" +
+                        "共" + result.total + "条记录")
+
+                if (d.length == 0) {
+                    $(".mlist2 ul").empty();
+                    $(".mlist2 ul").append('<p style="height: 50px;line-height: 50px;font-size: 14px;text-indent: 10px;">当前选择条件下没有展示的信息</p>');
+                } else {
+                    build_page_nave(result);
+                }
+
+                if (d.length % 3 != 0) {
+                    $(".mlist ul").find('li').eq(d.length - 1).css("border-right", "#ddd solid 1px");
+                }
+            })
+        }
+
+        //长字符串中插入换行符
+        /*
+        str:需要换行的字符串
+        n:换行间隔字符数
+        */
+        function insertEnter(str, n) {
+            var len = str.length;//获取字符的长度
+            var strTemp = '';
+            if (len > n) {//如果字符的长度大于指定的长度
+                strTemp = str.substring(0, n);//那么截取指定长度的字符串
+                str = str.substring(n, len);//截取剩余的字符串
+                //在截取的指定长度的字符串添加<br />标签实现换行并返回
+                return strTemp + '<br />' + insertEnter(str, n);
+            } else {
+                return str;
+            }
+        }
+
+
+        function to_page(pn, osver, brand) {
+            osver = $('#osversion').val();
+            brand = $('#brandid').val();
+            uitype = $("#uitype").val();
+            $.ajax({
+                url: "http://www.romleyuan.com:80/gethotMobiles?osver=" + osver + '&brand=' + brand,
+                data: "pn=" + pn,
+                contentType: "application/x-www-form-urlencoded; charset=utf-8",//解决中文乱码问题
+                type: "POST",
+                success: function (result) {
+                    //构建之前都要清空
+                    $(".mlist ul").empty();
+                    var html = "";
+                    var d = result.list;
+                    for (var i = 0; i < d.length; i++) {
+                        var content = d[i].model;
+                        var len = 10;//定义需要换行的字数（也就是当文字超过多少数字时换行以及每行显示的数量）
+                        if (content.length != 0 && content.length > len) {//超过指定数量则换行
+                            var contentStr = insertEnter(content, len);//拼接换行的字符串
+                        } else {
+                            contentStr = content;
+                        }
+                        html += '<li><a href="javascript:void(0)" onclick="getmobileromlist(\'' + d[i].id + '\')"><div class="device"><div class="d-img"><img src="http://www.romleyuan.com:80//logo/' + d[i].picname + '"/></div>';
+                        html += '<div class="d-content"><h3>' + contentStr + '</h3><br/><span>ROM: <b>' + d[i].rommount + '</b></span><br/><span></span>';
+                        html += '</div></div></a></li>';
+
+                    }
+                    $(".mlist ul").html(html);
+                    $("#pageinfo").empty();
+                    $("#pageinfo")
+                        .append("当前第" + result.pageNum + "页，" +
+                            "共" + result.pages + " 页，" +
+                            "共" + result.total + "条记录")
+
+                    if (d.length == 0) {
+                        $(".mlist2 ul").empty();
+                        $(".mlist2 ul").append('<p style="height: 50px;line-height: 50px;font-size: 14px;text-indent: 10px;">当前选择条件下没有展示的信息</p>');
+                    } else {
+                        build_page_nave(result);
+                    }
+
+                    if (d.length % 3 != 0) {
+                        $(".mlist ul").find('li').eq(d.length - 1).css("border-right", "#ddd solid 1px");
+                    }
+                }
+            });
+        }
+
+        function build_page_nave(result) {
+            $("#page_nav").empty();
+            var firstPage = $("<li></li>")
+                .append($("<a></a>")
+                    .append("首页")
+                    .attr("href", "#"));
+            var lastPage = $("<li></li>")
+                .append($("<a></a>")
+                    .append("尾页")
+                    .attr("href", "#"));
+            var prePage = $("<li></li>")
+                .append($("<a></a>")
+                    .append("上一页")
+                    .attr("href", "#"));
+            var nextPage = $("<li></li>")
+                .append($("<a></a>")
+                    .append("下一页")
+                    .attr("href", "#"));
+
+            if (result.hasPreviousPage == false) {
+                firstPage.addClass("disabled");
+                prePage.addClass("disabled");
+            }
+            else {
+                //首页的点击事件
+                firstPage.click(function () {
+                    to_page(1);
+                });
+                //Prev的点击事件
+                prePage.click(function () {
+                    to_page(result.pageNum - 1);
+                });
+            }
+            if (result.hasNextPage == false) {
+                lastPage.addClass("disabled");
+                nextPage.addClass("disabled");
+            }
+            else {
+                //Next的点击事件
+                nextPage.click(function () {
+                    to_page(result.pageNum + 1);
+                });
+                //尾页的点击事件
+                lastPage.click(function () {
+                    to_page(result.pages);
+                });
+            }
+            $("#page_nav")
+                .append(firstPage)
+                .append(prePage);
+            $.each(result.navigatepageNums, function (index, item) {
+                var numli = $("<li></li>")
+                    .append($("<a></a>")
+                        .append(item)
+                        .attr("href", "#"));
+                if (result.pageNum == item) {
+                    numli.addClass("active");
+                }
+                //数字翻页的点击事件
+                numli.click(function () {
+                    to_page(item);
+                });
+                $("#page_nav").append(numli);
+            });
+            $("#page_nav").append(nextPage)
+                .append(lastPage);
+        }
+
+        function getmobileromlist(id) {
+            var url = 'http://www.romleyuan.com:80/rom/romlist?mid=' + id;
+            window.location.href = url;
+        }
+
+        function chooseBrand(id, name) {
+            gettop10mobile(id, name);
+            $('#brandid').val(id);
+            $('#brandname').val(name);
+            changeTitle();
+            to_page(1, $('#osversion').val(), $('#brandid').val());
+        }
+
+        function chooseOsversion(id) {
+            if (id == 0) {
+                $('#osversion').val("");
+            } else {
+                $('#osversion').val(id);
+            }
+            changeTitle();
+            to_page(1, $('#osversion').val(), $('#brandid').val());
+
+        }
+
+        function changeTitle() {
+            var brandname = $('#brandname').val();
+            var osversion = $('#osversion').val();
+
+            $('.box-title2').empty();
+            $('.box-title2').append('<span>当前展示</span>');
+            if (brandname != '') {
+                $('.box-title2').append(' > <span> ' + brandname + '</span>');
+            }
+            if (osversion != '') {
+                $('.box-title2').append(' > <span> ' + osversion + '</span>');
+            }
+        }
+
+        function gettop10mobile(bid, name) {
+            // var brandid = $('#brandid').val();
+            if (bid == '') {
+                var url = 'http://www.romleyuan.com:80/gethotMobiles';
+                $.post(url, function (result) {
+                    $('.box-title3').find('span').empty();
+                    $('.box-title3').find('span').append('热门机型展示TOP10');
+                    $(".t-list ul").empty();
+                    var html = "";
+                    var d = result.list;
+                    for (var i = 0; i < d.length; i++) {
+                        if (i > 9) {
+                            break;
+                        }
+                        html += '<li><a class="mlist2-a" href="javascript:void(0)" onclick="getmobileromlist(\'' + d[i].id + '\')" ><span><b>' + (i + 1) + '</b></span>&nbsp;&nbsp;&nbsp;<b style>' + d[i].model + '</b></a></li>';
+
+                    }
+                    $(".t-list ul").html(html);
+                })
+            } else {
+                var url = 'http://www.romleyuan.com:80//mobiletop10?bid=' + bid;
+                $.post(url, function (result) {
+                    $('.box-title3').find('span').empty();
+                    $('.box-title3').find('span').append(name + '热门机型展示TOP10');
+                    $(".t-list ul").empty();
+                    var html = "";
+                    var d = result.list;
+                    for (var i = 0; i < d.length; i++) {
+                        html += '<li><a href="javascript:void(0)" onclick="getmobileromlist(\'' + d[i].id + '\')" ><span><b>' + (i + 1) + '</b></span>&nbsp;&nbsp;&nbsp;<b style="color:#000000">' + d[i].name + '</b></a></li>';
+
+                    }
+                    $(".t-list ul").html(html);
+                })
+            }
+
+        }
+
+    </script>
+</head>
+<body>
+
+<div>
+    <html>
+<head>
+    <title>首页</title>
+    <link rel="stylesheet" type="text/css" href="http://www.romleyuan.com:80/css/common.css?v=1">
+    <script type="text/javascript" src="http://www.romleyuan.com:80/js/jquery.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="http://www.romleyuan.com:80//css/main.css"/>
+    <style type="text/css">
+        .nav-box {
+            width: 100%;
+            background: #f5f5f5;
+            overflow: hidden;
+        }
+        .login-box{
+            /*position: absolute;*/
+            right: 5%;
+            top: 45px;
+            width: 20%;
+            position: relative;
+            float: left;
+
+        }
+        .login-box li a.nologing{
+            /*color: #000;*/
+            font-size: 14px;
+            height: 35px;
+            line-height: 35px;
+            border: 2px solid #1cbb9b;
+            border-radius: 50%;
+            padding: 8px 18px;
+            color: #1cbb9b ;
+            margin-left: 10%;
+        }
+        .login-box li a.loging{
+            width: 60px;
+            height: 35px;
+            line-height: 35px;
+            color: #1cbb9b ;
+            font-size: 14px;
+        }
+        .search-box{
+            height: 51px;
+        }
+
+
+    </style>
+
+    <script type="text/javascript">
+        function indexNav(obj) {
+            $(obj).removeClass('cur');
+            window.location.href = 'http://www.romleyuan.com:80/';
+        }
+
+        function openNav(obj) {
+            $(obj).removeClass('cur');
+            window.location.href = $(obj).attr("link");
+        }
+
+        var JsRequest = { //这就是一个静态类,类里面有2个静态方法
+
+            //方法一:获取url的文件名 例如 index.html
+            getUrlname: function (url) { //假如传进来的url是 http://www.qq.com/index.html?name=joey 这里一共是有3个斜杠,如果我们想获取index.html
+                url = url.split('?')[0];// 我们只要?号前的
+                var urlSlashCount = url.split('/').length; // 统计有3斜杠
+                return url.split('/')[urlSlashCount - 1].toLowerCase(); //获取数组最后一个
+            },
+            //方法二:获取url里面的参数 我们传递一个 getUrlParam("cid",window.location.search) 就能拿到cid的值
+            //注意 假如一个网页的地址是 index.html?cid=joeylee 那么 他的window.location.search 是从?号开始的 即 ?cid=joeylee 这一串
+            getUrlParam: function (name, url) {
+
+                if (!url) {
+                    url = window.location.search;
+                }
+                var searurl = new String(url);
+                console.log(searurl);
+
+                var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)"); //构造一个含有目标参数的正则表达式对象
+
+                var r = searurl.substr(1).match(reg); //匹配目标参数
+
+                if (r != null) return unescape(r[2]);
+                return null; //返回参数值
+            },
+
+            getUrlRelativePath: function () {
+                var url = document.location.toString();
+                var arrUrl = url.split("//");
+
+                var start = arrUrl[1].indexOf("/");
+                var relUrl = arrUrl[1].substring(start);//stop省略，截取从start开始到结尾的所有字符
+
+                if (relUrl.indexOf("?") != -1) {
+                    relUrl = relUrl.split("?")[0];
+                }
+                return relUrl;
+            }
+        }
+
+        $(function () {
+            // debugger;
+            var url = JsRequest.getUrlRelativePath(window.location.href);
+            if (url == '/') {
+                $('.nav').find('li').each(function (index, ele) {
+                    if ($(ele).hasClass('cur')) {
+                        $(ele).removeClass('cur');
+                    }
+                })
+                $('.nav').find('li').eq(0).addClass('cur');
+            }
+
+            if (url.indexOf('romdown') > 0) {
+                $('.nav').find('li').each(function (index, ele) {
+                    if ($(ele).hasClass('cur')) {
+                        $(ele).removeClass('cur');
+                    }
+                })
+                $('.nav').find('li').eq(1).addClass('cur');
+            }
+            if (url.indexOf('info') > 0) {
+                $('.nav').find('li').each(function (index, ele) {
+                    if ($(ele).hasClass('cur')) {
+                        $(ele).removeClass('cur');
+                    }
+                })
+                $('.nav').find('li').eq(1).addClass('cur');
+            }
+            if (url.indexOf('romListByName') > 0) {
+                $('.nav').find('li').each(function (index, ele) {
+                    if ($(ele).hasClass('cur')) {
+                        $(ele).removeClass('cur');
+                    }
+                })
+                $('.nav').find('li').eq(1).addClass('cur');
+            }
+            if (url.indexOf('romlist') > 0) {
+                $('.nav').find('li').each(function (index, ele) {
+                    if ($(ele).hasClass('cur')) {
+                        $(ele).removeClass('cur');
+                    }
+                })
+                $('.nav').find('li').eq(1).addClass('cur');
+            }
+
+            if (url.indexOf('lec') > 0) {
+                $('.nav').find('li').each(function (index, ele) {
+                    if ($(ele).hasClass('cur')) {
+                        $(ele).removeClass('cur');
+                    }
+                })
+                $('.nav').find('li').eq(2).addClass('cur');
+            }
+            if (url.indexOf('read') > 0) {
+                $('.nav').find('li').each(function (index, ele) {
+                    if ($(ele).hasClass('cur')) {
+                        $(ele).removeClass('cur');
+                    }
+                })
+                $('.nav').find('li').eq(2).addClass('cur');
+            }
+            if (url.indexOf('readnews') > 0) {
+                $('.nav').find('li').each(function (index, ele) {
+                    if ($(ele).hasClass('cur')) {
+                        $(ele).removeClass('cur');
+                    }
+                })
+                $('.nav').find('li').eq(0).addClass('cur');
+            }
+            if (url.indexOf('aboutUs') > 0) {
+                $('.nav').find('li').each(function (index, ele) {
+                    if ($(ele).hasClass('cur')) {
+                        $(ele).removeClass('cur');
+                    }
+                })
+                $('.nav').find('li').eq(5).addClass('cur');
+            }
+            if (url.indexOf('feedback') > 0) {
+                $('.nav').find('li').each(function (index, ele) {
+                    if ($(ele).hasClass('cur')) {
+                        $(ele).removeClass('cur');
+                    }
+                })
+                $('.nav').find('li').eq(3).addClass('cur');
+            }
+
+
+            // autoShowUser(names, '#searchName');
+
+            window.addEventListener('pageshow', function(event) {
+                if(event.persisted) { // ios 有效, android 和 pc 每次都是 false
+                    location.reload();
+                } else { // ios 除外
+                    if(sessionStorage.getItem('refresh') === 'true') {
+                        location.reload();
+                    }
+                }
+                sessionStorage.removeItem('refresh');
+            });
+        })
+
+
+        /**
+         *自动提示
+         */
+        function autoShowUser(users, id) {
+
+            id = id || "#romvname";
+            var wd = $(id)[0].clientWidth;
+            var hg = $(id)[0].clientHeight;
+            var suggest = '<ul id="suggest" style="display: none;position:absolute;width: ' + wd + 'px; background-color: white;padding: 0px;margin-top:35px;z-index:999"></ul>';
+            var css_li = "#suggest li{display: block;height:" + hg + ";font: 14px/25px '微软雅黑','黑体',sans-serif;margin: 0px;color:rgb(66, 139, 202);text-align: left;padding:1px;}";
+            css_li += "#suggest li:hover{cursor: pointer;margin: 0px;background-color: rgb(227,227,227);}";
+            $(id).parent().after(suggest);
+            createstyle(css_li);
+            $(id).bind('keyup click', function (e) {
+                // debugger;
+                var name = $(this).val();
+                var num = 0;
+                if (name != '') {
+                    var html = '';
+                    for (var i = 0; i < users.length; i++) {
+                        if (users[i].name.indexOf(name) > -1) {
+                            html += "<li>" + users[i].name + "</li>";
+                            num++;
+                        }
+                        if (num > 9) {
+                            break;
+                        }
+                    }
+                    if (html != '') {
+                        $('#suggest').show();
+                        $('#suggest').html(html);
+                        $('#suggest li').css(css_li);
+                        $('#suggest li').bind('click', function (e) {
+                            $(id).val($(e.target).html());
+                            $('#suggest').hide();
+                        });
+                    }
+                } else {
+
+                    $('#suggest').hide();
+                }
+            });
+
+            $(id).blur(function () {
+                setTimeout(function () {
+                    $('#suggest').hide();
+                }, 150);
+            })
+
+        }
+
+        
+
+        function createstyle(css) {
+            var mystyle = $('#mystyle');
+            if (!mystyle.length > 0) {
+                var style = "<style id='mystyle'></style>";
+                $(document).find('head').append(style);
+                mystyle = $('#mystyle');
+            }
+            mystyle.append(css);
+        }
+
+        /**
+         * 搜索机型功能
+         */
+        function search(type) {
+
+            var seachName = $("#searchName").val();
+            if (seachName.trim() == "") {
+                alert("请输入搜索关键字");
+                return;
+            }
+            var url = "";
+            if (type == 1) {
+                url = "http://www.romleyuan.com:80/rom/romListByName?romName=" + seachName;
+            } else {
+                url = "http://www.romleyuan.com:80/lec/pageSearch?name=" + seachName;
+            }
+            //url = encodeURI(encodeURI(url));
+            window.location.href = url;
+
+        }
+
+
+
+
+    </script>
+
+    <script>
+        var _hmt = _hmt || [];
+        (function () {
+            var hm = document.createElement("script");
+            hm.src = "https://hm.baidu.com/hm.js?289787d9f8be0408553200e7ed323224";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+        })();
+    </script>
+    <script>
+        (function () {
+            var bp = document.createElement('script');
+            var curProtocol = window.location.protocol.split(':')[0];
+            if (curProtocol === 'https') {
+                bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+            }
+            else {
+                bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+            }
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(bp, s);
+        })();
+    </script>
+</head>
+<body>
+
+<!-- top部分 -->
+<div class="top" style="background: #ffffff;">
+    <div class="w">
+        <div class="logo-box">
+            <a href="http://www.romleyuan.com:80/">
+                <img src="http://www.romleyuan.com:80//resource/LOGO.jpg"
+                     style="width: 300px;height: 120px;margin-top: -30px;margin-left: -60px">
+            </a>
+        </div>
+        <div class="search-box">
+            <div class="search-form" style="box-sizing: unset">
+                <input type="text" class="search-input" value="" placeholder="请输入rom名称或手机型号" id="searchName"
+                       style="box-sizing: unset"/>
+                <button class="search-btn" onclick="search(2)">刷机教程</button>
+                <button class="search-btn1" onclick="search(1)">刷机包</button>
+            </div>
+
+        </div>
+        <div class="login-box" style="display: none;">
+            <ul>
+                <li ><a class="nologing" href="http://www.romleyuan.com:80/romLogin">
+                        登陆</a></li>
+                </ul>
+        </div>
+    </div>
+</div>
+<!-- 导航栏部分 -->
+<div class="nav">
+    <div class="w">
+        <ul style="display: flex;justify-content: space-between;">
+            <li class="cur" onclick="openNav(this)" link="http://www.romleyuan.com:80/">ROM首页</li>
+            <li onclick="openNav(this)" link="http://www.romleyuan.com:80/romdown">ROM下载</li>
+            <li onclick="openNav(this)" link="http://www.romleyuan.com:80/lec/page">刷机教程</li>
+            <li onclick="openNav(this)" link="http://www.romleyuan.com:80/feedback">ROM交流</li>
+            <li onclick="openNav(this)" link="http://www.romleyuan.com/developer/romdetail">开发者社区</li>
+            <li onclick="openNav(this)" link="http://www.romleyuan.com:80/aboutUs">关于我们</li>
+        </ul>
+
+    </div>
+</div>
+
+</body>
+</html>
+</div>
+<!-- banner -->
+<div class="fl-box">
+    <div class="w">
+        <input type="hidden" value="" id="brandid">
+        <input type="hidden" value="" id="brandname">
+        <input type="hidden" value="" id="brand">
+        <input type="hidden" value="" id="osversion">
+        <div class="fl-menu">
+            <div class="fl-m-ch">品牌选择：</div>
+            <div class="fl-m-ul">
+                <ul>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/Duoqin"><img
+                                            src="http://www.romleyuan.com:80/logo/91ede2df9b5a49fc991a4eb6220c8823.jpg" width="102" height="36"
+                                            value="多亲"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/tecno"><img
+                                            src="http://www.romleyuan.com:80/logo/ef15958cf65c476cb32ab01d33ea38b6.jpg" width="102" height="36"
+                                            value="传音"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/POCO"><img
+                                            src="http://www.romleyuan.com:80/logo/87cd99648f5642b9b41d9f624620dad6.jpg" width="102" height="36"
+                                            value="POCO"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/SONY"><img
+                                            src="http://www.romleyuan.com:80/logo/8fd05e157130416d98bb8cbab98c85d4.jpg" width="102" height="36"
+                                            value="索尼手机"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/redmagic"><img
+                                            src="http://www.romleyuan.com:80/logo/31f167a78a7843a0b7e688276302ee45.jpg" width="102" height="36"
+                                            value="红魔手机"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/ROG"><img
+                                            src="http://www.romleyuan.com:80/logo/903b5b6186314c8bac17ecaedaf9918c.jpg" width="102" height="36"
+                                            value="华硕ROG"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/motorola"><img
+                                            src="http://www.romleyuan.com:80/logo/5f9f260178794f23ad5d25d88888037c.png" width="102" height="36"
+                                            value="摩托罗拉"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/other"><img
+                                            src="http://www.romleyuan.com:80/logo/fd565ccf14e846528e70ca0a8ef1f3d2.jpg" width="102" height="36"
+                                            value="其他品牌"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/lg-phone"><img
+                                            src="http://www.romleyuan.com:80/logo/080bb432bd2c42fba101e03e265cc509.jpg" width="102" height="36"
+                                            value="LG"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/blackshark"><img
+                                            src="http://www.romleyuan.com:80/logo/dd21d7894895414298cecc271179caea.jpg" width="102" height="36"
+                                            value="黑鲨游戏手机"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/Xposedmagisk"><img
+                                            src="http://www.romleyuan.com:80/logo/828b7064b1ba41649a840170e7c7a5e6.jpg" width="102" height="36"
+                                            value="Xposed+Magisk"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/chuizi"><img
+                                            src="http://www.romleyuan.com:80/logo/26745c35ebd5440eb6ec4858802a208c.jpg" width="102" height="36"
+                                            value="锤子"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/Letv"><img
+                                            src="http://www.romleyuan.com:80/logo/3f43ba7dcbac4e8e9fbbbff61e04aeec.png" width="102" height="36"
+                                            value="乐视"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/xiaomi"><img
+                                            src="http://www.romleyuan.com:80/logo/54e05a2aeda042048e0406c5f021a38e.jpg" width="102" height="36"
+                                            value="小米"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO"><img
+                                            src="http://www.romleyuan.com:80/logo/276e7ff5b1b048d3b6e442b8aa5c991d.jpg" width="102" height="36"
+                                            class="active" value="OPPO"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/samsung"><img
+                                            src="http://www.romleyuan.com:80/logo/92335ed0b6b24409bafa6b9b234bf915.png" width="102" height="36"
+                                            value="三星"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/nubia"><img
+                                            src="http://www.romleyuan.com:80/logo/d91c83f040174a4c876573ffbb2c0d51.png" width="102" height="36"
+                                            value="努比亚"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OnePlus"><img
+                                            src="http://www.romleyuan.com:80/logo/1e40ec5846b9400cac6b71f960a09ea3.jpg" width="102" height="36"
+                                            value="一加"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/360"><img
+                                            src="http://www.romleyuan.com:80/logo/1ab7ae287d8f4176a3a3a6b943230fa5.png" width="102" height="36"
+                                            value="360手机"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/ZUK"><img
+                                            src="http://www.romleyuan.com:80/logo/90d15864d0734b058617f5d03de6d639.jpg" width="102" height="36"
+                                            value="ZUK"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/huawei"><img
+                                            src="http://www.romleyuan.com:80/logo/feec28d3279c4d9094bae10b80f9c988.png" width="102" height="36"
+                                            value="华为"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/giono"><img
+                                            src="http://www.romleyuan.com:80/logo/b5d483ec00104edbb3bd92e579a2997e.png" width="102" height="36"
+                                            value="金立"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/vivo"><img
+                                            src="http://www.romleyuan.com:80/logo/bbe77ffb58cd429cbfe4a51d3316f681.png" width="102" height="36"
+                                            value="vivo"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/lenovo"><img
+                                            src="http://www.romleyuan.com:80/logo/4cb1c53393184557b5904684a2abdc3a.png" width="102" height="36"
+                                            value="联想"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/Coolpad"><img
+                                            src="http://www.romleyuan.com:80/logo/9602b067ce9f49529449f568a3dd6e78.png" width="102" height="36"
+                                            value="酷派"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/ZTE"><img
+                                            src="http://www.romleyuan.com:80/logo/060383fc14114546b4eaf0cc98407f9f.png" width="102" height="36"
+                                            value="中兴"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/meizu"><img
+                                            src="http://www.romleyuan.com:80/logo/168a6808fc224953a5f3539aa45ffc54.jpg" width="102" height="36"
+                                            value="魅族"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/Google"><img
+                                            src="http://www.romleyuan.com:80/logo/cba767332fb24a729d22ecf512df7815.jpg" width="102" height="36"
+                                            value="谷歌"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/Realme"><img
+                                            src="http://www.romleyuan.com:80/logo/4899ea83f94645adacaaf447c4883e17.jpg" width="102" height="36"
+                                            value="真我"/></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/Hisense"><img
+                                            src="http://www.romleyuan.com:80/logo/0e146e48bfe440f6b6bbfe90d8f966af.jpg" width="102" height="36"
+                                            value="海信"/></a>
+                                </li>
+                    </ul>
+            </div>
+            <div class="fl-m-ch2">系统版本：</div>
+            <div class="fl-m-ul2">
+                <ul>
+                    <li>
+                        <a href="http://www.romleyuan.com:80/romdown" class="active"><b>全部</b></a>
+                        </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 9.0"><b>Android 9.0</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 8.1"><b>Android 8.1</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 8.0"><b>Android 8.0</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 7.1"><b>Android 7.1</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 7.0"><b>Android 7.0</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 6.0"><b>Android 6.0</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 5.1"><b>Android 5.1</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 5.0"><b>Android 5.0</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 4.4"><b>Android 4.4</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 4.2"><b>Android 4.2</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 4.1"><b>Android 4.1</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 4.0"><b>Android 4.0</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 4.3"><b>Android 4.3</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 10"><b>Android 10</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Pure专用"><b>Pure专用</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 11"><b>Android 11</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/ROOT专用"><b>ROOT专用</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 12"><b>Android 12</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 13"><b>Android 13</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 14"><b>Android 14</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 15"><b>Android 15</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 16"><b>Android 16</b></a>
+                                </li>
+                    <li>
+                            <a href="http://www.romleyuan.com:80/romdown/OPPO/Android 17"><b>Android 17</b></a>
+                                </li>
+                    </ul>
+            </div>
+
+        </div>
+
+        <div class="box-title box-title2"><span>当前展示</span> > <span>
+
+            <span>OPPO</span>
+                        </div>
+        <div class="device-list">
+            <div class="mlist">
+                <div class="mlist2">
+                    <ul>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=99">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/f9a36394cefa458f810d5a0bee81e848.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO A33（移<br/>动4G）</h3><br><span>ROM: <b>10</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=115">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/b726249a78e645ecbe16cf5a4a7cfc11.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO R9m（全<br/>网通）</h3><br><span>ROM: <b>18</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=131">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/180cc209ee3a4d17be9eb0c411868bf5.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO A31 (<br/>移动4G)</h3><br><span>ROM: <b>7</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=125">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/f7b3a80789824343a610aeb8e17a4657.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO A33M <br/>(全网通)</h3><br><span>ROM: <b>11</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=130">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/d4a26790975c49369e458b04a540c3dd.jpg">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO R7s P<br/>lus (移动4G)</h3><br><span>ROM: <b>11</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=111">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/ce114bda4c9f44b1a5a77462bacfd39e.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO A37m</h3><br><span>ROM: <b>16</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=128">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/d0cded6fc6f44d14a381d30b9c9bad11.jpg">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO R7 Pl<br/>us (全网通)</h3><br><span>ROM: <b>10</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=216">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/3a9fc58d63374d1bb837937ff47c9513.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO R8107<br/>（R5 移动4G版）</h3><br><span>ROM: <b>7</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=141">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/ca811d7b63764523aa010001b2bbae66.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO A53 (<br/>移动4G)</h3><br><span>ROM: <b>10</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=592">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/b741d83dbeda4692ba0caf603907e6fc.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO Reno <br/>Ace</h3><br><span>ROM: <b>8</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=618">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/23b762bc6d6a44fdadce7a4d3590a783.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO Ace2</h3><br><span>ROM: <b>9</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=126">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/b7d3a09ea5bc4be18679c4e0e22c4b31.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO R7T，R<br/>7移动4G版</h3><br><span>ROM: <b>7</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=112">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/2aebabbda1d9441eb0286db01373d6aa.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO A57（全<br/>网通）</h3><br><span>ROM: <b>19</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=122">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/22e407d2005046cc96a21a07e1f5b4a7.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO A59S（<br/>全网通）</h3><br><span>ROM: <b>15</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=116">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/a86614c8534b4c98a7da0595421a3eb3.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO R9s（全<br/>网通）</h3><br><span>ROM: <b>18</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=642">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/a76882c96d3c4a628c7a6603fbc75f8e.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO Find <br/>X2</h3><br><span>ROM: <b>8</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=549">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/4379222760ad4722b7975de28684ba01.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO Reno</h3><br><span>ROM: <b>8</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=641">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/185d0fff19be42a398c1cb0f8ae99a8f.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO Find <br/>X2 Pro</h3><br><span>ROM: <b>7</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=2073">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/dbc3a4e1e1964dd2a5fb270a8b880eaf.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO Find <br/>X9</h3><br><span>ROM: <b>3</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=651">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/4cac19eeedbe43d19a1d9140da1a9680.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO Find <br/>X</h3><br><span>ROM: <b>7</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        <li><a href="http://www.romleyuan.com:80/rom/romlist?mid=636">
+                                <div class="device">
+                                    <div class="d-img"><img
+                                            src="http://www.romleyuan.com:80/logo/9ad6dce62ed44642bc8bcfe937593ae3.png">
+                                    </div>
+                                    <div class="d-content"><h3>
+                                        OPPO Reno <br/>10倍变焦版</h3><br><span>ROM: <b>8</b></span><br><span></span>
+                                    </div>
+                                </div>
+                            </a></li>
+                        </ul>
+                </div>
+                <div class="navlist">
+                    <div class="am-cf">
+                        <div class="am-fr pagenav">
+                            <ul class="am-pagination tpl-pagination" id="page_nav">
+                                <li><a class="active"
+                                                       href="/romdown/OPPO/page1">1</a>
+                                                </li>
+                                            <li><a href="/romdown/OPPO/page2">2</a>
+                                                </li>
+                                            <li><a href="/romdown/OPPO/page3">3</a>
+                                                </li>
+                                            <li><a href="/romdown/OPPO/page4">4</a>
+                                                </li>
+                                            <li><a href="/romdown/OPPO/page5">5</a>
+                                                </li>
+                                            <li><a href="/romdown/OPPO/page6">6</a>
+                                                </li>
+                                            <li><a href="/romdown/OPPO/page7">7</a>
+                                                </li>
+                                            <li><a href="/romdown/OPPO/page8">8</a>
+                                                </li>
+                                            <li><a href="/romdown/OPPO/page9">9</a>
+                                                </li>
+                                            <li><a href="/romdown/OPPO/page10">10</a>
+                                                </li>
+                                            <li><a href="/romdown/OPPO/page11">11</a>
+                                                </li>
+                                            <li class="disabled"><a class="next"
+                                                                    href="/romdown/OPPO/page2">下一页</a>
+                                            </li>
+                                            <li class="disabled"><a class="last"
+                                                                    href="/romdown/OPPO/page11">尾页</a>
+                                            </li>
+                                        </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="toplist">
+                <div class="box-title3"><span>热门机型展示TOP10</span></div>
+                <div class="t-list">
+                    <ul>
+                        <ul>
+                            <li><a class="mlist2-a" href="http://www.romleyuan.com:80/rom/romlist?mid=99"
+                                ><span><b>1</b></span>&nbsp;&nbsp;&nbsp;<b>OPPO A33（移动4G）</b></a>
+                                </li>
+                            <li><a class="mlist2-a" href="http://www.romleyuan.com:80/rom/romlist?mid=115"
+                                ><span><b>2</b></span>&nbsp;&nbsp;&nbsp;<b>OPPO R9m（全网通）</b></a>
+                                </li>
+                            <li><a class="mlist2-a" href="http://www.romleyuan.com:80/rom/romlist?mid=131"
+                                ><span><b>3</b></span>&nbsp;&nbsp;&nbsp;<b>OPPO A31 (移动4G)</b></a>
+                                </li>
+                            <li><a class="mlist2-a" href="http://www.romleyuan.com:80/rom/romlist?mid=125"
+                                ><span><b>4</b></span>&nbsp;&nbsp;&nbsp;<b>OPPO A33M (全网通)</b></a>
+                                </li>
+                            <li><a class="mlist2-a" href="http://www.romleyuan.com:80/rom/romlist?mid=130"
+                                ><span><b>5</b></span>&nbsp;&nbsp;&nbsp;<b>OPPO R7s Plus (移动4G)</b></a>
+                                </li>
+                            <li><a class="mlist2-a" href="http://www.romleyuan.com:80/rom/romlist?mid=111"
+                                ><span><b>6</b></span>&nbsp;&nbsp;&nbsp;<b>OPPO A37m</b></a>
+                                </li>
+                            <li><a class="mlist2-a" href="http://www.romleyuan.com:80/rom/romlist?mid=128"
+                                ><span><b>7</b></span>&nbsp;&nbsp;&nbsp;<b>OPPO R7 Plus (全网通)</b></a>
+                                </li>
+                            <li><a class="mlist2-a" href="http://www.romleyuan.com:80/rom/romlist?mid=216"
+                                ><span><b>8</b></span>&nbsp;&nbsp;&nbsp;<b>OPPO R8107（R5 移动4G版）</b></a>
+                                </li>
+                            <li><a class="mlist2-a" href="http://www.romleyuan.com:80/rom/romlist?mid=141"
+                                ><span><b>9</b></span>&nbsp;&nbsp;&nbsp;<b>OPPO A53 (移动4G)</b></a>
+                                </li>
+                            <li><a class="mlist2-a" href="http://www.romleyuan.com:80/rom/romlist?mid=592"
+                                ><span><b>10</b></span>&nbsp;&nbsp;&nbsp;<b>OPPO Reno Ace</b></a>
+                                </li>
+                            </ul>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="advertis">
+    <a href="https://shop118238191.taobao.com/" target="_blank">
+        <img src="/images/ad.jpeg" width="200px" height="200"></a>
+</div>
+
+<!-- footer -->
+<div class="footer">
+    <html>
+<head>
+    <title>底部</title>
+    <link rel="stylesheet" type="text/css" href="http://www.romleyuan.com:80/css/common.css">
+    <script type="text/javascript" src="http://www.romleyuan.com:80/js/jquery.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="http://www.romleyuan.com:80//css/main.css"/>
+    <style type="text/css">
+        .footer {
+            background: #fff;
+            padding: 18px 10px 10px 20px;
+        }
+
+        .inner {
+            width: 1200px;
+            margin: 0 auto;
+        }
+
+        .links-tit {
+            color: #1cbb9b;
+            font-size: 16px;
+        }
+
+        .links {
+            line-height: 24px;
+            margin: 20px 0 50px;
+            font-size: 14px;
+        }
+
+        .links > a {
+            color: #000000;
+            width: 150px;
+            text-align: left;
+            display: inline-block;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            /*font-weight:300;*/
+        }
+
+        .copyright {
+            color: #9e9e9e;
+            text-align: right;
+            line-height: 26px;
+            margin-right: 60px;
+            font-size: 14px;
+        }
+
+    </style>
+    <script type="text/javascript">
+        $(function () {
+            
+        });
+    </script>
+</head>
+<body>
+<div class="footer" _hover-ignore="1">
+    <div class=" inner" _hover-ignore="1">
+        <div class="">
+            <div class="copyright fr" _hover-ignore="1">
+                <a href="http://www.romleyuan.com:80/aboutUs">关于我们</a>
+                <a href="http://www.romleyuan.com:80/feedback">交流互助</a>
+                <a href="#">友链QQ：2287710835</a>
+                <a href="#">商务合作QQ: 2287710835</a>
+
+                <p _hover-ignore="1"><b>Copyright©2019 romleyuan.com All Rights Reserved.
+                    <a style="color: #9e9e9e;" target="_blank" href="">皖ICP备19001818号-1</a>
+                </b>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>
+</div>
+
+</body>
+</html>

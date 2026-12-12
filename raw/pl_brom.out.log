@@ -1,0 +1,77 @@
+Preloader - Status: Waiting for PreLoader VCOM, please reconnect mobile/iot device to brom mode
+Port - Device detected :)
+Port - Handshake successful (tight loop).
+Preloader - Detected regular mode !
+Preloader - 	CPU:			MT6833(Dimensity 700 5G k6833)
+Preloader - 	HW version:		0x0
+Preloader - 	WDT:			0x10007000
+Preloader - 	Uart:			0x11002000
+Preloader - 	Brom payload addr:	0x100a00
+Preloader - 	DA payload addr:	0x201000
+Preloader - 	CQ_DMA addr:		0x10212000
+Preloader - 	Var1:			0x73
+Preloader - Disabling Watchdog...
+Preloader - HW code:			0x989
+Preloader - Target config:		0x5
+Preloader - 	SBC enabled:		True
+Preloader - 	SLA enabled:		False
+Preloader - 	DAA enabled:		True
+Preloader - 	SWJTAG enabled:		False
+Preloader - 	EPP_PARAM at 0x600 after EMMC_BOOT/SDMMC_BOOT:	False
+Preloader - 	Root cert required:	False
+Preloader - 	Mem read auth:		False
+Preloader - 	Mem write auth:		False
+Preloader - 	Cmd 0xC8 blocked:	False
+Preloader - Get Target info
+Preloader - 	HW subcode:		0x8a00
+Preloader - 	HW Ver:			0xca00
+Preloader - 	SW Ver:			0x0
+Preloader - ME_ID:			6B5B1706567183D3D0B605F792B3A3D4
+Preloader - SOC_ID:			56C7B2322ADD5494956F35625EC7C65DC72E6A3179ACCB07AEDAF1D9704B46C2
+== connected, target_config = {'sbc': True, 'sla': False, 'daa': True, 'epp': False, 'cert': False, 'memread': False, 'memwrite': False, 'cmdC8': False}
+== watchdog=0x10007000 rst=0x10007008 misc_lock=0x1001a0a0 rst_con=0x1001a0a8 usbdl_flag=0x1001a080 usbdlreg=0x444cfffd
+== probe reads:
+   [0x10007000] = 0x64
+   [0x10007004] = 0xe000
+   [0x10007008] = 0x0
+   [0x1000700c] = 0x0
+Preloader
+Preloader - [LIB]: [31mCRYPTO_INIT_FAIL (0x1000)[0m
+   [0x1001a0a0] = None
+Preloader
+Preloader - [LIB]: [31mCRYPTO_INIT_FAIL (0x1000)[0m
+   [0x1001a0a8] = None
+   [0x1001a080] = 0x444c0015
+== writing USBDL sequence...
+Preloader
+Preloader - [LIB]: [31mError on da_write32, addr 0x1001a0a0, CRYPTO_DEINIT_FAIL (0x1001)[0m
+== write32(0x1001a0a0, 0x0000ad98) -> False
+Preloader
+Preloader - [LIB]: [31mError on da_write32, addr 0x1001a0a8, CRYPTO_DEINIT_FAIL (0x1001)[0m
+== write32(0x1001a0a8, 0x00000001) -> False
+Preloader
+Preloader - [LIB]: [31mError on da_write32, addr 0x1001a0a0, CRYPTO_DEINIT_FAIL (0x1001)[0m
+== write32(0x1001a0a0, 0x00000000) -> False
+== write32(0x1001a080, 0x444cfffd) -> True
+Preloader
+Preloader - [LIB]: [31mError on da_write32, addr 0x1001a020, CRYPTO_DEINIT_FAIL (0x1001)[0m
+== write32(0x1001a020, 0x444cfffd) -> False
+== readback usbdl_flag(-0x20) = 0x444cfffd (expected 0x444cfffd)
+Preloader
+Preloader - [LIB]: [31mCRYPTO_INIT_FAIL (0x1000)[0m
+== readback flag(-0x80) = None
+Preloader
+Preloader - [LIB]: [31mCRYPTO_INIT_FAIL (0x1000)[0m
+== readback rst_con = None
+== write32(0x10007000, 0x22000065) -> True
+== triggering watchdog restart...
+== write32(0x10007008, 0x00001971) -> True
+== done (device should re-enumerate as BROM 0E8D:0003)
+== re-handshake after reset...
+Preloader - Status: Waiting for PreLoader VCOM, please reconnect mobile/iot device to brom mode
+DeviceClass - Trying fallback backend
+DeviceClass
+DeviceClass - [LIB]: [31mCouldn't get device configuration.[0m
+Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+== hard timeout after 95s

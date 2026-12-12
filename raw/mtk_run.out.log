@@ -1,0 +1,15 @@
+DAconfig - Using custom loader: tools\downloads\MT6833_geek_2025_sig0.bin
+Main - Handling da commands ...
+XFlashExt - Detected V4 Lockstate
+Sej - AES128 CBC - HACC init
+Sej - AES128 CBC - HACC run
+Sej - AES128 CBC - HACC terminate
+Sej - AES128 CBC - HACC init
+Sej - AES128 CBC - HACC run
+Sej - AES128 CBC - HACC terminate
+SecCfgV4 - hwtype found: V4
+Sej - AES128 CBC - HACC init
+Sej - AES128 CBC - HACC run
+Sej - AES128 CBC - HACC terminate
+Done |██████████| 100.0% Write: (0x200/0x200),0.00 MB/s
+DaHandler - Successfully wrote seccfg.

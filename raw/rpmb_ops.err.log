@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\dev_root\PHJ110\scripts\rpmb_ops.py", line 270, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\dev_root\PHJ110\scripts\rpmb_ops.py", line 179, in main
+    show(s, data)
+    ^^^^
+UnboundLocalError: cannot access local variable 'show' where it is not associated with a value

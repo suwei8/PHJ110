@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+tools/mtkclient/
+tools/downloads/geekcore/.git/
+raw/lu0_dump.bin

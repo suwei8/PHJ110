@@ -1,0 +1,31 @@
+[Version]
+Signature="$Windows NT$"
+Class=USBDevice
+ClassGuid={88BAE032-5A81-49F0-BC3D-A4FF138216D6}
+Provider=%ManufacturerName%
+DriverVer=12/12/2026,1.0.0.0
+PnpLockdown=1
+
+[Manufacturer]
+%ManufacturerName%=MtkDevices,NTamd64
+
+[MtkDevices.NTamd64]
+%DeviceName%=USB_Install, USB\VID_22D9&PID_0006
+
+[USB_Install]
+Include=winusb.inf
+Needs=WINUSB.NT
+
+[USB_Install.Services]
+Include=winusb.inf
+Needs=WINUSB.NT.Services
+
+[USB_Install.HW]
+AddReg=Dev_AddReg
+
+[Dev_AddReg]
+HKR,,DeviceInterfaceGUIDs,0x10000,"{ecfb32a9-3e5f-4f3a-b1a3-6f1f0c8d0d1e}"
+
+[Strings]
+ManufacturerName="MTK"
+DeviceName="MTK Preloader (OPPO)"

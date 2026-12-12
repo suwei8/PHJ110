@@ -1,0 +1,4307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <meta charset="utf-8" />
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0, user-scalable=no" />
+  <title>
+    Home - OPPO手机官方ROM - 欧加真ROM下载站
+  </title>
+<!--
+    OneManager: An index & manager of Onedrive auth by ysun.
+    HIT Gitlab: https://git.hit.edu.cn/ysun/OneManager-php
+    Github: https://github.com/qkqpttgf/OneManager-php
+    Gitee: https://gitee.com/qkqpttgf/OneManager-php
+-->
+  <meta name="description" content="本站提供一加、OPPO、真我全机型ROM下载，包括升级全量包、降级包、9008线刷救砖包等各种官方和原厂ROM，全部资源完全免费，不限速，无需登录" />
+  <meta name="theme-color" content="#fff" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jssycszyj/renexmoe-cdn@v21101303/css/app.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdui@1.0.2/dist/css/mdui.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-code@4.2.2/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/noto-sans-sc@12.0.0/noto_sans_sc_regular/css.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.7.2/build/styles/github.min.css">
+<!--反屏蔽代码：强提醒样式 开始-->
+<style>
+#site-ad-required-overlay[hidden]{display:none!important}
+#site-ad-required-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.58)}
+#site-ad-required-overlay .site-ad-card{box-sizing:border-box;width:380px;max-width:100%;padding:28px;border-radius:16px;background:#fff;color:#20242b;box-shadow:0 20px 64px rgba(0,0,0,.2);text-align:center}
+#site-ad-required-overlay h2{margin:0 0 16px;font-size:20px;line-height:1.5}
+#site-ad-required-overlay p{margin:0 0 24px;color:#626973;font-size:14px;line-height:1.8}
+#site-ad-required-overlay button{min-height:44px;width:100%;border:0;border-radius:8px;cursor:pointer}
+#site-ad-required-feedback{display:inline-block;margin-top:16px;color:#626973;font-size:12px;line-height:1.8;text-decoration:underline;text-underline-offset:3px}
+#site-ad-required-feedback:hover{color:#20242b}
+#site-ad-required-feedback:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+</style>
+<!--反屏蔽代码：强提醒样式 结束-->
+<!--反屏蔽代码：全站广告加载检测 开始（加载失败或15秒超时；不绕过浏览器拦截）-->
+<script>
+(function () {
+    if (window.siteAdvertisingGuard) return;
+    const hosts = ['untimely-hello.com'];
+    const failures = new Set();
+    const records = new WeakMap();
+    let serial = 0, overlay, retry, oldOverflow, oldFocus;
+    const activeTimers = new Set();
+    const pendingScripts = new Set();
+    function isPageActive() {
+        return document.visibilityState !== 'hidden' &&
+            (typeof document.hasFocus !== 'function' || document.hasFocus());
+    }
+    // 反屏蔽代码：后台/失焦时取消计时，回到前台后重新等待完整检测周期。
+    function afterActiveDelay(callback, delay) {
+        const task = {callback: callback, delay: delay, timer: null, version: 0};
+        activeTimers.add(task);
+        function cancel() {
+            task.version++;
+            window.clearTimeout(task.timer);
+            activeTimers.delete(task);
+        }
+        task.cancel = cancel;
+        armActiveTimer(task);
+        return cancel;
+    }
+    function armActiveTimer(task) {
+        task.version++;
+        window.clearTimeout(task.timer);
+        if (!isPageActive()) return;
+        const version = task.version;
+        task.timer = window.setTimeout(function() {
+            if (task.version !== version || !activeTimers.has(task) || !isPageActive()) return;
+            task.cancel();
+            task.callback();
+        }, task.delay);
+    }
+    let cancelForegroundRender = function() {};
+    function activityChanged() {
+        cancelForegroundRender();
+        // A previous timeout is inconclusive after background suspension: recheck it.
+        pendingScripts.forEach(function(record) {
+            if (record.timedOut) {
+                record.timedOut = false;
+                failures.delete(record.key);
+                record.cancel = afterActiveDelay(function() { scriptTimedOut(record); }, 15000);
+            }
+        });
+        activeTimers.forEach(armActiveTimer);
+        if (isPageActive()) cancelForegroundRender = afterActiveDelay(render, 1500);
+        else render();
+    }
+    document.addEventListener('visibilitychange', activityChanged);
+    window.addEventListener('blur', activityChanged);
+    window.addEventListener('focus', activityChanged);
+    // 反屏蔽代码：用户确认后静默10分钟；仅内部记录，不显示有效期。
+    const silenceKey = 'onemanager-ad-notice-silenced-until';
+    let silenceUntil = 0, reminderTimer;
+    function readSilenceUntil() {
+        try {
+            const value = Number(window.localStorage.getItem(silenceKey));
+            if (Number.isFinite(value)) silenceUntil = Math.max(silenceUntil, value);
+        } catch (_) { /* Storage unavailable: retain this page's in-memory grace period. */ }
+        return silenceUntil;
+    }
+    function scheduleReminder() {
+        window.clearTimeout(reminderTimer);
+        const remaining = readSilenceUntil() - Date.now();
+        if (remaining > 0) reminderTimer = window.setTimeout(render, Math.min(remaining + 25, 2147483647));
+    }
+    function dismissNotice() {
+        silenceUntil = Date.now() + 10 * 60 * 1000;
+        try { window.localStorage.setItem(silenceKey, String(silenceUntil)); } catch (_) {}
+        render();
+    }
+    window.addEventListener('storage', function(event) {
+        if (event.key === silenceKey) { readSilenceUntil(); render(); }
+    });
+    function render() {
+        if (!overlay || !document.body) return;
+        const blocked = isPageActive() && failures.size > 0 && Date.now() >= readSilenceUntil();
+        scheduleReminder();
+        if (blocked && overlay.hidden) {
+            oldOverflow = document.body.style.overflow;
+            oldFocus = document.activeElement;
+            document.body.style.overflow = 'hidden';
+            overlay.hidden = false;
+            retry.focus();
+        } else if (!blocked && !overlay.hidden) {
+            overlay.hidden = true;
+            document.body.style.overflow = oldOverflow;
+            if (isPageActive() && oldFocus && oldFocus.isConnected) oldFocus.focus();
+        }
+    }
+    function setFailure(key, failed) {
+        if (failed) failures.add(key); else failures.delete(key);
+        render();
+    }
+    window.siteAdvertisingGuard = {setFailure: setFailure, afterActiveDelay: afterActiveDelay, isPageActive: isPageActive};
+    function isAdvertisingScript(node) {
+        if (!node || node.tagName !== 'SCRIPT' || !node.src) return false;
+        try {
+            const host = new URL(node.src, document.baseURI).hostname;
+            return hosts.some(function(value) { return host === value || host.endsWith('.' + value); });
+        } catch (_) { return false; }
+    }
+    function scriptTimedOut(record) {
+        if (!record.node.isConnected) { pendingScripts.delete(record); return; }
+        record.timedOut = true;
+        setFailure(record.key, true);
+    }
+    function track(node) {
+        if (!isAdvertisingScript(node)) return null;
+        if (records.has(node)) return records.get(node);
+        const record = {key: 'page-script-' + (++serial), node: node, cancel: null, timedOut: false};
+        records.set(node, record);
+        pendingScripts.add(record);
+        record.cancel = afterActiveDelay(function() { scriptTimedOut(record); }, 15000);
+        return record;
+    }
+    function finish(event, failed) {
+        const record = track(event.target);
+        if (!record) return;
+        record.cancel();
+        pendingScripts.delete(record);
+        setFailure(record.key, failed);
+    }
+    // Capture requests as the existing ad scripts load; do not create probe ads.
+    document.addEventListener('error', function(event) { finish(event, true); }, true);
+    document.addEventListener('load', function(event) { finish(event, false); }, true);
+    function scan() { document.querySelectorAll('script[src]').forEach(track); }
+    new MutationObserver(scan).observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ['src']});
+    scan();
+    document.addEventListener('DOMContentLoaded', function() {
+        overlay = document.getElementById('site-ad-required-overlay');
+        retry = document.getElementById('site-ad-required-retry');
+        if (!overlay || !retry) return;
+        retry.addEventListener('click', dismissNotice);
+        const feedback = document.getElementById('site-ad-required-feedback');
+        feedback.addEventListener('click', function(event) {
+            event.preventDefault();
+            window.alert('请反馈给酷安@大侠阿木');
+        });
+        document.addEventListener('keydown', function(event) {
+            if (overlay.hidden) return;
+            if (event.key === 'Escape') {
+                event.preventDefault(); event.stopImmediatePropagation(); dismissNotice();
+            } else if (event.key === 'Tab') {
+                event.preventDefault(); event.stopImmediatePropagation();
+                if (document.activeElement === retry) feedback.focus(); else retry.focus();
+            }
+        }, true);
+        render();
+    });
+})();
+</script>
+<!--反屏蔽代码：全站广告加载检测 结束-->
+  <script src="https://cdn.jsdelivr.net/npm/mdui@1.0.2/dist/js/mdui.min.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LNT3VLP0CZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-LNT3VLP0CZ');
+</script>
+<body class="mdui-appbar-with-toolbar mdui-theme-layout-auto mdui-theme-accent-pink">
+  <header class="mdui-appbar mdui-appbar-fixed mdui-shadow-1">
+    <div class="mdui-toolbar">
+        <!--
+        <span class="mdui-btn mdui-btn-icon mdui-ripple mdui-ripple-white"
+        onclick='mdui.$("body").toggleClass("mdui-drawer-body-left");' id="toggle-drawer"><i
+          class="mdui-icon material-icons">menu</i></span>
+        -->
+      <a class="mdui-btn mdui-btn-icon mdui-ripple mdui-ripple-white mdui-hidden-sm-up" onclick="window.history.back()">
+        <i class="mdui-icon material-icons">arrow_back</i>
+      </a>
+      <a href="/" class="mdui-typo-headline">
+	   <div href="/" class="mdui-hidden-xs" style="position:relative;vertical-align:middle; display: inline-block; width: 100px; height: 40px; background: url(https://www.daxiaamu.com/wp-content/uploads/2023/12/daxiaamu.svg) no-repeat left top/100px 40px;" >
+	   </div>          
+        欧加真ROM下载站
+      </a>
+    <div class="mdui-toolbar-spacer"></div>
+    <a href="javascript:;" mdui-menu="{target: '#demo-attr-cascade'}" class="mdui-btn mdui-btn-icon daxiaamu-more">
+      <i class="mdui-icon material-icons">more_vert</i>
+    </a>
+<ul class="mdui-menu mdui-menu-cascade" id="demo-attr-cascade">
+  <li class="mdui-menu-item">
+    <a href="https://optool.daxiaamu.com/wiki_pctool" class="mdui-ripple">
+	<i class="mdui-menu-item-icon mdui-icon material-icons">android</i>
+	一键Root
+	</a>
+  </li>
+  <li class="mdui-menu-item">
+    <a href="/files" class="mdui-ripple">
+	<i class="mdui-menu-item-icon mdui-icon material-icons">cloud_done</i>
+	其他资源
+	</a>
+  </li>
+</ul>
+    </div>
+  </header>
+    <!--<div onclick="window.open('https://space.bilibili.com/317357319')" style="cursor:pointer; margin:auto; max-width:750px; padding-top:30px;"><div class="index-banner-top"><img src="https://optool.daxiaamu.com/content/uploadfile/202302/44df1677253559.png" alt=""/></div>
+</div>
+-->
+<div class="remote_rescue" style="text-align:center; padding-top:20px;">
+  <a class="mdui-chip"href="https://optool.daxiaamu.com/remote_rescue" target="_blank">
+    <span class="mdui-chip-icon mdui-color-blue">
+      <i class="mdui-icon material-icons">face</i>
+    </span>
+    <span class="mdui-chip-title">2026.05.28公告：远程刷机ROOT救砖服务已上线</span>
+  </a>
+</div>
+<style>
+.index-banner-top {
+position: relative;
+height: 0;
+overflow: hidden;
+padding-top:35%;
+}
+.index-banner-top img {
+position: absolute;
+top: 0;
+width: 100%;
+}
+</style>
+<!--弹窗公告开始-->
+<style>
+  .announcement-dialog {
+    border-radius: 8px;
+    max-width: 500px;
+  }
+  .announcement-title {
+    font-weight: bold;
+    font-size: 18px;
+  }
+  .announcement-content {
+    padding: 16px 20px;
+  }
+  .announcement-button {
+    margin-top: 16px;
+  }
+</style>
+<!-- 在body标签结束前添加弹窗的HTML和JavaScript -->
+<div class="mdui-dialog" id="announcementDialog">
+  <div class="mdui-dialog-title announcement-title">重要公告</div>
+  <div class="mdui-dialog-content announcement-content">
+    1. 本站所有文件均已同步至<class style="color:red">【夸克网盘】</class>，如遇链接失效、文件缺失，请酷安反馈给@大侠阿木；      
+    <br>
+    2. 2026最新一键ROOT教程。<a href="https://www.bilibili.com/video/BV1AnCTBNEaE/?spm_id_from=333.337">教程在这里</a>;
+    <br>
+    3. 远程刷机救砖找大侠阿木。<a href="https://120.oplus.icu">联系大侠阿木</a>;
+    <br>
+    4. 请勿反馈【官方链接】的任何问题，【官方链接】能否访问与本站无关；
+    <br>
+    5. 部分【最新版】的全量包可能属于灰度阶段（尚未向所有用户推送），片面的【追新】不一定是最好的，请自己负责；
+     <br>
+    6. 没有找到你想要的ROM？人人都可以<a href="https://www.daxiaamu.com/8624/">为本站贡献ROM</a>。
+    <br><br>
+    （本公告1小时内不重复弹出）
+  </div>
+  <div class="mdui-dialog-actions">
+    <button class="mdui-btn mdui-ripple mdui-color-theme-accent announcement-button" id="announcementConfirm">我知道了</button>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // 检查是否应该显示弹窗
+    function shouldShowAnnouncement() {
+      const lastShown = localStorage.getItem('lastAnnouncementShown');
+      if (!lastShown) return true;
+      const now = new Date().getTime();
+      const oneHour = 60 * 60 * 1000;
+      return (now - lastShown) > oneHour;
+    }
+    // 初始化对话框（但不立即打开）
+    const dialog = new mdui.Dialog('#announcementDialog', {
+      history: false, // 关键设置：禁用历史记录，防止返回
+      modal: true    // 模态对话框
+    });
+    // 如果需要显示，则弹出
+    if (shouldShowAnnouncement()) {
+      dialog.open();
+      localStorage.setItem('lastAnnouncementShown', new Date().getTime());
+    }
+    // 点击按钮只关闭对话框（不会返回页面）
+    document.getElementById('announcementConfirm').addEventListener('click', function(e) {
+      e.preventDefault();
+      dialog.close();
+    });
+  });
+</script>
+<!--弹窗公告结束-->
+<!--空文件列表补丁-->
+<script>
+// 首次加载和 PJAX 导航后，隐藏没有文件或子目录的整个列表卡片。
+function updateFileListVisibility() {
+    const fileList = document.getElementById('file-list');
+    const panel = document.getElementById('file-list-panel');
+    if (!fileList || !panel) return;
+    // data-sort 仅标记真实文件和子目录，排除标题行和返回链接。
+    panel.hidden = !fileList.querySelector('li[data-sort]');
+}
+document.addEventListener('DOMContentLoaded', updateFileListVisibility);
+document.addEventListener('pjax:complete', updateFileListVisibility);
+</script>
+<!--空文件列表补丁-->
+        <!--自定义头部-->
+  <div class="mdui-container" style="max-width:960px;">
+    <!--README标题同步：随PJAX页面内容一起替换，保留当前页原标题与网站名称。-->
+    <span id="om-page-original-title" hidden>Home - OPPO手机官方ROM - 欧加真ROM下载站</span>
+    <span id="om-page-sitename" hidden>欧加真ROM下载站</span>
+    <ul class="mdui-menu" id="admin-menu">
+      <li class="mdui-menu-item">
+        <a href="javascript:;" class="mdui-ripple back"><i
+            class="mdui-menu-item-icon mdui-icon material-icons">arrow_back</i>返回上一页</a>
+      </li>
+    </ul>
+    <i id="mouseplace" style="position: absolute"></i>
+    <div class="mdui-dialog" id="login_input">
+      <div class="mdui-dialog-title">登录</div>
+      <div class="mdui-dialog-content" style="height: 108px">
+        <form action="?admin" method="post" onsubmit="return sha1loginpass(this);">
+          <div class="mdui-textfield mdui-textfield-floating-label">
+            <i class="mdui-icon material-icons">lock</i><label class="mdui-textfield-label">密码</label>
+            <input class="mdui-textfield-input" id="login_input" name="password1" type="password">
+            <input name="timestamp" type="hidden" value="">
+          </div>
+      </div>
+      <div class="mdui-dialog-actions">
+        <button class="mdui-btn mdui-ripple" mdui-dialog-close="" id="login_close">取消</button>
+        <button id="login_btn_bak" class="mdui-btn mdui-ripple" type="submit" value="Login">
+          登录
+        </button>
+        </form>
+      </div>
+    </div>
+    
+    
+    <div class="mdui-typo mdui-shadow-3 markdown" style="padding: 20px; margin: 20px 0; overflow-x: scroll" id="head">
+      <pre><code id="head-md">**降级包**
+- [ColorOS 17 降级到 ColorOS 16、OxygenOS16、RealmeUI 7 降级包](https://www.daxiaamu.com/8848/)
+- 
+**📺 ROOT教程**
+- [无需下载全量包一键ROOT视频教程](https://www.bilibili.com/video/BV1AnCTBNEaE/?spm_id_from=333.337)
+
+**📤 自助提取全量包不求人**
+- [收到更新后，如何自行提取全量包呢？](https://www.daxiaamu.com/8624/)
+
+**🔧 远程服务**
+- [救砖/ROOT/升降级](https://optool.daxiaamu.com/remote_rescue)
+
+**📢 获取最新消息**
+- [酷安关注@大侠阿木](https://coolapk.com/u/%E5%A4%A7%E4%BE%A0%E9%98%BF%E6%9C%A8)
+
+**✅ 一加官方验机（免费）**
+
+输入IMEI即可查询激活日期：[一加英国](https://service.oneplus.com/uk/warranty-check)、[一加印度](https://service.oneplus.com/in/check)</code></pre>
+    </div>
+    
+    
+    <div class="mdui-typo mdui-shadow-3 markdown" style="padding: 20px; margin: 20px 0; overflow-x: scroll" id="readme">
+      <pre><code id="readme-md"># OPPO手机官方ROM
+
+## 说明
+
+- 空间有限，部分ROM只提供官方链接，请您包涵
+- 如果需要ROM传到网盘（抱歉您无法指定具体网盘），您可以反馈给酷安@大侠阿木 
+</code></pre>
+    </div>
+    
+    <div id="file-list-panel" class="mdui-row mdui-shadow-3" style="margin: 20px 0; border-radius: 8px">
+      <ul class="mdui-list" id="file-list">
+        <li class="mdui-list-item mdui-ripple">
+          <div class="mdui-row mdui-col-xs-12">
+            <div class="mdui-col-xs-12 mdui-col-sm-7">
+              File<i class="mdui-icon material-icons icon-sort" data-sort="name"
+                data-order="less">expand_less</i>
+            </div>
+            <div class="mdui-col-sm-3 mdui-text-right">
+              EditTime<i class="mdui-icon material-icons icon-sort" data-sort="date"
+                data-order="less">expand_less</i>
+            </div>
+            <div class="mdui-col-sm-2 mdui-text-right">
+              Size<i class="mdui-icon material-icons icon-sort" data-sort="size"
+                data-order="less">expand_less</i>
+            </div>
+          </div>
+        </li>
+        <li class="mdui-list-item mdui-ripple back-page">
+          <a href="/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-7">
+                <i class="mdui-icon material-icons">arrow_upward</i>
+              </div>
+              <div class="mdui-col-xs-3 mdui-text-right"></div>
+              <div class="mdui-col-xs-2 mdui-text-right"></div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="_backup_20261127_FindN5_PKH120"
+          data-sort-date="2026-11-27 00:07:00" data-sort-size="2.24 KB" style="padding-right: 36px">
+          <a href="_backup_20261127_FindN5_PKH120/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  _backup_20261127_FindN5_PKH120
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-11-27 00:07:00
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                2.24 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="_backup_20261127_N5sat_dedup"
+          data-sort-date="2026-11-27 00:36:57" data-sort-size="95.38 KB" style="padding-right: 36px">
+          <a href="_backup_20261127_N5sat_dedup/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  _backup_20261127_N5sat_dedup
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-11-27 00:36:57
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                95.38 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A1"
+          data-sort-date="2026-10-25 12:13:52" data-sort-size="9.61 KB" style="padding-right: 36px">
+          <a href="OPPO A1/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A1
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:52
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                9.61 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A1 Pro"
+          data-sort-date="2026-10-25 11:40:45" data-sort-size="8.49 KB" style="padding-right: 36px">
+          <a href="OPPO A1 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A1 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:40:45
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                8.49 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A11"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="11.88 KB" style="padding-right: 36px">
+          <a href="OPPO A11/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A11
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                11.88 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A11n"
+          data-sort-date="2026-10-25 11:41:00" data-sort-size="470 B" style="padding-right: 36px">
+          <a href="OPPO A11n/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A11n
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:41:00
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                470 B
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A11s"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="18.74 KB" style="padding-right: 36px">
+          <a href="OPPO A11s/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A11s
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                18.74 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A11x"
+          data-sort-date="2026-10-25 14:40:18" data-sort-size="19.56 KB" style="padding-right: 36px">
+          <a href="OPPO A11x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A11x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 14:40:18
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                19.56 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A1i"
+          data-sort-date="2026-11-18 21:26:22" data-sort-size="2.2 KB" style="padding-right: 36px">
+          <a href="OPPO A1i/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A1i
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-11-18 21:26:22
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                2.2 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A1i A2m"
+          data-sort-date="2026-10-25 11:41:09" data-sort-size="8.71 KB" style="padding-right: 36px">
+          <a href="OPPO A1i A2m/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A1i A2m
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:41:09
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                8.71 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A2"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="2.32 KB" style="padding-right: 36px">
+          <a href="OPPO A2/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A2
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                2.32 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A2 Pro"
+          data-sort-date="2026-10-25 11:41:17" data-sort-size="10.53 KB" style="padding-right: 36px">
+          <a href="OPPO A2 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A2 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:41:17
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                10.53 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A2x"
+          data-sort-date="2026-10-25 11:41:23" data-sort-size="9.01 KB" style="padding-right: 36px">
+          <a href="OPPO A2x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A2x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:41:23
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                9.01 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A3"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="6.73 KB" style="padding-right: 36px">
+          <a href="OPPO A3/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A3
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                6.73 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A3 Pro"
+          data-sort-date="2026-10-25 11:41:31" data-sort-size="9.61 KB" style="padding-right: 36px">
+          <a href="OPPO A3 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A3 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:41:31
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                9.61 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A3 活力版"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="7.46 KB" style="padding-right: 36px">
+          <a href="OPPO A3 活力版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A3 活力版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                7.46 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A35"
+          data-sort-date="2026-10-25 11:41:40" data-sort-size="1.63 KB" style="padding-right: 36px">
+          <a href="OPPO A35/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A35
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:41:40
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                1.63 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A36"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="57.53 KB" style="padding-right: 36px">
+          <a href="OPPO A36/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A36
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                57.53 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A3i"
+          data-sort-date="2026-10-25 11:41:48" data-sort-size="6.98 KB" style="padding-right: 36px">
+          <a href="OPPO A3i/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A3i
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:41:48
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                6.98 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A3x"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="7.37 KB" style="padding-right: 36px">
+          <a href="OPPO A3x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A3x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                7.37 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A5"
+          data-sort-date="2026-10-25 14:44:18" data-sort-size="23.91 KB" style="padding-right: 36px">
+          <a href="OPPO A5/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A5
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 14:44:18
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                23.91 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A5 Pro"
+          data-sort-date="2026-10-25 11:41:59" data-sort-size="18.78 KB" style="padding-right: 36px">
+          <a href="OPPO A5 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A5 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:41:59
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                18.78 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A5 活力版"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="8.6 KB" style="padding-right: 36px">
+          <a href="OPPO A5 活力版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A5 活力版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                8.6 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A52"
+          data-sort-date="2026-10-25 14:50:08" data-sort-size="25.9 KB" style="padding-right: 36px">
+          <a href="OPPO A52/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A52
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 14:50:08
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                25.9 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A53"
+          data-sort-date="2026-10-25 14:59:02" data-sort-size="193.62 KB" style="padding-right: 36px">
+          <a href="OPPO A53/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A53
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 14:59:02
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                193.62 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A55"
+          data-sort-date="2026-10-25 15:06:04" data-sort-size="112.55 KB" style="padding-right: 36px">
+          <a href="OPPO A55/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A55
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:06:04
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                112.55 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A55 全网通版"
+          data-sort-date="2026-10-25 11:42:08" data-sort-size="65.4 KB" style="padding-right: 36px">
+          <a href="OPPO A55 全网通版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A55 全网通版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:42:08
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                65.4 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A56"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="93.23 KB" style="padding-right: 36px">
+          <a href="OPPO A56/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A56
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                93.23 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A57"
+          data-sort-date="2026-10-25 11:42:16" data-sort-size="27.06 KB" style="padding-right: 36px">
+          <a href="OPPO A57/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A57
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:42:16
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                27.06 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A5x"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="17.66 KB" style="padding-right: 36px">
+          <a href="OPPO A5x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A5x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                17.66 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A6"
+          data-sort-date="2026-10-25 11:42:24" data-sort-size="10.36 KB" style="padding-right: 36px">
+          <a href="OPPO A6/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A6
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:42:24
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                10.36 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A6 GT"
+          data-sort-date="2026-10-25 11:42:35" data-sort-size="18.28 KB" style="padding-right: 36px">
+          <a href="OPPO A6 GT/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A6 GT
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:42:35
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                18.28 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A6 Pro"
+          data-sort-date="2026-10-25 11:42:42" data-sort-size="20.04 KB" style="padding-right: 36px">
+          <a href="OPPO A6 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A6 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:42:42
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                20.04 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A6c"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="6.75 KB" style="padding-right: 36px">
+          <a href="OPPO A6c/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A6c
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                6.75 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A6i"
+          data-sort-date="2026-10-25 11:42:52" data-sort-size="14.48 KB" style="padding-right: 36px">
+          <a href="OPPO A6i/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A6i
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:42:52
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                14.48 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A6s"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="40.92 KB" style="padding-right: 36px">
+          <a href="OPPO A6s/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A6s
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                40.92 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A6s Pro"
+          data-sort-date="2026-10-25 11:43:03" data-sort-size="11.19 KB" style="padding-right: 36px">
+          <a href="OPPO A6s Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A6s Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:43:03
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                11.19 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A6v"
+          data-sort-date="2026-10-25 11:43:09" data-sort-size="13.38 KB" style="padding-right: 36px">
+          <a href="OPPO A6v/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A6v
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:43:09
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                13.38 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A6x"
+          data-sort-date="2026-10-25 11:43:15" data-sort-size="21.66 KB" style="padding-right: 36px">
+          <a href="OPPO A6x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A6x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:43:15
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                21.66 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A7"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="1.65 KB" style="padding-right: 36px">
+          <a href="OPPO A7/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A7
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                1.65 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A7 Pro"
+          data-sort-date="2026-11-11 05:25:15" data-sort-size="1.75 KB" style="padding-right: 36px">
+          <a href="OPPO A7 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A7 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-11-11 05:25:15
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                1.75 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A7 Pro Max"
+          data-sort-date="2026-11-11 05:51:31" data-sort-size="2.92 KB" style="padding-right: 36px">
+          <a href="OPPO A7 Pro Max/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A7 Pro Max
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-11-11 05:51:31
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                2.92 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A72"
+          data-sort-date="2026-10-25 15:12:11" data-sort-size="115.21 KB" style="padding-right: 36px">
+          <a href="OPPO A72/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A72
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:12:11
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                115.21 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A7i"
+          data-sort-date="2026-11-11 02:23:13" data-sort-size="1.86 KB" style="padding-right: 36px">
+          <a href="OPPO A7i/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A7i
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-11-11 02:23:13
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                1.86 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A7n"
+          data-sort-date="2026-10-25 11:43:23" data-sort-size="466 B" style="padding-right: 36px">
+          <a href="OPPO A7n/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A7n
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:43:23
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                466 B
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A7x"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="1.89 KB" style="padding-right: 36px">
+          <a href="OPPO A7x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A7x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                1.89 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A8"
+          data-sort-date="2026-10-25 11:43:32" data-sort-size="1.65 KB" style="padding-right: 36px">
+          <a href="OPPO A8/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A8
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:43:32
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                1.65 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A9"
+          data-sort-date="2026-10-25 15:14:04" data-sort-size="21.25 KB" style="padding-right: 36px">
+          <a href="OPPO A9/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A9
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:14:04
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                21.25 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A91"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="11.17 KB" style="padding-right: 36px">
+          <a href="OPPO A91/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A91
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                11.17 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A92s"
+          data-sort-date="2026-10-25 11:43:40" data-sort-size="39.03 KB" style="padding-right: 36px">
+          <a href="OPPO A92s/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A92s
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:43:40
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                39.03 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A92s 全网通版"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="76.24 KB" style="padding-right: 36px">
+          <a href="OPPO A92s 全网通版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A92s 全网通版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                76.24 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A93"
+          data-sort-date="2026-10-25 15:20:35" data-sort-size="18.67 KB" style="padding-right: 36px">
+          <a href="OPPO A93/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A93
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:20:35
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                18.67 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A93s"
+          data-sort-date="2026-10-25 11:43:48" data-sort-size="82.43 KB" style="padding-right: 36px">
+          <a href="OPPO A93s/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A93s
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:43:48
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                82.43 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A95"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="48.06 KB" style="padding-right: 36px">
+          <a href="OPPO A95/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A95
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                48.06 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A96"
+          data-sort-date="2026-10-25 15:26:32" data-sort-size="20.05 KB" style="padding-right: 36px">
+          <a href="OPPO A96/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A96
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:26:32
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                20.05 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A97"
+          data-sort-date="2026-10-25 11:43:56" data-sort-size="64.26 KB" style="padding-right: 36px">
+          <a href="OPPO A97/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A97
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:43:56
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                64.26 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO A9x"
+          data-sort-date="2026-10-25 15:29:06" data-sort-size="18.27 KB" style="padding-right: 36px">
+          <a href="OPPO A9x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO A9x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:29:06
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                18.27 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Ace2"
+          data-sort-date="2026-10-25 11:44:02" data-sort-size="78.91 KB" style="padding-right: 36px">
+          <a href="OPPO Ace2/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Ace2
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:44:02
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                78.91 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find N"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="14.67 KB" style="padding-right: 36px">
+          <a href="OPPO Find N/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find N
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                14.67 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find N2"
+          data-sort-date="2026-10-25 11:44:12" data-sort-size="42.75 KB" style="padding-right: 36px">
+          <a href="OPPO Find N2/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find N2
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:44:12
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                42.75 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find N2 Flip"
+          data-sort-date="2026-10-25 11:44:19" data-sort-size="40.83 KB" style="padding-right: 36px">
+          <a href="OPPO Find N2 Flip/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find N2 Flip
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:44:19
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                40.83 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find N3"
+          data-sort-date="2026-10-25 11:44:25" data-sort-size="47.49 KB" style="padding-right: 36px">
+          <a href="OPPO Find N3/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find N3
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:44:25
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                47.49 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find N3 Flip"
+          data-sort-date="2026-10-25 11:44:32" data-sort-size="28.86 KB" style="padding-right: 36px">
+          <a href="OPPO Find N3 Flip/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find N3 Flip
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:44:32
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                28.86 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find N5"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="50.15 KB" style="padding-right: 36px">
+          <a href="OPPO Find N5/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find N5
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                50.15 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find N5 卫星通信版"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="28.4 KB" style="padding-right: 36px">
+          <a href="OPPO Find N5 卫星通信版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find N5 卫星通信版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                28.4 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find N6"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="27.15 KB" style="padding-right: 36px">
+          <a href="OPPO Find N6/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find N6
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                27.15 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find N6 卫星通信版"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="38.38 KB" style="padding-right: 36px">
+          <a href="OPPO Find N6 卫星通信版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find N6 卫星通信版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                38.38 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X"
+          data-sort-date="2026-10-25 15:33:43" data-sort-size="28.71 KB" style="padding-right: 36px">
+          <a href="OPPO Find X/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:33:43
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                28.71 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X10"
+          data-sort-date="2026-10-25 11:45:04" data-sort-size="14.59 KB" style="padding-right: 36px">
+          <a href="OPPO Find X10/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X10
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:45:04
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                14.59 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X10 E"
+          data-sort-date="2026-10-25 11:45:10" data-sort-size="13.26 KB" style="padding-right: 36px">
+          <a href="OPPO Find X10 E/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X10 E
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:45:10
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                13.26 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X10 Pro Max"
+          data-sort-date="2026-10-25 11:45:17" data-sort-size="14.84 KB" style="padding-right: 36px">
+          <a href="OPPO Find X10 Pro Max/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X10 Pro Max
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:45:17
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                14.84 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X2"
+          data-sort-date="2026-10-25 15:40:05" data-sort-size="167.42 KB" style="padding-right: 36px">
+          <a href="OPPO Find X2/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X2
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:40:05
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                167.42 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X2 Pro"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="77.98 KB" style="padding-right: 36px">
+          <a href="OPPO Find X2 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X2 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                77.98 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X3"
+          data-sort-date="2026-10-25 11:45:25" data-sort-size="74.76 KB" style="padding-right: 36px">
+          <a href="OPPO Find X3/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X3
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:45:25
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                74.76 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X3 Pro"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="24.24 KB" style="padding-right: 36px">
+          <a href="OPPO Find X3 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X3 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                24.24 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X5"
+          data-sort-date="2026-10-25 11:45:33" data-sort-size="25.75 KB" style="padding-right: 36px">
+          <a href="OPPO Find X5/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X5
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:45:33
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                25.75 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X5 Pro"
+          data-sort-date="2026-10-25 11:45:40" data-sort-size="27.67 KB" style="padding-right: 36px">
+          <a href="OPPO Find X5 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X5 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:45:40
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                27.67 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X5 Pro 天玑版"
+          data-sort-date="2026-10-25 11:45:48" data-sort-size="42.41 KB" style="padding-right: 36px">
+          <a href="OPPO Find X5 Pro 天玑版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X5 Pro 天玑版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:45:48
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                42.41 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X6"
+          data-sort-date="2026-10-25 11:45:55" data-sort-size="45.74 KB" style="padding-right: 36px">
+          <a href="OPPO Find X6/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X6
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:45:55
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                45.74 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X6 Pro"
+          data-sort-date="2026-10-25 11:46:02" data-sort-size="79.85 KB" style="padding-right: 36px">
+          <a href="OPPO Find X6 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X6 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:46:02
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                79.85 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X7"
+          data-sort-date="2026-10-25 11:46:09" data-sort-size="63.22 KB" style="padding-right: 36px">
+          <a href="OPPO Find X7/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X7
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:46:09
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                63.22 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X7 Ultra"
+          data-sort-date="2026-10-25 11:46:15" data-sort-size="44.9 KB" style="padding-right: 36px">
+          <a href="OPPO Find X7 Ultra/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X7 Ultra
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:46:15
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                44.9 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X7 Ultra 卫星通信版"
+          data-sort-date="2026-10-25 11:46:23" data-sort-size="26.32 KB" style="padding-right: 36px">
+          <a href="OPPO Find X7 Ultra 卫星通信版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X7 Ultra 卫星通信版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:46:23
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                26.32 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X8"
+          data-sort-date="2026-10-25 11:46:29" data-sort-size="55.78 KB" style="padding-right: 36px">
+          <a href="OPPO Find X8/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X8
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:46:29
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                55.78 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X8 Pro"
+          data-sort-date="2026-10-25 11:46:36" data-sort-size="57.12 KB" style="padding-right: 36px">
+          <a href="OPPO Find X8 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X8 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:46:36
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                57.12 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X8 Pro 卫星通信版"
+          data-sort-date="2026-10-25 11:46:43" data-sort-size="81.54 KB" style="padding-right: 36px">
+          <a href="OPPO Find X8 Pro 卫星通信版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X8 Pro 卫星通信版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:46:43
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                81.54 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X8 Ultra"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="57.73 KB" style="padding-right: 36px">
+          <a href="OPPO Find X8 Ultra/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X8 Ultra
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                57.73 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X8 Ultra 卫星通信版"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="82.33 KB" style="padding-right: 36px">
+          <a href="OPPO Find X8 Ultra 卫星通信版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X8 Ultra 卫星通信版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                82.33 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X8s"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="51.13 KB" style="padding-right: 36px">
+          <a href="OPPO Find X8s/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X8s
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                51.13 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X8s+"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="51.16 KB" style="padding-right: 36px">
+          <a href="OPPO Find X8s%2B/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X8s+
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                51.16 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X9"
+          data-sort-date="2026-10-25 11:34:29" data-sort-size="102.38 KB" style="padding-right: 36px">
+          <a href="OPPO Find X9/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X9
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:34:29
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                102.38 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X9 Pro"
+          data-sort-date="2026-10-25 11:47:16" data-sort-size="69.65 KB" style="padding-right: 36px">
+          <a href="OPPO Find X9 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X9 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:47:16
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                69.65 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X9 Pro 卫星通信版"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="29.77 KB" style="padding-right: 36px">
+          <a href="OPPO Find X9 Pro 卫星通信版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X9 Pro 卫星通信版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                29.77 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X9 Ultra"
+          data-sort-date="2026-10-25 11:47:30" data-sort-size="61.35 KB" style="padding-right: 36px">
+          <a href="OPPO Find X9 Ultra/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X9 Ultra
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:47:30
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                61.35 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X9 Ultra 卫星通信版"
+          data-sort-date="2026-10-25 11:47:36" data-sort-size="36.19 KB" style="padding-right: 36px">
+          <a href="OPPO Find X9 Ultra 卫星通信版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X9 Ultra 卫星通信版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:47:36
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                36.19 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X9s"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="13.9 KB" style="padding-right: 36px">
+          <a href="OPPO Find X9s/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X9s
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                13.9 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Find X9s Pro"
+          data-sort-date="2026-10-25 11:47:44" data-sort-size="26.33 KB" style="padding-right: 36px">
+          <a href="OPPO Find X9s Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Find X9s Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:47:44
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                26.33 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K10"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="16.6 KB" style="padding-right: 36px">
+          <a href="OPPO K10/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K10
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                16.6 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K10 Pro"
+          data-sort-date="2026-10-25 11:47:52" data-sort-size="20.38 KB" style="padding-right: 36px">
+          <a href="OPPO K10 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K10 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:47:52
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                20.38 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K10x"
+          data-sort-date="2026-10-25 11:48:00" data-sort-size="14.96 KB" style="padding-right: 36px">
+          <a href="OPPO K10x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K10x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:48:00
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                14.96 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K11"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="21.05 KB" style="padding-right: 36px">
+          <a href="OPPO K11/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K11
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                21.05 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K11x"
+          data-sort-date="2026-10-25 11:48:09" data-sort-size="19.22 KB" style="padding-right: 36px">
+          <a href="OPPO K11x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K11x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:48:09
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                19.22 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K12"
+          data-sort-date="2026-10-25 11:48:16" data-sort-size="31.73 KB" style="padding-right: 36px">
+          <a href="OPPO K12/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K12
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:48:16
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                31.73 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K12 Plus"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="34.75 KB" style="padding-right: 36px">
+          <a href="OPPO K12 Plus/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K12 Plus
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                34.75 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K12s"
+          data-sort-date="2026-10-25 11:48:27" data-sort-size="23.49 KB" style="padding-right: 36px">
+          <a href="OPPO K12s/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K12s
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:48:27
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                23.49 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K12x"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="19.66 KB" style="padding-right: 36px">
+          <a href="OPPO K12x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K12x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                19.66 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K13 5G"
+          data-sort-date="2026-10-25 11:48:35" data-sort-size="3.7 KB" style="padding-right: 36px">
+          <a href="OPPO K13 5G/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K13 5G
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:48:35
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                3.7 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K13 Turbo"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="19.06 KB" style="padding-right: 36px">
+          <a href="OPPO K13 Turbo/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K13 Turbo
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                19.06 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K13 Turbo Pro"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="31.35 KB" style="padding-right: 36px">
+          <a href="OPPO K13 Turbo Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K13 Turbo Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                31.35 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K15"
+          data-sort-date="2026-10-28 20:39:44" data-sort-size="1.61 KB" style="padding-right: 36px">
+          <a href="OPPO K15/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K15
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-28 20:39:44
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                1.61 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K15 Pro"
+          data-sort-date="2026-10-25 11:48:52" data-sort-size="11.55 KB" style="padding-right: 36px">
+          <a href="OPPO K15 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K15 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:48:52
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                11.55 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K15 Pro+"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="9.58 KB" style="padding-right: 36px">
+          <a href="OPPO K15 Pro%2B/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K15 Pro+
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                9.58 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K15s"
+          data-sort-date="2026-11-18 21:49:26" data-sort-size="1.67 KB" style="padding-right: 36px">
+          <a href="OPPO K15s/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K15s
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-11-18 21:49:26
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                1.67 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K3"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="12.48 KB" style="padding-right: 36px">
+          <a href="OPPO K3/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K3
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                12.48 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K5"
+          data-sort-date="2026-10-25 11:49:07" data-sort-size="9.44 KB" style="padding-right: 36px">
+          <a href="OPPO K5/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K5
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:49:07
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                9.44 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K7x"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="84.13 KB" style="padding-right: 36px">
+          <a href="OPPO K7x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K7x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                84.13 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K9"
+          data-sort-date="2026-10-25 11:49:15" data-sort-size="68.88 KB" style="padding-right: 36px">
+          <a href="OPPO K9/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K9
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:49:15
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                68.88 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K9 Pro"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="69.05 KB" style="padding-right: 36px">
+          <a href="OPPO K9 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K9 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                69.05 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K9s"
+          data-sort-date="2026-10-25 11:49:23" data-sort-size="14.12 KB" style="padding-right: 36px">
+          <a href="OPPO K9s/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K9s
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:49:23
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                14.12 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO K9x"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="64.24 KB" style="padding-right: 36px">
+          <a href="OPPO K9x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO K9x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                64.24 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad"
+          data-sort-date="2026-10-25 11:49:31" data-sort-size="15.08 KB" style="padding-right: 36px">
+          <a href="OPPO Pad/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:49:31
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                15.08 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad 2"
+          data-sort-date="2026-10-25 11:49:37" data-sort-size="33.13 KB" style="padding-right: 36px">
+          <a href="OPPO Pad 2/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad 2
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:49:37
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                33.13 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad 3"
+          data-sort-date="2026-10-25 11:49:44" data-sort-size="5.71 KB" style="padding-right: 36px">
+          <a href="OPPO Pad 3/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad 3
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:49:44
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                5.71 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad 3 Pro"
+          data-sort-date="2026-10-25 11:49:50" data-sort-size="9.91 KB" style="padding-right: 36px">
+          <a href="OPPO Pad 3 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad 3 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:49:50
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                9.91 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad 4 Pro"
+          data-sort-date="2026-10-25 11:49:57" data-sort-size="26.22 KB" style="padding-right: 36px">
+          <a href="OPPO Pad 4 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad 4 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:49:57
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                26.22 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad 5"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="7.47 KB" style="padding-right: 36px">
+          <a href="OPPO Pad 5/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad 5
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                7.47 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad 5 Pro"
+          data-sort-date="2026-10-25 11:50:11" data-sort-size="18.74 KB" style="padding-right: 36px">
+          <a href="OPPO Pad 5 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad 5 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:50:11
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                18.74 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad 6"
+          data-sort-date="2026-10-25 11:50:17" data-sort-size="10.96 KB" style="padding-right: 36px">
+          <a href="OPPO Pad 6/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad 6
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:50:17
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                10.96 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad Air"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="7.39 KB" style="padding-right: 36px">
+          <a href="OPPO Pad Air/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad Air
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                7.39 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad Air 2"
+          data-sort-date="2026-10-25 11:50:26" data-sort-size="9.94 KB" style="padding-right: 36px">
+          <a href="OPPO Pad Air 2/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad Air 2
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:50:26
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                9.94 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad Air5"
+          data-sort-date="2026-10-25 11:50:32" data-sort-size="4.4 KB" style="padding-right: 36px">
+          <a href="OPPO Pad Air5/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad Air5
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:50:32
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                4.4 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad Mini"
+          data-sort-date="2026-10-25 11:50:39" data-sort-size="17.77 KB" style="padding-right: 36px">
+          <a href="OPPO Pad Mini/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad Mini
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:50:39
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                17.77 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Pad SE"
+          data-sort-date="2026-10-25 11:50:45" data-sort-size="18.19 KB" style="padding-right: 36px">
+          <a href="OPPO Pad SE/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Pad SE
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:50:45
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                18.19 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO R15"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="2.13 KB" style="padding-right: 36px">
+          <a href="OPPO R15/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO R15
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                2.13 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO R15 梦镜版"
+          data-sort-date="2026-10-25 11:50:53" data-sort-size="2.19 KB" style="padding-right: 36px">
+          <a href="OPPO R15 梦镜版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO R15 梦镜版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:50:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                2.19 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO R15x"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="2.14 KB" style="padding-right: 36px">
+          <a href="OPPO R15x/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO R15x
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                2.14 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO R17"
+          data-sort-date="2026-10-25 11:51:03" data-sort-size="2.13 KB" style="padding-right: 36px">
+          <a href="OPPO R17/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO R17
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:51:03
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                2.13 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO R17 Pro"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="2.16 KB" style="padding-right: 36px">
+          <a href="OPPO R17 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO R17 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                2.16 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno"
+          data-sort-date="2026-10-25 15:43:48" data-sort-size="20.52 KB" style="padding-right: 36px">
+          <a href="OPPO Reno/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:43:48
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                20.52 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno 10 倍变焦版"
+          data-sort-date="2026-10-25 15:50:33" data-sort-size="21.9 KB" style="padding-right: 36px">
+          <a href="OPPO Reno 10 倍变焦版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno 10 倍变焦版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:50:33
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                21.9 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno Ace"
+          data-sort-date="2026-10-25 11:51:11" data-sort-size="17.95 KB" style="padding-right: 36px">
+          <a href="OPPO Reno Ace/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno Ace
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:51:11
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                17.95 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno Z"
+          data-sort-date="2026-10-25 15:53:21" data-sort-size="12.45 KB" style="padding-right: 36px">
+          <a href="OPPO Reno Z/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno Z
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:53:21
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                12.45 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno10"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="23.65 KB" style="padding-right: 36px">
+          <a href="OPPO Reno10/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno10
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                23.65 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno10 Pro"
+          data-sort-date="2026-10-25 11:51:20" data-sort-size="9.4 KB" style="padding-right: 36px">
+          <a href="OPPO Reno10 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno10 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:51:20
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                9.4 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno10 Pro+"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="19.12 KB" style="padding-right: 36px">
+          <a href="OPPO Reno10 Pro%2B/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno10 Pro+
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                19.12 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno11"
+          data-sort-date="2026-10-25 11:51:30" data-sort-size="33.87 KB" style="padding-right: 36px">
+          <a href="OPPO Reno11/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno11
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:51:30
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                33.87 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno11 Pro"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="29.2 KB" style="padding-right: 36px">
+          <a href="OPPO Reno11 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno11 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                29.2 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno12"
+          data-sort-date="2026-10-25 11:51:38" data-sort-size="18.44 KB" style="padding-right: 36px">
+          <a href="OPPO Reno12/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno12
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:51:38
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                18.44 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno12 Pro"
+          data-sort-date="2026-10-25 11:51:45" data-sort-size="37.05 KB" style="padding-right: 36px">
+          <a href="OPPO Reno12 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno12 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:51:45
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                37.05 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno13"
+          data-sort-date="2026-10-25 11:51:52" data-sort-size="10.15 KB" style="padding-right: 36px">
+          <a href="OPPO Reno13/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno13
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:51:52
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                10.15 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno13 Pro"
+          data-sort-date="2026-10-25 11:51:58" data-sort-size="25.65 KB" style="padding-right: 36px">
+          <a href="OPPO Reno13 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno13 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:51:58
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                25.65 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno14"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="30.74 KB" style="padding-right: 36px">
+          <a href="OPPO Reno14/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno14
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                30.74 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno14 Pro"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="31.75 KB" style="padding-right: 36px">
+          <a href="OPPO Reno14 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno14 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                31.75 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno15"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="11.13 KB" style="padding-right: 36px">
+          <a href="OPPO Reno15/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno15
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                11.13 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno15 Pro"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="10.49 KB" style="padding-right: 36px">
+          <a href="OPPO Reno15 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno15 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                10.49 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno15c"
+          data-sort-date="2026-10-25 11:52:31" data-sort-size="10.56 KB" style="padding-right: 36px">
+          <a href="OPPO Reno15c/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno15c
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:52:31
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                10.56 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno16"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="19.51 KB" style="padding-right: 36px">
+          <a href="OPPO Reno16/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno16
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                19.51 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno16 Pro"
+          data-sort-date="2026-10-25 11:52:44" data-sort-size="21.31 KB" style="padding-right: 36px">
+          <a href="OPPO Reno16 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno16 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:52:44
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                21.31 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno17"
+          data-sort-date="2026-11-18 21:49:27" data-sort-size="6.18 KB" style="padding-right: 36px">
+          <a href="OPPO Reno17/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno17
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-11-18 21:49:27
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                6.18 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno17 Pro"
+          data-sort-date="2026-11-18 21:49:27" data-sort-size="5.12 KB" style="padding-right: 36px">
+          <a href="OPPO Reno17 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno17 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-11-18 21:49:27
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                5.12 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno2"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="10.73 KB" style="padding-right: 36px">
+          <a href="OPPO Reno2/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno2
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                10.73 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno2 Z"
+          data-sort-date="2026-10-25 11:52:52" data-sort-size="11.25 KB" style="padding-right: 36px">
+          <a href="OPPO Reno2 Z/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno2 Z
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:52:52
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                11.25 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno3"
+          data-sort-date="2026-10-25 11:52:58" data-sort-size="74.46 KB" style="padding-right: 36px">
+          <a href="OPPO Reno3/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno3
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:52:58
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                74.46 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno3 Pro"
+          data-sort-date="2026-10-25 12:13:53" data-sort-size="70.48 KB" style="padding-right: 36px">
+          <a href="OPPO Reno3 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno3 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:53
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                70.48 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno3 元气版"
+          data-sort-date="2026-10-25 15:53:28" data-sort-size="25.32 KB" style="padding-right: 36px">
+          <a href="OPPO Reno3 元气版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno3 元气版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 15:53:28
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                25.32 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno4"
+          data-sort-date="2026-10-25 16:00:50" data-sort-size="159.84 KB" style="padding-right: 36px">
+          <a href="OPPO Reno4/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno4
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 16:00:50
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                159.84 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno4 Pro"
+          data-sort-date="2026-10-25 16:05:00" data-sort-size="138.7 KB" style="padding-right: 36px">
+          <a href="OPPO Reno4 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno4 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 16:05:00
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                138.7 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno4 SE"
+          data-sort-date="2026-10-25 16:09:37" data-sort-size="99.4 KB" style="padding-right: 36px">
+          <a href="OPPO Reno4 SE/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno4 SE
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 16:09:37
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                99.4 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno5"
+          data-sort-date="2026-10-25 16:13:45" data-sort-size="120.9 KB" style="padding-right: 36px">
+          <a href="OPPO Reno5/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno5
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 16:13:45
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                120.9 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno5 K"
+          data-sort-date="2026-10-25 16:13:54" data-sort-size="104.14 KB" style="padding-right: 36px">
+          <a href="OPPO Reno5 K/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno5 K
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 16:13:54
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                104.14 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno5 Pro"
+          data-sort-date="2026-10-25 11:53:07" data-sort-size="29.36 KB" style="padding-right: 36px">
+          <a href="OPPO Reno5 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno5 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:53:07
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                29.36 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno5 Pro 全网通版"
+          data-sort-date="2026-10-25 12:13:54" data-sort-size="66.08 KB" style="padding-right: 36px">
+          <a href="OPPO Reno5 Pro 全网通版/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno5 Pro 全网通版
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:54
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                66.08 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno5 Pro+"
+          data-sort-date="2026-11-14 00:21:21" data-sort-size="625 B" style="padding-right: 36px">
+          <a href="OPPO Reno5 Pro%2B/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno5 Pro+
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-11-14 00:21:21
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                625 B
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno6"
+          data-sort-date="2026-10-25 11:53:15" data-sort-size="40.82 KB" style="padding-right: 36px">
+          <a href="OPPO Reno6/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno6
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:53:15
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                40.82 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno6 Pro"
+          data-sort-date="2026-10-25 12:13:54" data-sort-size="42.96 KB" style="padding-right: 36px">
+          <a href="OPPO Reno6 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno6 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:54
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                42.96 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno6 Pro+"
+          data-sort-date="2026-10-25 11:53:23" data-sort-size="79.05 KB" style="padding-right: 36px">
+          <a href="OPPO Reno6 Pro%2B/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno6 Pro+
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:53:23
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                79.05 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno7"
+          data-sort-date="2026-10-25 12:13:54" data-sort-size="21.72 KB" style="padding-right: 36px">
+          <a href="OPPO Reno7/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno7
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:54
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                21.72 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno7 Pro"
+          data-sort-date="2026-10-25 11:53:33" data-sort-size="46.29 KB" style="padding-right: 36px">
+          <a href="OPPO Reno7 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno7 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:53:33
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                46.29 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno7 SE"
+          data-sort-date="2026-10-25 12:13:54" data-sort-size="57.53 KB" style="padding-right: 36px">
+          <a href="OPPO Reno7 SE/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno7 SE
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:54
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                57.53 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno8"
+          data-sort-date="2026-10-25 11:53:42" data-sort-size="19.44 KB" style="padding-right: 36px">
+          <a href="OPPO Reno8/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno8
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:53:42
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                19.44 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno8 Pro"
+          data-sort-date="2026-10-25 12:13:54" data-sort-size="19.08 KB" style="padding-right: 36px">
+          <a href="OPPO Reno8 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno8 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:54
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                19.08 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno8 Pro+"
+          data-sort-date="2026-10-25 11:53:51" data-sort-size="30.84 KB" style="padding-right: 36px">
+          <a href="OPPO Reno8 Pro%2B/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno8 Pro+
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:53:51
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                30.84 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno9"
+          data-sort-date="2026-10-25 12:13:54" data-sort-size="21.77 KB" style="padding-right: 36px">
+          <a href="OPPO Reno9/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno9
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:54
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                21.77 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno9 Pro"
+          data-sort-date="2026-10-25 11:54:00" data-sort-size="12.83 KB" style="padding-right: 36px">
+          <a href="OPPO Reno9 Pro/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno9 Pro
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 11:54:00
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                12.83 KB
+              </div>
+            </div>
+          </a>
+        </li>
+        <li class="mdui-list-item mdui-ripple" data-sort data-sort-name="OPPO Reno9 Pro+"
+          data-sort-date="2026-10-25 12:13:54" data-sort-size="35.74 KB" style="padding-right: 36px">
+          <a href="OPPO Reno9 Pro%2B/">
+            <div class="mdui-row mdui-col-sm-12">
+              <div class="mdui-col-xs-12 mdui-col-sm-7 mdui-text-truncate">
+                <i class="mdui-icon material-icons">folder_open</i><span>
+                  OPPO Reno9 Pro+
+                </span>
+              </div>
+              <div class="mdui-col-sm-3 mdui-text-right">
+                2026-10-25 12:13:54
+              </div>
+              <div class="mdui-col-sm-2 mdui-text-right">
+                35.74 KB
+              </div>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+    
+    <script>
+      document.querySelector("#admin-menu").innerHTML +=
+        '<li class="mdui-menu-item"><a href="javascript:void(0);"class="mdui-ripple getalllink"><i class="mdui-menu-item-icon mdui-icon material-icons">link</i>批量链接</a></li>';
+    </script>
+    <script>
+      window.MorePage = undefined;
+    </script>
+  </div>
+<!--反屏蔽代码：可关闭的全站提示 开始-->
+<div id="site-ad-required-overlay" role="alertdialog" aria-modal="true" aria-labelledby="site-ad-required-title" aria-describedby="site-ad-required-description" hidden>
+<div class="site-ad-card">
+<h2 id="site-ad-required-title">诚恳请求您</h2>
+<p id="site-ad-required-description">本站完全免费公益运行6年，访问量逐年增加、服务器和个人投入成本递增，近几年依赖广告收入维持运营。我诚恳的请求您不要屏蔽本站的广告展示。</p>
+<button type="button" id="site-ad-required-retry" class="mdui-color-theme-accent mdui-ripple">我已关闭广告屏蔽插件</button>
+<a id="site-ad-required-feedback" href="#">没屏蔽广告但依然看到了本提示？误报反馈</a>
+</div></div>
+<!--反屏蔽代码：可关闭的全站提示 结束-->
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a68bd184bec8b7c2',t:'MTc5NzA2ODk1OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a68bd184bec8b7c2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@2.5.207/es5/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mdui@1.0.1/dist/js/mdui.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@10.7.2/build/highlight.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sha-1@1.0.0/dist/sha1.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/jssycszyj/renexmoe-cdn@v21101303/js/extra.js"></script>
+<script
+  src="https://cdn.jsdelivr.net/gh/jssycszyj/renexmoe-cdn@v21101303/js/app@1b381f3c.e97cc2d3068a6fbd4e83.js"></script>
+<script
+  src="https://cdn.jsdelivr.net/gh/daxiaamu/OneManager-php@c24786f28e9d846dfe7ee9c1d5846ade33a70816/js/renexmoe-daxiaamu-fixed.js"></script>
+<script
+  src="https://cdn.jsdelivr.net/gh/jssycszyj/renexmoe-cdn@v21101303/js/webpack-runtime.f563ba1f9a4a0a310500.js"></script>
+<!--footer-->
+<div class="footer" style="text-align:center;">
+<script>
+function copyToClip(content,message) {
+    var aux = document.createElement("input");
+    url = window.location.href;
+    url = url.substring(0,url.length-8);
+    aux.setAttribute("value", url); 
+    document.body.appendChild(aux); 
+    aux.select();
+    document.execCommand("copy"); 
+    document.body.removeChild(aux);
+    if (message == null) {
+       mdui.snackbar({
+       message: '下载链接已复制，可以直接粘贴到下载工具中！',
+       position: 'top',
+         });
+    } else{
+        alert(message);
+    }
+}
+</script>
+<!--针对[官方链接]()特殊设计↓-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    .official-copy-btn {
+        transition: color 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        font-size: 16px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin-left: 5px;
+        vertical-align: middle;
+    }
+    .official-copy-btn:hover {
+        color: #0056b3;
+    }
+    .official-copy-btn i {
+        font-size: 1em;
+    }
+    .official-copy-tip {
+        position: absolute;
+        background: #000;
+        color: #fff;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.9;
+        animation: fadeout 1.5s forwards;
+    }
+    @keyframes fadeout {
+        0% { opacity: 0.9; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(-10px); }
+    }
+    .fa-check { color: #28a745 !important; }
+    .fa-times { color: #dc3545 !important; }
+</style>
+<script>
+(function() {
+    // 处理单个官方链接
+    function processOfficialLink(link) {
+        // 避免重复处理
+        if (link.dataset.processed) return;
+        link.dataset.processed = 'true';
+        // 创建复制按钮
+        const copyButton = document.createElement('button');
+        copyButton.className = 'official-copy-btn';
+        copyButton.title = '复制链接';
+        copyButton.innerHTML = '<i class="far fa-copy"></i>';
+        // 复制按钮点击事件
+        copyButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const icon = copyButton.querySelector('i');
+            const originalIcon = icon.className;
+            const linkUrl = link.href;
+            navigator.clipboard.writeText(linkUrl).then(() => {
+                icon.className = 'fas fa-check';
+                const tip = document.createElement('div');
+                tip.className = 'official-copy-tip';
+                tip.innerText = '复制成功';
+                document.body.appendChild(tip);
+                const rect = copyButton.getBoundingClientRect();
+                tip.style.left = `${rect.left + window.scrollX}px`;
+                tip.style.top = `${rect.top + window.scrollY - 30}px`;
+                setTimeout(() => {
+                    icon.className = originalIcon;
+                    tip.remove();
+                }, 1000);
+            }).catch(err => {
+                icon.className = 'fas fa-times';
+                const tip = document.createElement('div');
+                tip.className = 'official-copy-tip';
+                tip.innerText = '复制失败';
+                document.body.appendChild(tip);
+                const rect = copyButton.getBoundingClientRect();
+                tip.style.left = `${rect.left + window.scrollX}px`;
+                tip.style.top = `${rect.top + window.scrollY - 30}px`;
+                setTimeout(() => {
+                    icon.className = originalIcon;
+                    tip.remove();
+                }, 1000);
+                console.error('复制失败:', err);
+            });
+        });
+        // 将复制按钮插入到链接右侧
+        link.parentNode.insertBefore(copyButton, link.nextSibling);
+        // 阻止默认点击行为并显示弹窗
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            alert('敲头！为什么不看公告？\n此链接仅供全能工具箱一键ROOT，不支持直接下载啊喂！\n非要下载的话，用网盘下载吧。');
+            // 可选：跳转到详情页
+            // window.location.href = '/details-page';
+        });
+        // 右键复制功能默认保留
+    }
+    // 检查并处理 readme.md 渲染区域中的官方链接
+    function checkReadmeLinks(container = document) {
+        const readmeContainers = container.querySelectorAll('.markdown-body, .readme-content, [id*="readme"], [class*="readme"], [class*="markdown"]');
+        readmeContainers.forEach(container => {
+            const links = container.querySelectorAll('a[href]');
+            links.forEach(link => {
+                if (link.textContent.trim() === '官方链接' && !link.dataset.processed) {
+                    processOfficialLink(link);
+                }
+            });
+        });
+        // 如果没有特定容器，直接检查所有链接
+        if (readmeContainers.length === 0) {
+            const links = container.querySelectorAll('a[href]');
+            links.forEach(link => {
+                if (link.textContent.trim() === '官方链接' && !link.dataset.processed) {
+                    processOfficialLink(link);
+                }
+            });
+        }
+    }
+    // 初始化：页面加载时检查
+    document.addEventListener('DOMContentLoaded', () => checkReadmeLinks());
+    // 使用 MutationObserver 监控 DOM 变化
+    const observer = new MutationObserver((mutations) => {
+        mutations.forEach(mutation => {
+            if (mutation.addedNodes.length) {
+                mutation.addedNodes.forEach(node => {
+                    if (node.nodeType === 1) {
+                        // 检查新节点是否是官方链接
+                        if (node.matches('a[href]') && 
+                            node.textContent.trim() === '官方链接' && 
+                            !node.dataset.processed) {
+                            processOfficialLink(node);
+                        }
+                        // 检查新节点是否包含官方链接
+                        checkReadmeLinks(node);
+                    }
+                });
+            }
+        });
+    });
+    // 监控整个 document.body
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+    // 拦截 AJAX 请求以处理动态加载
+    (function(open) {
+        XMLHttpRequest.prototype.open = function() {
+            this.addEventListener('load', function() {
+                // 延迟检查，确保 DOM 更新完成
+                setTimeout(() => checkReadmeLinks(), 100);
+            });
+            open.apply(this, arguments);
+        };
+    })(XMLHttpRequest.prototype.open);
+    // 拦截 fetch 请求
+    (function(fetch) {
+        window.fetch = function() {
+            return fetch.apply(this, arguments).then(response => {
+                if (response.ok) {
+                    // 延迟检查，确保 DOM 更新完成
+                    setTimeout(() => checkReadmeLinks(), 100);
+                }
+                return response;
+            });
+        };
+    })(window.fetch);
+})();
+</script>
+<!--针对[官方链接]()特殊设计↑-->
+<!--针对【从夸克网盘下载】()特殊设计↓-->
+<style>
+    /* 1. 二维码图标样式 (保持夸克蓝和 Material Icons 样式) */
+    .injected-qr-icon-footer {
+        margin-left: 5px;
+        cursor: pointer;
+        color: #1D92FF; 
+        font-size: 18px;
+        vertical-align: middle;
+        display: inline-block;
+        font-family: 'Material Icons'; 
+        font-weight: normal;
+        font-style: normal;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+    }
+    #mdui-qr-dialog-template {
+        --qr-bg: #fff; --qr-text: #20242b; --qr-muted: #626973;
+        --qr-border: #e7e9ed;
+        width: 380px; max-width: calc(100vw - 32px); border-radius: 20px;
+        background: var(--qr-bg); color: var(--qr-text); overflow-x: hidden; overflow-y: auto;
+        height: auto !important; max-height: calc(100vh - 32px);
+        font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        box-shadow: 0 20px 64px rgba(0,0,0,.2);
+    }
+    #mdui-qr-dialog-template .qr-header { padding: 28px 28px 0; position: relative; }
+    #mdui-qr-dialog-template .qr-subtitle { margin: 0; padding: 0 24px; text-align: center; color: var(--qr-muted); font-size: 14px; line-height: 1.6; }
+    #mdui-qr-dialog-template .qr-close { position: absolute; right: 16px; top: 16px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--qr-muted); font-size: 28px; cursor: pointer; }
+    #mdui-qr-dialog-template .qr-close:hover { background: var(--qr-border); color: var(--qr-text); }
+    #mdui-qr-dialog-template .mdui-dialog-content { padding: 24px 28px; color: inherit; height: auto !important; }
+    #qrcode-canvas-injected-mdui {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-sizing: content-box; width: 192px; height: 192px; padding: 16px;
+        margin: 0 auto; background: #fff; border: 1px solid var(--qr-border); border-radius: 12px;
+    }
+    /* 2. 二维码下方的文字样式 */
+    #mdui-qr-dialog-template .qr-description {
+        margin: 16px 0 0;
+        color: var(--qr-muted);
+        font-size: 13px; line-height: 1.7;
+        text-align: center;
+    }
+    #mdui-qr-dialog-template .qr-actions { padding: 0 28px 20px; }
+    #mdui-qr-dialog-template .qr-ad { padding: 0 20px 20px; }
+    #mdui-qr-dialog-template .qr-ad iframe { display: block; width: 100%; height: 1px; min-height: 1px; border: 0; border-radius: 8px; }
+    #mdui-qr-dialog-template .qr-open { display: flex; justify-content: center; align-items: center; min-height: 44px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; }
+    #mdui-qr-dialog-template .qr-open:hover { box-shadow: inset 0 0 0 100px rgba(0,0,0,.1); }
+    #mdui-qr-dialog-template :focus-visible { outline: 3px solid var(--qr-text); outline-offset: 3px; }
+    button.injected-qr-icon-footer { padding: 4px; border: 0; background: transparent; cursor: pointer; border-radius: 4px; }
+    button.injected-qr-icon-footer:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    .mdui-theme-layout-dark #mdui-qr-dialog-template { --qr-bg: #25272c; --qr-text: #f4f5f7; --qr-muted: #bdc1ca; --qr-border: #454a54; }
+    @media (max-height: 540px) {
+        #mdui-qr-dialog-template .qr-header { padding-top: 16px; }
+        #mdui-qr-dialog-template .mdui-dialog-content { padding-top: 12px; padding-bottom: 12px; }
+        #mdui-qr-dialog-template .qr-actions { padding-bottom: 16px; }
+    }
+</style>
+<div class="mdui-dialog" id="mdui-qr-dialog-template" role="dialog" aria-modal="true" aria-label="夸克网盘下载二维码" aria-describedby="qr-dialog-description">
+    <div class="qr-header">
+        <p class="qr-subtitle">建议您手机端扫码保存后下载</p>
+        <button type="button" class="qr-close" aria-label="关闭扫码弹窗" mdui-dialog-close>&times;</button>
+    </div>
+    <div class="mdui-dialog-content">
+        <div id="qrcode-canvas-injected-mdui" role="img" aria-label="夸克网盘下载链接二维码"></div>
+        <div class="qr-description" id="qr-dialog-description">
+            可使用浏览器、夸克 APP、夸克网盘 APP 扫描
+        </div>
+    </div>
+    <div class="qr-actions">
+        <a class="qr-open mdui-color-theme-accent mdui-ripple" id="qr-dialog-open-link" target="_blank" rel="noopener noreferrer">继续打开链接</a>
+    </div>
+    <div class="qr-ad">
+        <iframe id="qr-dialog-ad" title="广告" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 确保 MDUI 库加载成功
+    if (typeof mdui === 'undefined') {
+        console.error('MDUI 库未加载。请检查是否已引入 mdui.min.js');
+        return;
+    }
+    const dialogElement = document.getElementById('mdui-qr-dialog-template');
+    const canvasContainer = document.getElementById('qrcode-canvas-injected-mdui');
+    // 3. 利用 MDUI API 实例化弹窗组件
+    const mduiDialog = new mdui.Dialog(dialogElement, {
+        history: false // 禁用历史记录，避免影响浏览器后退
+    });
+    function isMobileDevice() {
+        const ua = navigator.userAgent || '';
+        return Boolean(navigator.userAgentData && navigator.userAgentData.mobile) ||
+            /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(ua) ||
+            (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    }
+    const boundLinks = new WeakSet();
+    const adFrame = document.getElementById('qr-dialog-ad');
+    let cancelQrAdCheck = function() {};
+    function isQrDialogOpen() {
+        const rect = dialogElement.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 0 && window.getComputedStyle(dialogElement).display !== 'none';
+    }
+    dialogElement.addEventListener('closed.mdui.dialog', function() {
+        cancelQrAdCheck();
+        window.siteAdvertisingGuard.setFailure('qr-ad', false);
+    });
+    const adHtml = "\u003c!doctype html>\u003chtml>\u003chead>\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003cbase href=\"https://yun.daxiaamu.com/\">\u003cstyle>html,body{margin:0;padding:0}body{display:flow-root}\u003c/style>\u003c/head>\u003cbody>\u003cscript>(function () {\n    var pending = false, lastWidth = 0, lastHeight = 0;\n    function measure() {\n        pending = false;\n        var body = document.body;\n        var width = Math.ceil(Math.max(body.scrollWidth, body.getBoundingClientRect().width));\n        var height = Math.ceil(Math.max(body.scrollHeight, body.getBoundingClientRect().height, 1));\n        if (width === lastWidth && height === lastHeight) return;\n        lastWidth = width; lastHeight = height;\n        parent.postMessage({type: 'onemanager-qr-ad-size', width: width, height: height}, '*');\n    }\n    function schedule() {\n        if (!pending) { pending = true; requestAnimationFrame(measure); }\n    }\n    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(schedule).observe(document.body);\n    new MutationObserver(schedule).observe(document.body, {childList: true, subtree: true, attributes: true});\n    document.addEventListener('load', schedule, true);\n    window.addEventListener('resize', schedule);\n    schedule();\n})();\u003c/script>\u003cscript>(function(eh){\nvar d = document,\n    s = d.createElement('script'),\n    l = d.currentScript || d.scripts[d.scripts.length - 1];\ns.settings = eh || {};\ns.src = \"//untimely-hello.com/b.X/VosgdxGWlZ0SYIWrcP/Te/m/9uuzZGUilrksPuTmc/1-NHTBIlxDMrDxkLtINVzAUs1IM/jUENxLMawJ\";\ns.onerror = function() { parent.postMessage({type: 'onemanager-qr-ad-unavailable'}, '*'); };\ns.async = true;\ns.referrerPolicy = 'no-referrer-when-downgrade';\nl.parentNode.insertBefore(s, l);\n})({})\u003c/script>\u003c/body>\u003c/html>";
+    // A sandboxed frame reports dimensions; never read cross-origin ad contents.
+    let adWidth = 0;
+    function updateAdWidth() {
+        if (!adWidth) return;
+        dialogElement.style.width = Math.min(Math.max(380, adWidth + 40), Math.max(1, window.innerWidth - 32)) + 'px';
+    }
+    window.addEventListener('message', function(event) {
+        const size = event.data;
+        // 反屏蔽代码：只接受自己的广告框上报的失败状态。
+        if (event.source !== adFrame.contentWindow || !size) return;
+        if (size.type === 'onemanager-qr-ad-unavailable') {
+            if (isQrDialogOpen()) window.siteAdvertisingGuard.setFailure('qr-ad', true);
+            return;
+        }
+        if (size.type !== 'onemanager-qr-ad-size') return;
+        if (!Number.isFinite(size.width) || !Number.isFinite(size.height) || size.width < 0 || size.height < 0) return;
+        // 反屏蔽代码：恢复展示时，仅清除当前弹层广告的失败状态。
+        if (size.height > 1) window.siteAdvertisingGuard.setFailure('qr-ad', false);
+        adWidth = Math.min(size.width, 1920);
+        adFrame.style.height = Math.max(1, Math.min(Math.ceil(size.height), 10000)) + 'px';
+        updateAdWidth();
+        if (typeof mduiDialog.handleUpdate === 'function') mduiDialog.handleUpdate();
+    });
+    window.addEventListener('resize', updateAdWidth);
+    // 核心函数：查找链接并添加图标
+    function findAndAddQRCodeIcon() {
+        const targetLinks = Array.from(document.querySelectorAll('a'))
+            .filter(a => a.textContent && /从(?:夸克网盘|迅雷云盘|百度网盘)下载/.test(a.textContent));
+        targetLinks.forEach(link => {
+            const provider = link.textContent.includes('从百度网盘下载') ? '百度'
+                : link.textContent.includes('从迅雷云盘下载') ? '迅雷' : '夸克';
+            const url = link.href;
+            if (!url || boundLinks.has(link)) return;
+            boundLinks.add(link);
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            // 检查是否已经添加了图标
+            if (link.nextElementSibling && link.nextElementSibling.classList.contains('injected-qr-icon-footer')) {
+                return;
+            }
+            // 创建二维码图标元素
+            const qrIcon = document.createElement('button');
+            qrIcon.type = 'button';
+            qrIcon.setAttribute('aria-label', '显示' + provider + '网盘下载二维码');
+            qrIcon.className = 'material-icons injected-qr-icon-footer';
+            qrIcon.textContent = 'qr_code'; 
+            qrIcon.title = '手机扫码打开' + provider + '网盘';
+            link.parentNode.insertBefore(qrIcon, link.nextSibling);
+            // 绑定点击事件
+            function openDownloadDialog(event) {
+                event.stopImmediatePropagation();
+                if (isMobileDevice()) {
+                    // Keep native new-tab navigation for the link; the icon is a button.
+                    if (event.currentTarget !== link) {
+                        event.preventDefault();
+                        window.open(link.href, '_blank', 'noopener,noreferrer');
+                    }
+                    return;
+                }
+                event.preventDefault();
+                // 每次点击前，清空旧二维码（防止重复渲染）
+                canvasContainer.innerHTML = '';
+                document.getElementById('qr-dialog-open-link').href = url;
+                dialogElement.setAttribute('aria-label', provider + '网盘下载二维码');
+                canvasContainer.setAttribute('aria-label', provider + '网盘下载链接二维码');
+                document.getElementById('qr-dialog-description').textContent = provider === '百度'
+                    ? '可使用浏览器、百度网盘 APP 扫描'
+                    : provider === '迅雷' ? '可使用浏览器、迅雷 APP 扫描'
+                    : '可使用浏览器、夸克 APP、夸克网盘 APP 扫描';
+                if (typeof QRCode === 'undefined') {
+                    console.error('QRCode 库未加载。');
+                    return;
+                }
+                // 生成二维码
+                new QRCode(canvasContainer, {
+                    text: url,
+                    width: 192,
+                    height: 192,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+                // 使用 MDUI API 显示弹窗
+                if (!adFrame.dataset.loaded) {
+                    adFrame.dataset.loaded = 'true';
+                    adFrame.srcdoc = adHtml;
+                }
+                mduiDialog.open();
+                cancelQrAdCheck();
+                cancelQrAdCheck = window.siteAdvertisingGuard.afterActiveDelay(function() {
+                    if (!isQrDialogOpen()) { window.siteAdvertisingGuard.setFailure('qr-ad', false); return; }
+                    const style = window.getComputedStyle(adFrame), rect = adFrame.getBoundingClientRect();
+                    if (rect.height <= 1 || rect.width <= 1 || style.display === 'none' || style.visibility === 'hidden') {
+                        window.siteAdvertisingGuard.setFailure('qr-ad', true);
+                    }
+                }, 8000);
+            }
+            // Capture the link before the theme's PJAX handler navigates away.
+            link.addEventListener('click', openDownloadDialog, true);
+            qrIcon.addEventListener('click', openDownloadDialog);
+        });
+    }
+    // 首次运行时执行并监听 DOM 变化
+    findAndAddQRCodeIcon();
+    const observer = new MutationObserver(findAndAddQRCodeIcon);
+    observer.observe(document.body, { childList: true, subtree: true });
+});
+</script>
+<!--针对【从夸克网盘下载】()特殊设计↑-->
+<a style="margin-bottom:120pxtext-decoration:none; color:#939393" class="mdui-fab mdui-fab-fixed mdui-ripple" mdui-tooltip="{content: '需要帮助？联系我！',position: 'top'}" href="https://optool.daxiaamu.com/remote_rescue"><img src="https://optool.daxiaamu.com/content/uploadfile/202307/b0621689011251.png" height="50" width="50" ></a>
+<script>
+(function(inj){
+var d = document,
+    s = d.createElement('script'),
+    l = d.scripts[d.scripts.length - 1];
+s.settings = inj || {};
+s.src = "\/\/untimely-hello.com\/bVX.Vcspd\/GQlZ0QYKWTcm\/uexmX9GuBZsUTlJkaPpTEYl4dNeDqc\/2kM_D\/kXtFNljDgv0tNFzFYyxlMvwG";
+s.async = true;
+s.referrerPolicy = 'no-referrer-when-downgrade';
+l.parentNode.insertBefore(s, l);
+})({})
+</script>
+<div style="line-height:24px;font-weight:light; padding:30px">
+<img src="http://www.daxiaamu.com/wp-content/uploads/2023/12/daxiaamu.svg" height="40" width="100" >
+<br>
+<a style="text-decoration:none; color:#939393" mdui-tooltip="{content: '联系大侠阿木远程协助'}" href="https://optool.daxiaamu.com/remote_rescue">远程刷机救砖</a> | <a style="text-decoration:none; color:#939393" mdui-tooltip="{content: '一加全能盒子官网'}" href="https://optool.daxiaamu.com">一加全能盒子·工具箱</a><br><a style="text-decoration:none; color:#939393" mdui-tooltip="{content: 'www.daxiaamu.com'}" href="https://www.daxiaamu.com">大侠阿木主站</a> | <a style="text-decoration:none; color:#939393" mdui-tooltip="{content: '@大侠阿木'}" 
+ href="https://weibo.com/daxiaamu">微博</a> | <a style="text-decoration:none; color:#939393" mdui-tooltip="{content: '@大侠阿木'}" href="https://coolapk.com/u/大侠阿木">酷安</a>
+<br>
+<span id="timeDate"></span><span id="times"></span>
+<script language="javascript">
+    var startDate = new Date("2021-09-23T17:44:40"); // 设置网站开始运行的日期和时间
+    function updateTime() {
+        var now = new Date();
+        var timeDifference = now - startDate;
+        var days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+        var hours = Math.floor(timeDifference / (1000 * 60 * 60) % 24);
+        var minutes = Math.floor(timeDifference / (1000 * 60) % 60);
+        var seconds = Math.floor(timeDifference / 1000 % 60);
+        document.getElementById("timeDate").innerHTML = "本站已快乐运行" + days + "天";
+        document.getElementById("times").innerHTML = hours + "小时" + minutes + "分" + seconds + "秒";
+    }
+    updateTime(); // 初始化一次
+    setInterval(updateTime, 1000); // 每秒钟更新一次
+</script>	  
+      <br>	
+   <a style="text-decoration:none; color:#939393" href="http://beian.miit.gov.cn">粤icp备14100537号</a> | 
+   <img src="https://optool.daxiaamu.com/content/uploadfile/202201/7b181641476625.png"><a style="text-decoration:none; color:#939393" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44030602002349">粤公网安备44030602002349号</a>
+</div>
+</div>
+<!--footer-->
+<!--README一级标题同步网页标题 开始-->
+<script>
+(function () {
+    if (window.oneManagerReadmeTitleInstalled) return;
+    window.oneManagerReadmeTitleInstalled = true;
+    let queued = false;
+    function updateTitle() {
+        queued = false;
+        const original = document.getElementById('om-page-original-title');
+        const site = document.getElementById('om-page-sitename');
+        if (!original || !site) return;
+        const readme = document.getElementById('readme');
+        const heading = readme && readme.querySelector('h1');
+        const title = heading ? heading.textContent.replace(/\s+/g, ' ').trim() : '';
+        const sitename = site.textContent.trim();
+        // Assign as text, so heading markup or HTML entities cannot create title tags.
+        const next = title && sitename ? title + '-' + sitename : original.textContent.trim();
+        if (document.title !== next) document.title = next;
+    }
+    function schedule() {
+        if (queued) return;
+        queued = true;
+        Promise.resolve().then(updateTitle);
+    }
+    function start() {
+        updateTitle();
+        new MutationObserver(function(mutations) {
+            const relevant = mutations.some(function(mutation) {
+                const target = mutation.target.nodeType === 1 ? mutation.target : mutation.target.parentElement;
+                if (target && target.closest('#readme, #om-page-original-title, #om-page-sitename')) return true;
+                return Array.from(mutation.addedNodes).concat(Array.from(mutation.removedNodes)).some(function(node) {
+                    return node.nodeType === 1 && (node.matches('#readme, .mdui-container') || node.querySelector('#readme, .mdui-container'));
+                });
+            });
+            if (relevant) schedule();
+        }).observe(document.body, {childList: true, subtree: true, characterData: true});
+        document.addEventListener('pjax:complete', schedule);
+        document.addEventListener('pjax:success', schedule);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once: true});
+    else start();
+})();
+</script>
+<!--README一级标题同步网页标题 结束-->
+</html>

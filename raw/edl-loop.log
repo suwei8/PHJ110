@@ -1,0 +1,5 @@
+﻿[11:26:20] start (10 min)
+[11:26:20] cycle 1 : adb reboot edl
+[11:27:18] cycle 2 : adb reboot edl
+[11:28:16] cycle 3 : adb reboot edl
+[11:29:16] cycle 4 : adb reboot edl

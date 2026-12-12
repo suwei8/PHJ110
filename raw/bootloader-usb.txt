@@ -1,0 +1,28 @@
+﻿# 2026-12-12 10:59:23
+# adb reboot bootloader
+seen at T+16s
+
+INSTANCE   : USB\VID_22D9&PID_2046&MI_00\6&6510D52&0&0000
+STATUS     : OK
+CLASS      : MEDIA
+NAME       : MIDI function
+HardwareIds                       : USB\VID_22D9&PID_2046&REV_0404&MI_00 ; USB\VID_22D9&PID_2046&MI_00
+CompatibleIds                     : USB\COMPAT_VID_22d9&Class_01&SubClass_01&Prot_00 ; USB\COMPAT_VID_22d9&Class_01&SubClass_01 ; USB\COMPAT_VID_22d9&Class_01 ; USB\Class_01&SubClass_01&Prot_00 ; USB\Class_01&SubClass_01 ; USB\Class_01
+Service                           : usbaudio
+DriverDesc                        : USB Audio Device
+BusReportedDeviceDesc             : MIDI function
+DriverProvider                    : Microsoft
+
+INSTANCE   : USB\VID_22D9&PID_2046\XWX4F6CUJJVCZX4X
+STATUS     : OK
+CLASS      : USB
+NAME       : USB Composite Device
+HardwareIds                       : USB\VID_22D9&PID_2046&REV_0404 ; USB\VID_22D9&PID_2046
+CompatibleIds                     : USB\COMPAT_VID_22D9&DevClass_00&SubClass_00&Prot00 ; USB\COMPAT_VID_22D9&DevClass_00&SubClass_00 ; USB\COMPAT_VID_22D9&DevClass_00 ; USB\DevClass_00&SubClass_00&Prot_00 ; USB\DevClass_00&SubClass_00 ; USB\DevClass_00 ; USB\COMPOSITE
+Service                           : usbccgp
+DriverDesc                        : USB Composite Device
+BusReportedDeviceDesc             : PHJ110
+DriverProvider                    : Microsoft
+
+# waiting for adb to come back
+adb back: True
