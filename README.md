@@ -8,6 +8,7 @@
 | 关键文档 | 说明 |
 |---|---|
 | [`docs\09-解锁与Root实录.md`](docs/09-解锁与Root实录.md) | ★ **可复现的完整配方**（备份 → RPMB 镜像 → seccfg → 解锁 → Magisk），接手先读 |
+| [`docs\10-GSI刷入实录.md`](docs/10-GSI刷入实录.md) | ★ GSI 刷写实录（LineageOS 20 / fastbootd / `-w` 坑 / 首启验证 / 回滚） |
 | [`docs\03-操作日志.md`](docs/03-操作日志.md) | 全部实测命令与结果（断点续做依据） |
 | [`docs\08-移交文档-2026-12-12.md`](docs/08-移交文档-2026-12-12.md) | 环境重建、脚本清单、踩坑记录 |
 | [`docs\05-解锁可行性结论.md`](docs/05-解锁可行性结论.md) | 历史：为什么一开始所有免费路线都被判死（已被 12-13 的实证推翻） |
@@ -21,9 +22,9 @@
 | 品牌 / 型号 | OPPO **PHJ110**（市场名 A58 5G；内部 PHJ110H1 / OP526D） |
 | 序列号 | `XWX4F6CUJJVCZX4X` |
 | SoC / 内核 | MediaTek **MT6833**（天玑 700）/ Linux 4.19 aarch64 |
-| 系统 | **PHJ110_11_A.20（Android 12，补丁 2023-06-05）**，槽位 **b** |
+| 系统 | **LineageOS 20 GSI（Android 13 / `tdgsi_arm64_ab`）**，槽位 **b**；原厂 vendor/odm/system_ext 保留 |
 | Bootloader | **已解锁**：`ro.boot.flash.locked=0`、`verifiedbootstate=orange`、`fastbootd unlocked: yes` |
-| Root | **Magisk v31.1**（`31.1:MAGISK:R`，`su -c id` → `uid=0(root)`） |
+| Root | Magisk v31.1 二进制在（`/sbin/magisk`，`31.1:MAGISK:R`）；格式化 /data 后 **App 待重装并重新给 Shell 授权** |
 | preloader | 补丁版（硬锁标志清零），原版在 `raw\boot1_backup.bin` |
 | seccfg | `lock_state=3`、`dm_verity=1`，SEJ V4 硬件 keyed 摘要有效 |
 | RPMB boot-info | region 0 block `0x1DC..0x1DF`，镜像 `+0xC=3`（非 1 → LK 不回锁） |
@@ -106,12 +107,12 @@ D:\dev_root\PHJ110\
 
 | # | 任务 | 状态 |
 |---|---|---|
-| 1 | super 整盘备份（11.7GB） | 进行中（已到 10.9GB） |
+| 1 | super 整盘备份（11.7GB） | ✅ 完成（SHA-256 `61A3075D…E89C85A`） |
 | 2 | 下载 LineageOS 20 TD `arm64_bvN`（A13 vanilla） | ✅ 已下载解压（2.24GB，SHA-256 `ed058127…6baf4`） |
-| 3 | fastbootd：删 `my_*` 逻辑分区 + resize + 刷 GSI + 关 verity | 待执行（`scripts\flash_gsi.ps1`） |
-| 4 | 首次开机验证（wifi / 存储 / 温度 / adb） | — |
-| 5 | Magisk 重新安装并授权 | — |
-| 6 | Termux + openssh + Debian chroot（ssh 服务器化） | — |
+| 3 | fastbootd：删 `my_*` 逻辑分区 + resize + 刷 GSI + 关 verity | ✅ 完成（`-w` 不被 OPPO fastbootd 支持，改用恢复模式格式化 /data） |
+| 4 | 首次开机验证（wifi / 存储 / 温度 / adb） | ✅ **已进桌面**：`boot_completed=1`、223G 可用、26.5°C、无 OPPO 包 |
+| 5 | Magisk 重新安装并授权 | 进行中（`/sbin/magisk` 31.1 已在，App 待装） |
+| 6 | Termux + openssh + Debian chroot（ssh 服务器化） | 待开始 |
 | 7 | （可选）自建 GSI 构建流水线（self-hosted runner） | 讨论中 |
 
 ## 7. 历史结论（阶段 1，保留备查）

@@ -50,8 +50,8 @@ if ($dev -notmatch 'fastboot') {
 }
 Log ("fastboot device: " + (($dev -split "`r?`n")[0]))
 
-$fbGetvar = Run-Fastboot @('getvar', 'is-userspace')
-if ($fbGetvar.Out -notmatch 'is-userspace:\s*yes') {
+$issetvar = (& fastboot getvar is-userspace 2>&1 | Out-String)
+if ($issetvar -notmatch 'is-userspace:\s*yes') {
     Log "ERROR not in fastbootd (userspace fastboot). adb reboot fastboot first."
     exit 3
 }
@@ -72,14 +72,14 @@ if (-not $SkipDelete) {
 
 # --- resize system_<slot> ----------------------------------------------
 $sysName = "system_$Slot"
-$before = Run-Fastboot @('getvar', "partition-size:$sysName")
-Log "before: $($before.Out.Trim())"
+$before = (& fastboot getvar "partition-size:$sysName" 2>&1 | Out-String)
+Log "before: $($before.Trim())"
 if (-not $DryRun) {
     $r = Run-Fastboot @('resize-logical-partition', $sysName, "$imgSizeAligned")
     if ($r.Code -ne 0) { Log "ERROR resize failed (exit=$($r.Code))"; exit 4 }
 }
-$after = Run-Fastboot @('getvar', "partition-size:$sysName")
-Log "after:  $($after.Out.Trim())"
+$after = (& fastboot getvar "partition-size:$sysName" 2>&1 | Out-String)
+Log "after:  $($after.Trim())"
 
 # --- vbmeta: disable verity + verification -----------------------------
 $r = Run-Fastboot @('--disable-verity', '--disable-verification', 'flash', "vbmeta_$Slot", $Vbmeta)
@@ -95,7 +95,11 @@ Log "system flashed"
 # --- optional wipe -----------------------------------------------------
 if ($Wipe) {
     $r = Run-Fastboot @('-w')
-    if ($r.Code -ne 0) { Log "WARN wipe returned exit=$($r.Code) (continuing)" }
+    if ($r.Code -ne 0) {
+        Log "WARN '-w' failed (exit=$($r.Code)); trying erase userdata/metadata"
+        Run-Fastboot @('erase', 'userdata') | Out-Null
+        Run-Fastboot @('erase', 'metadata') | Out-Null
+    }
 }
 
 if ($DryRun) { Log "DRY RUN done"; exit 0 }

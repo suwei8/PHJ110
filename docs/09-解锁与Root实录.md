@@ -201,6 +201,7 @@ su -c id -> uid=0(root) gid=0(root) context=u:r:magisk:s0
 
 | 坑 | 现象 | 解法 |
 |---|---|---|
+| `exec-out` 混入 dd 统计 | 导出文件尾部多出 91 字节文本，长度对不上 | `dd … 2>/dev/null` 或 `SetLength` 截断到设备实际大小 |
 | 改 DA1 | Preloader `0x7024` | 用未修改的 DA1，只 patch DA2 |
 | DA2 补丁 hash 覆盖失败 | `DA hash mismatch (0xC0070004)`，addr `0x23b439` | 忽略；`0x40000000` 照常启动，扩展加载到 `0x4FFF0000` |
 | 只写 seccfg | 重启后被改回 4 | 必须同时改 RPMB 镜像 `+0xC` |
