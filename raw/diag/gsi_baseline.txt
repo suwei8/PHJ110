@@ -1,0 +1,360 @@
+===== datetime =====
+Sun Dec 13 23:53:22 CST 2026
+lineage_arm64_bvN-userdebug 13 TQ3A.230901.001 eng.crossg.20251022.000945 test-keys
+google/lineage_arm64_bvN/tdgsi_arm64_ab:13/TQ3A.230901.001/eng.crossg.20251022.000945:userdebug/test-keys
+===== uptime/loadavg =====
+114.99 647.03
+21.58 8.34 3.06 2/2360 4579
+===== meminfo =====
+MemTotal:       11938064 kB
+MemFree:         7369700 kB
+MemAvailable:   10073240 kB
+Buffers:          723656 kB
+Cached:          1901192 kB
+SwapCached:            0 kB
+Active:          1248424 kB
+Inactive:        2239472 kB
+Active(anon):     936400 kB
+Inactive(anon):     8228 kB
+Active(file):     312024 kB
+Inactive(file):  2231244 kB
+Unevictable:       67244 kB
+Mlocked:           67244 kB
+SwapTotal:       4194300 kB
+SwapFree:        4194300 kB
+Dirty:               264 kB
+Writeback:             0 kB
+AnonPages:        930404 kB
+Mapped:           793756 kB
+Shmem:             15384 kB
+KReclaimable:     350052 kB
+Slab:             272408 kB
+SReclaimable:     111996 kB
+SUnreclaim:       160412 kB
+KernelStack:       37856 kB
+PageTables:        72644 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    10163332 kB
+Committed_AS:   75351956 kB
+VmallocTotal:   263061440 kB
+VmallocUsed:      133464 kB
+VmallocChunk:          0 kB
+Percpu:             9152 kB
+CmaTotal:         540672 kB
+CmaFree:           16128 kB
+IonTotalCache:     238056 kB
+IonTotalUsed:      64032 kB
+===== dumpsys meminfo (summary) =====
+    376,296K: system (pid 1522)
+    279,256K: com.android.systemui (pid 2392)
+     94,772K: com.android.statementservice (pid 3581)
+     86,956K: android.ext.services (pid 3047)
+     85,884K: com.android.imsserviceentitlement (pid 3621)
+     80,572K: com.android.dynsystem:dynsystem (pid 3754)
+     79,072K: com.android.dynsystem (pid 3736)
+     78,468K: org.calyxos.backup.contacts (pid 3889)
+     47,256K: android.hardware.audio.service.mediatek (pid 3986)
+     42,420K: android.hardware.neuralnetworks@1.3-service-mtk-neuron (pid 1262)
+     28,100K: vendor.oplus.hardware.biometrics.face@1.0-service (pid 1452)
+     19,384K: android.hardware.graphics.composer@2.1-service (pid 1076)
+     18,552K: vendor.mediatek.hardware.pq@2.2-service (pid 1340)
+     16,516K: android.hardware.bluetooth.audio-service-system (pid 1064)
+     12,780K: android.hardware.secure_element@1.2-service-mediatek (pid 1083)
+     11,236K: vendor.mediatek.hardware.mtkpower@1.0-service (pid 1097)
+      8,820K: android.hardware.gnss-service.mediatek (pid 1073)
+      8,660K: android.hardware.graphics.allocator@4.0-service-mediatek (pid 1074)
+      8,392K: android.hardware.wifi@1.0-service-lazy (pid 2114)
+      7,416K: vendor.oplus.hardware.biometrics.fingerprint@2.1-service (pid 1461)
+      7,140K: gpuservice (pid 1145)
+      7,080K: android.hardware.sensors@2.0-service.multihal-mediatek (pid 1084)
+      6,804K: hwservicemanager (pid 509)
+      6,424K: vendor.oplus.hardware.cryptoeng@1.0-service (pid 1110)
+      6,416K: android.hardware.keymaster@4.1-service.trustonic (pid 962)
+      6,024K: vendor.trustonic.soter@1.0-service (pid 1447)
+      5,920K: vendor-oplus-hardware-engineer@1.0-service (pid 1359)
+      5,876K: android.hardware.vibrator-service.mediatek (pid 1103)
+      5,812K: android.hardware.lights-service.mediatek (pid 1093)
+      5,668K: android.hardware.bluetooth@1.1-service-mediatek (pid 1067)
+      5,592K: vendor.trustonic.tee@1.1-service (pid 1102)
+      5,456K: servicemanager (pid 508)
+      5,392K: android.system.suspend@1.0-service (pid 960)
+      5,368K: android.hardware.usb@1.2-service-mediatekv2 (pid 1086)
+      5,308K: vendor.oplus.hardware.oplusSensor@1.0-service (pid 1114)
+      5,268K: vendor.mediatek.hardware.nvram@1.1-service (pid 1099)
+      5,256K: vendor.oplus.hardware.orms.ormsHalService@1.0-service (pid 1118)
+      5,248K: vendor.oplus.hardware.displaypanelfeature@1.0-service (pid 1111)
+      5,236K: android.hardware.boot@1.2-service (pid 520)
+      5,212K: android.hardware.health@2.1-service (pid 1077)
+      5,160K: vendor.oplus.hardware.biometrics.fingerprintpay@1.0-service (pid 1462)
+      5,156K: vendor.oplus.hardware.charger@1.0-service (pid 1108)
+      5,144K: vendor.oplus.hardware.gameopt@1.0-service (pid 1112)
+      5,124K: lbs_hidl_service (pid 1091)
+      5,120K: vendor.oplus.hardware.fido.fidoca@1.0-service (pid 1465)
+      5,040K: vendor.oplus.hardware.wifi@1.1-service (pid 1130)
+      5,000K: vendor.oplus.hardware.performance@1.0-service (pid 1119)
+      4,988K: android.hardware.thermal@2.0-service.mtk (pid 1085)
+      4,748K: vendor.oplus.hardware.misc@1.0-service (pid 1113)
+      4,708K: vtservice_hidl (pid 1089)
+      4,704K: vendor.mediatek.hardware.nwk_opt@1.0-service (pid 1100)
+      4,696K: android.hardware.gatekeeper@1.0-service (pid 1068)
+      4,696K: vendor.oplus.hardware.stability.oplus_project@1.0-service (pid 1126)
+      4,644K: vendor.oplus.hardware.touch@1.0-service (pid 1127)
+      4,632K: android.hardware.memtrack@1.0-service (pid 1082)
+      4,612K: vendor.oplus.hardware.cammidasservice@1.0-service (pid 1104)
+      4,524K: vndservicemanager (pid 510)
+      4,516K: vendor-oplus-hardware-transmessage@1.0-service (pid 1364)
+      4,488K: vendor.oplus.hardware.rpmh@2.0-service (pid 1122)
+      3,884K: android.hidl.allocator@1.0-service (pid 1065)
+         47,256K: android.hardware.audio.service.mediatek (pid 3986)
+         42,420K: android.hardware.neuralnetworks@1.3-service-mtk-neuron (pid 1262)
+         28,100K: vendor.oplus.hardware.biometrics.face@1.0-service (pid 1452)
+         19,384K: android.hardware.graphics.composer@2.1-service (pid 1076)
+         18,552K: vendor.mediatek.hardware.pq@2.2-service (pid 1340)
+         16,516K: android.hardware.bluetooth.audio-service-system (pid 1064)
+         12,780K: android.hardware.secure_element@1.2-service-mediatek (pid 1083)
+         11,236K: vendor.mediatek.hardware.mtkpower@1.0-service (pid 1097)
+          8,820K: android.hardware.gnss-service.mediatek (pid 1073)
+          8,660K: android.hardware.graphics.allocator@4.0-service-mediatek (pid 1074)
+          8,392K: android.hardware.wifi@1.0-service-lazy (pid 2114)
+          7,416K: vendor.oplus.hardware.biometrics.fingerprint@2.1-service (pid 1461)
+          7,140K: gpuservice (pid 1145)
+          7,080K: android.hardware.sensors@2.0-service.multihal-mediatek (pid 1084)
+          6,804K: hwservicemanager (pid 509)
+          6,424K: vendor.oplus.hardware.cryptoeng@1.0-service (pid 1110)
+          6,416K: android.hardware.keymaster@4.1-service.trustonic (pid 962)
+          6,024K: vendor.trustonic.soter@1.0-service (pid 1447)
+          5,920K: vendor-oplus-hardware-engineer@1.0-service (pid 1359)
+          5,876K: android.hardware.vibrator-service.mediatek (pid 1103)
+          5,812K: android.hardware.lights-service.mediatek (pid 1093)
+          5,668K: android.hardware.bluetooth@1.1-service-mediatek (pid 1067)
+          5,592K: vendor.trustonic.tee@1.1-service (pid 1102)
+          5,456K: servicemanager (pid 508)
+          5,392K: android.system.suspend@1.0-service (pid 960)
+          5,368K: android.hardware.usb@1.2-service-mediatekv2 (pid 1086)
+          5,308K: vendor.oplus.hardware.oplusSensor@1.0-service (pid 1114)
+          5,268K: vendor.mediatek.hardware.nvram@1.1-service (pid 1099)
+          5,256K: vendor.oplus.hardware.orms.ormsHalService@1.0-service (pid 1118)
+          5,248K: vendor.oplus.hardware.displaypanelfeature@1.0-service (pid 1111)
+          5,236K: android.hardware.boot@1.2-service (pid 520)
+          5,212K: android.hardware.health@2.1-service (pid 1077)
+          5,160K: vendor.oplus.hardware.biometrics.fingerprintpay@1.0-service (pid 1462)
+          5,156K: vendor.oplus.hardware.charger@1.0-service (pid 1108)
+          5,144K: vendor.oplus.hardware.gameopt@1.0-service (pid 1112)
+          5,124K: lbs_hidl_service (pid 1091)
+          5,120K: vendor.oplus.hardware.fido.fidoca@1.0-service (pid 1465)
+          5,040K: vendor.oplus.hardware.wifi@1.1-service (pid 1130)
+          5,000K: vendor.oplus.hardware.performance@1.0-service (pid 1119)
+          4,988K: android.hardware.thermal@2.0-service.mtk (pid 1085)
+          4,748K: vendor.oplus.hardware.misc@1.0-service (pid 1113)
+          4,708K: vtservice_hidl (pid 1089)
+          4,704K: vendor.mediatek.hardware.nwk_opt@1.0-service (pid 1100)
+          4,696K: android.hardware.gatekeeper@1.0-service (pid 1068)
+          4,696K: vendor.oplus.hardware.stability.oplus_project@1.0-service (pid 1126)
+          4,644K: vendor.oplus.hardware.touch@1.0-service (pid 1127)
+          4,632K: android.hardware.memtrack@1.0-service (pid 1082)
+          4,612K: vendor.oplus.hardware.cammidasservice@1.0-service (pid 1104)
+          4,524K: vndservicemanager (pid 510)
+          4,516K: vendor-oplus-hardware-transmessage@1.0-service (pid 1364)
+          4,488K: vendor.oplus.hardware.rpmh@2.0-service (pid 1122)
+          3,884K: android.hidl.allocator@1.0-service (pid 1065)
+        376,296K: system (pid 1522)
+        279,256K: com.android.systemui (pid 2392)
+         86,956K: android.ext.services (pid 3047)
+         94,772K: com.android.statementservice (pid 3581)
+         85,884K: com.android.imsserviceentitlement (pid 3621)
+         80,572K: com.android.dynsystem:dynsystem (pid 3754)
+         79,072K: com.android.dynsystem (pid 3736)
+         78,468K: org.calyxos.backup.contacts (pid 3889)
+Total PSS by process:
+    222,408K: system (pid 1522)
+    135,867K: com.android.systemui (pid 2392)
+     43,198K: android.hardware.audio.service.mediatek (pid 3986)
+     35,905K: android.hardware.neuralnetworks@1.3-service-mtk-neuron (pid 1262)
+     12,320K: android.hardware.bluetooth.audio-service-system (pid 1064)
+     10,013K: vendor.oplus.hardware.biometrics.face@1.0-service (pid 1452)
+      9,665K: com.android.statementservice (pid 3581)
+      9,243K: vendor.mediatek.hardware.pq@2.2-service (pid 1340)
+      8,897K: android.hardware.graphics.composer@2.1-service (pid 1076)
+      8,445K: com.android.imsserviceentitlement (pid 3621)
+      7,124K: android.ext.services (pid 3047)
+      6,744K: android.hardware.secure_element@1.2-service-mediatek (pid 1083)
+      5,074K: vendor.mediatek.hardware.mtkpower@1.0-service (pid 1097)
+      5,051K: com.android.dynsystem:dynsystem (pid 3754)
+      4,802K: com.android.dynsystem (pid 3736)
+      4,792K: org.calyxos.backup.contacts (pid 3889)
+      4,284K: android.hardware.gnss-service.mediatek (pid 1073)
+      4,178K: android.hardware.wifi@1.0-service-lazy (pid 2114)
+      2,463K: hwservicemanager (pid 509)
+      2,435K: vendor.oplus.hardware.biometrics.fingerprint@2.1-service (pid 1461)
+      2,365K: android.hardware.sensors@2.0-service.multihal-mediatek (pid 1084)
+      2,183K: android.hardware.keymaster@4.1-service.trustonic (pid 962)
+      1,894K: gpuservice (pid 1145)
+      1,799K: android.hardware.graphics.allocator@4.0-service-mediatek (pid 1074)
+      1,711K: android.hardware.bluetooth@1.1-service-mediatek (pid 1067)
+      1,697K: android.system.suspend@1.0-service (pid 960)
+      1,687K: servicemanager (pid 508)
+      1,685K: android.hardware.usb@1.2-service-mediatekv2 (pid 1086)
+      1,619K: vendor.oplus.hardware.cryptoeng@1.0-service (pid 1110)
+      1,558K: android.hardware.health@2.1-service (pid 1077)
+      1,505K: android.hardware.boot@1.2-service (pid 520)
+      1,481K: vendor.trustonic.tee@1.1-service (pid 1102)
+      1,468K: vendor-oplus-hardware-engineer@1.0-service (pid 1359)
+      1,348K: vendor.oplus.hardware.oplusSensor@1.0-service (pid 1114)
+      1,337K: vendor.oplus.hardware.charger@1.0-service (pid 1108)
+      1,312K: vendor.trustonic.soter@1.0-service (pid 1447)
+      1,248K: vendor.oplus.hardware.wifi@1.1-service (pid 1130)
+      1,225K: vendor.oplus.hardware.displaypanelfeature@1.0-service (pid 1111)
+      1,199K: android.hardware.thermal@2.0-service.mtk (pid 1085)
+      1,197K: vendor.oplus.hardware.performance@1.0-service (pid 1119)
+      1,183K: lbs_hidl_service (pid 1091)
+      1,160K: vendor.oplus.hardware.orms.ormsHalService@1.0-service (pid 1118)
+      1,143K: android.hardware.vibrator-service.mediatek (pid 1103)
+      1,121K: vendor.oplus.hardware.biometrics.fingerprintpay@1.0-service (pid 1462)
+      1,092K: vendor.oplus.hardware.gameopt@1.0-service (pid 1112)
+      1,081K: vendor.mediatek.hardware.nvram@1.1-service (pid 1099)
+      1,062K: android.hardware.lights-service.mediatek (pid 1093)
+      1,057K: vendor.oplus.hardware.stability.oplus_project@1.0-service (pid 1126)
+      1,037K: vendor.oplus.hardware.fido.fidoca@1.0-service (pid 1465)
+      1,021K: vendor.mediatek.hardware.nwk_opt@1.0-service (pid 1100)
+      1,008K: vndservicemanager (pid 510)
+        982K: android.hardware.gatekeeper@1.0-service (pid 1068)
+        959K: vtservice_hidl (pid 1089)
+        945K: vendor.oplus.hardware.misc@1.0-service (pid 1113)
+        932K: android.hardware.memtrack@1.0-service (pid 1082)
+        925K: vendor.oplus.hardware.touch@1.0-service (pid 1127)
+        917K: vendor.oplus.hardware.rpmh@2.0-service (pid 1122)
+        901K: vendor.oplus.hardware.cammidasservice@1.0-service (pid 1104)
+        894K: vendor-oplus-hardware-transmessage@1.0-service (pid 1364)
+        780K: android.hidl.allocator@1.0-service (pid 1065)
+Total PSS by OOM adjustment:
+         43,198K: android.hardware.audio.service.mediatek (pid 3986)
+         35,905K: android.hardware.neuralnetworks@1.3-service-mtk-neuron (pid 1262)
+         12,320K: android.hardware.bluetooth.audio-service-system (pid 1064)
+         10,013K: vendor.oplus.hardware.biometrics.face@1.0-service (pid 1452)
+          9,243K: vendor.mediatek.hardware.pq@2.2-service (pid 1340)
+          8,897K: android.hardware.graphics.composer@2.1-service (pid 1076)
+          6,744K: android.hardware.secure_element@1.2-service-mediatek (pid 1083)
+          5,074K: vendor.mediatek.hardware.mtkpower@1.0-service (pid 1097)
+          4,284K: android.hardware.gnss-service.mediatek (pid 1073)
+          4,178K: android.hardware.wifi@1.0-service-lazy (pid 2114)
+          2,463K: hwservicemanager (pid 509)
+          2,435K: vendor.oplus.hardware.biometrics.fingerprint@2.1-service (pid 1461)
+          2,365K: android.hardware.sensors@2.0-service.multihal-mediatek (pid 1084)
+          2,183K: android.hardware.keymaster@4.1-service.trustonic (pid 962)
+          1,894K: gpuservice (pid 1145)
+          1,799K: android.hardware.graphics.allocator@4.0-service-mediatek (pid 1074)
+          1,711K: android.hardware.bluetooth@1.1-service-mediatek (pid 1067)
+          1,697K: android.system.suspend@1.0-service (pid 960)
+          1,687K: servicemanager (pid 508)
+          1,685K: android.hardware.usb@1.2-service-mediatekv2 (pid 1086)
+          1,619K: vendor.oplus.hardware.cryptoeng@1.0-service (pid 1110)
+          1,558K: android.hardware.health@2.1-service (pid 1077)
+          1,505K: android.hardware.boot@1.2-service (pid 520)
+          1,481K: vendor.trustonic.tee@1.1-service (pid 1102)
+          1,468K: vendor-oplus-hardware-engineer@1.0-service (pid 1359)
+          1,348K: vendor.oplus.hardware.oplusSensor@1.0-service (pid 1114)
+          1,337K: vendor.oplus.hardware.charger@1.0-service (pid 1108)
+          1,312K: vendor.trustonic.soter@1.0-service (pid 1447)
+          1,248K: vendor.oplus.hardware.wifi@1.1-service (pid 1130)
+          1,225K: vendor.oplus.hardware.displaypanelfeature@1.0-service (pid 1111)
+          1,199K: android.hardware.thermal@2.0-service.mtk (pid 1085)
+          1,197K: vendor.oplus.hardware.performance@1.0-service (pid 1119)
+          1,183K: lbs_hidl_service (pid 1091)
+          1,160K: vendor.oplus.hardware.orms.ormsHalService@1.0-service (pid 1118)
+          1,143K: android.hardware.vibrator-service.mediatek (pid 1103)
+          1,121K: vendor.oplus.hardware.biometrics.fingerprintpay@1.0-service (pid 1462)
+          1,092K: vendor.oplus.hardware.gameopt@1.0-service (pid 1112)
+          1,081K: vendor.mediatek.hardware.nvram@1.1-service (pid 1099)
+          1,062K: android.hardware.lights-service.mediatek (pid 1093)
+          1,057K: vendor.oplus.hardware.stability.oplus_project@1.0-service (pid 1126)
+          1,037K: vendor.oplus.hardware.fido.fidoca@1.0-service (pid 1465)
+          1,021K: vendor.mediatek.hardware.nwk_opt@1.0-service (pid 1100)
+          1,008K: vndservicemanager (pid 510)
+            982K: android.hardware.gatekeeper@1.0-service (pid 1068)
+            959K: vtservice_hidl (pid 1089)
+            945K: vendor.oplus.hardware.misc@1.0-service (pid 1113)
+            932K: android.hardware.memtrack@1.0-service (pid 1082)
+            925K: vendor.oplus.hardware.touch@1.0-service (pid 1127)
+            917K: vendor.oplus.hardware.rpmh@2.0-service (pid 1122)
+            901K: vendor.oplus.hardware.cammidasservice@1.0-service (pid 1104)
+            894K: vendor-oplus-hardware-transmessage@1.0-service (pid 1364)
+            780K: android.hidl.allocator@1.0-service (pid 1065)
+        222,408K: system (pid 1522)
+        135,867K: com.android.systemui (pid 2392)
+          7,124K: android.ext.services (pid 3047)
+          9,665K: com.android.statementservice (pid 3581)
+          8,445K: com.android.imsserviceentitlement (pid 3621)
+          5,051K: com.android.dynsystem:dynsystem (pid 3754)
+          4,802K: com.android.dynsystem (pid 3736)
+          4,792K: org.calyxos.backup.contacts (pid 3889)
+Total PSS by category:
+Total RAM: 11,938,064K (status normal)
+ Free RAM: 9,976,210K (  431,310K cached pss + 2,181,504K cached kernel + 7,363,396K free)
+ Used RAM: 1,771,536K (1,333,736K used pss +   437,800K kernel)
+ Lost RAM:   190,298K
+     ZRAM:        20K physical used for         0K in swap (4,194,300K total swap)
+===== battery =====
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Max charging current: 500000
+  Max charging voltage: 5000000
+  Charge counter: 5000000
+  status: 5
+  health: 2
+  present: true
+  level: 100
+  scale: 100
+  voltage: 4
+  temperature: 240
+  technology: Li-ion
+===== batterystats estimated =====
+  Estimated battery capacity: 1000 mAh
+  Last learned battery capacity: 4895 mAh
+  Max learned battery capacity: 4895 mAh
+  Discharge: 0 mAh
+  Screen off discharge: 0 mAh
+  Screen doze discharge: 0 mAh
+  Screen on discharge: 0 mAh
+  Device light doze discharge: 0 mAh
+  Device deep doze discharge: 0 mAh
+  Screen on: 0ms (--%) 0x, Interactive: 0ms (--%)
+    Amount discharged (lower bound): 0
+    Amount discharged (upper bound): 0
+    Amount discharged while screen on: 0
+    Amount discharged while screen off: 0
+    Amount discharged while screen doze: 0
+  Estimated power use (mAh):
+    Capacity: 4895, Computed drain: 0, actual drain: 0
+===== power_supply sysfs =====
+/sys/class/power_supply/battery/current_now: 0
+/sys/class/power_supply/battery/voltage_now: 4392
+/sys/class/power_supply/battery/capacity: 100
+/sys/class/power_supply/battery/status: Full
+===== df /data =====
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-12 226G 2.5G  223G   2% /data/user/0
+===== zram =====
+cat: /proc/swaps: Permission denied
+===== process count =====
+638
+===== top15 by RSS =====
+363832 system_server
+274572 com.android.systemui
+254348 com.android.launcher3
+209692 com.android.settings
+202980 org.lineageos.setupwizard
+173824 com.android.inputmethod.latin
+168060 zygote64
+148172 zygote
+137356 com.android.phone
+121552 camerahalserver
+115388 com.android.providers.media.module
+108828 com.android.bluetooth
+105232 com.android.deskclock
+103144 com.android.networkstack.process
+101188 android.process.acore
+===== done =====

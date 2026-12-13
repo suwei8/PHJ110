@@ -1,0 +1,275 @@
+===== ims_probe Sun Dec 13 23:53:48 CST 2026 =====
+--- build ---
+lineage_arm64_bvN-userdebug 13 TQ3A.230901.001 eng.crossg.20251022.000945 test-keys
+13
+31
+0
+--- IMS props ---
+[persist.log.tag.IMSRILRequest]: [I]
+[persist.log.tag.IMS_RILA]: [I]
+[persist.log.tag.ImsApp]: [I]
+[persist.log.tag.ImsBaseCommands]: [I]
+[persist.log.tag.ImsCallProfile]: [I]
+[persist.log.tag.ImsCallSession]: [I]
+[persist.log.tag.ImsCall]: [I]
+[persist.log.tag.ImsEcbmProxy]: [I]
+[persist.log.tag.ImsEcbm]: [I]
+[persist.log.tag.ImsManager]: [I]
+[persist.log.tag.ImsPhoneBase]: [I]
+[persist.log.tag.ImsPhoneCall]: [I]
+[persist.log.tag.ImsPhone]: [I]
+[persist.log.tag.ImsService]: [I]
+[persist.log.tag.ImsVTProvider]: [I]
+[persist.log.tag.MtkImsManager]: [I]
+[persist.log.tag.MtkImsService]: [I]
+[persist.log.tag.RmcImsCtlReqHdl]: [I]
+[persist.log.tag.RmcImsCtlUrcHdl]: [I]
+[persist.log.tag.RtcImsConference]: [I]
+[persist.log.tag.RtcImsConfigController]: [I]
+[persist.log.tag.RtcImsDialog]: [I]
+[persist.log.tag.RtcIms]: [I]
+[persist.log.tag.SimSwitchOP01]: [I]
+[persist.log.tag.SimSwitchOP02]: [I]
+[persist.log.tag.SimSwitchOP18]: [I]
+[persist.radio.is_vonr_enabled_0]: [false]
+[persist.sys.phh.ims.caf]: [false]
+[persist.sys.phh.ims.floss]: [false]
+[persist.sys.phh.ims.sec]: [false]
+[persist.vendor.ims_support]: [1]
+[persist.vendor.mims_support]: [2]
+[persist.vendor.mtk.volte.enable]: [1]
+[persist.vendor.mtk_ct_volte_support]: [3]
+[persist.vendor.mtk_dynamic_ims_switch]: [1]
+[persist.vendor.radio.simswitch]: [1]
+[persist.vendor.radio.volte_state]: [1]
+[persist.vendor.volte_support]: [1]
+[ro.vendor.md_auto_setup_ims]: [1]
+[ro.vendor.md_mims_support]: [2]
+[vendor.ims.eims.pdn.info]: []
+[vendor.net.ims.ipsec.version]: [2.0]
+[vendor.ril.mtk_hvolte_indicator]: [0,0]
+[vendor.ril.simswitch.no_reset_support]: [1]
+[vendor.ril.simswitch.tpluswsupport]: [1]
+--- dynamic IMS switch ---
+1
+1
+
+
+
+--- IMS / RIL processes ---
+radio         1556     1 12591328 22852 0                   0 S mtkfusionrild
+radio         2519  1285 15443212 137880 0                  0 S com.android.phone
+u0_a134       3621  1285 14815288 83992 0                   0 S com.android.imsserviceentitlement
+--- lshal (radio/ims) ---
+DM,FC ? android.hardware.radio.config@1.0::IRadioConfig/default                               N/A        N/A    
+DM,FC ? android.hardware.radio.config@1.1::IRadioConfig/default                               N/A        N/A    
+DM,FC ? android.hardware.radio.config@1.3::IRadioConfig/default                               N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/se2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/slot1                                              N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/slot2                                              N/A        N/A    
+DM    ? android.hardware.radio@1.0::ISap/slot1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.0::ISap/slot2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/se2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/slot1                                              N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/slot2                                              N/A        N/A    
+DM    ? android.hardware.radio@1.1::ISap/slot1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::ISap/slot2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.2::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.2::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.2::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.2::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.2::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.2::IRadio/se2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.2::IRadio/slot1                                              N/A        N/A    
+DM    ? android.hardware.radio@1.2::IRadio/slot2                                              N/A        N/A    
+DM,FC ? android.hardware.radio@1.2::ISap/slot1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.2::ISap/slot2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/se2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/slot1                                              N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/slot2                                              N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/se2                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.4::IRadio/slot1                                              N/A        N/A    
+DM,FC ? android.hardware.radio@1.4::IRadio/slot2                                              N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/se2                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.5::IRadio/slot1                                              N/A        N/A    
+DM,FC ? android.hardware.radio@1.5::IRadio/slot2                                              N/A        N/A    
+DM    ? android.hardware.radio@1.6::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.6::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.6::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.6::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.6::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.6::IRadio/se2                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.6::IRadio/slot1                                              N/A        N/A    
+DM,FC ? android.hardware.radio@1.6::IRadio/slot2                                              N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/imsAospSlot1                                             N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/imsAospSlot2                                             N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/imsSlot1                                                 N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/imsSlot2                                                 N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/imsSlot1                         N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/imsSlot2                         N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkAssist1                       N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkAssist2                       N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkCap1                          N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkCap2                          N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkEm1                           N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkEm2                           N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRcs1                          N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRcs2                          N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRsu1                          N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRsu2                          N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSe1                           N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSe2                           N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSlot1                         N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSlot2                         N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSmartRatSwitch1               N/A        N/A    
+DM    ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSmartRatSwitch2               N/A        N/A    
+DM    ? vendor.oplus.hardware.appradio@1.0::IOplusAppRadio/oplus_app_slot1                    N/A        N/A    
+DM    ? vendor.oplus.hardware.appradio@1.0::IOplusAppRadio/oplus_app_slot2                    N/A        N/A    
+DM    ? vendor.oplus.hardware.radio@1.0::IOplusRadio/oplus_slot1                              N/A        N/A    
+DM    ? vendor.oplus.hardware.radio@1.0::IOplusRadio/oplus_slot2                              N/A        N/A    
+--- binder services ---
+51	carrier_config: [com.android.internal.telephony.ICarrierConfigLoader]
+89	imms: [com.android.internal.telephony.IMms]
+97	ions: [com.android.internal.telephony.IOns]
+98	iphonesubinfo: [com.android.internal.telephony.IPhoneSubInfo]
+100	isms: [com.android.internal.telephony.ISms]
+101	isub: [com.android.internal.telephony.ISub]
+161	phone: [com.android.internal.telephony.ITelephony]
+191	simphonebook: [com.android.internal.telephony.IIccPhoneBook]
+212	telephony.registry: [com.android.internal.telephony.ITelephonyRegistry]
+213	telephony_ims: [android.telephony.ims.aidl.IImsRcsController]
+--- /dev/socket ---
+s????????? ? ?           ?            ?                ? mdns
+s????????? ? ?           ?            ?                ? rild-atci
+s????????? ? ?           ?            ?                ? rild-oem
+s????????? ? ?           ?            ?                ? volte_imsvt1
+--- /dev nodes ---
+crw-rw----  1 radio       radio        510,  33 2026-12-13 23:51 ccci_0_200
+crw-rw----  1 radio       radio        510,  34 2026-12-13 23:51 ccci_0_202
+crw-rw----  1 radio       radio        510,  35 2026-12-13 23:51 ccci_0_204
+crw-rw----  1 audio       audio        510,   1 2026-12-13 23:51 ccci_aud
+crw-rw----  1 radio       radio        510,  27 2026-12-13 23:51 ccci_bip
+crw-rw----  1 radio       radio        510,  25 2026-12-13 23:51 ccci_c2k_agps
+crw-rw----  1 radio       radio        510,  24 2026-12-13 23:51 ccci_c2k_ppp
+crw-rw----  1 radio       radio        510, 154 2026-12-13 23:51 ccci_ccb_ctrl
+crw-rw----  1 radio       radio        510, 151 2026-12-13 23:51 ccci_ccb_dhl
+crw-rw----  1 radio       radio        510, 152 2026-12-13 23:51 ccci_ccb_md_monitor
+crw-rw----  1 radio       radio        510, 153 2026-12-13 23:51 ccci_ccb_meta
+crw-rw----  1 radio       radio        510,  37 2026-12-13 23:51 ccci_epdg1
+crw-rw----  1 radio       radio        510,  38 2026-12-13 23:51 ccci_epdg2
+crw-rw----  1 radio       radio        510,  39 2026-12-13 23:51 ccci_epdg3
+crw-rw----  1 radio       radio        510,  40 2026-12-13 23:51 ccci_epdg4
+crw-rw----  1 radio       radio        510,   4 2026-12-13 23:51 ccci_fs
+crw-rw----  1 radio       radio        510,  36 2026-12-13 23:51 ccci_ikeraw
+crw-rw----  1 radio       radio        510,  10 2026-12-13 23:51 ccci_imsa
+crw-rw----  1 radio       radio        510,   9 2026-12-13 23:51 ccci_imsc
+crw-rw----  1 radio       radio        510,  11 2026-12-13 23:51 ccci_imsdc
+crw-rw----  1 radio       radio        510,  21 2026-12-13 23:51 ccci_imsem
+crw-rw----  1 radio       radio        510,  22 2026-12-13 23:51 ccci_imsm
+crw-rw----  1 radio       radio        510,   8 2026-12-13 23:51 ccci_imsv
+crw-rw----  1 radio       radio        510,  12 2026-12-13 23:51 ccci_ioctl0
+crw-rw----  1 radio       radio        510,  13 2026-12-13 23:51 ccci_ioctl1
+crw-rw----  1 radio       radio        510,  14 2026-12-13 23:51 ccci_ioctl2
+crw-rw----  1 radio       radio        510,  15 2026-12-13 23:51 ccci_ioctl3
+crw-rw----  1 radio       radio        510,  16 2026-12-13 23:51 ccci_ioctl4
+crw-rw----  1 radio       radio        510, 100 2026-12-13 23:51 ccci_ipc_1220_0
+crw-rw----  1 radio       radio        510, 102 2026-12-13 23:51 ccci_ipc_2
+crw-rw----  1 radio       radio        510, 104 2026-12-13 23:51 ccci_ipc_4
+crw-rw----  1 radio       radio        510, 105 2026-12-13 23:51 ccci_ipc_5
+crw-rw----  1 radio       radio        510, 109 2026-12-13 23:51 ccci_ipc_9
+crw-rw----  1 radio       radio        510,  17 2026-12-13 23:51 ccci_it
+crw-rw----  1 radio       radio        510,  18 2026-12-13 23:51 ccci_lb_it
+crw-rw----  1 radio       radio        248,   1 2026-12-13 23:51 ccci_md1_sta
+crw-rw----  1 radio       radio        248,   2 2026-12-13 23:51 ccci_md2_sta
+crw-rw----  1 radio       radio        248,   3 2026-12-13 23:51 ccci_md3_sta
+crw-rw----  1 radio       radio        510,   2 2026-12-13 23:51 ccci_md_log_ctrl
+crw-rw----  1 radio       radio        510,  19 2026-12-13 23:51 ccci_mdl_monitor
+crw-rw----  1 radio       radio        248,   0 2026-12-13 23:51 ccci_mdx_sta
+crw-rw----  1 radio       radio        511,   0 2026-12-13 23:51 ccci_monitor
+crw-rw----  1 radio       radio        247,   0 2026-12-13 23:51 ccci_pin_sta
+crw-rw----  1 audio       audio        510, 159 2026-12-13 23:51 ccci_raw_audio
+crw-rw----  1 radio       radio        510, 155 2026-12-13 23:51 ccci_raw_dhl
+crw-rw----  1 radio       radio        510, 156 2026-12-13 23:51 ccci_raw_mdm
+crw-rw----  1 radio       radio        510, 157 2026-12-13 23:51 ccci_raw_netd
+crw-rw----  1 radio       radio        510, 158 2026-12-13 23:51 ccci_raw_usb
+crw-rw----  1 radio       radio        510,  20 2026-12-13 23:51 ccci_rpc
+crw-rw----  1 radio       radio        510,  26 2026-12-13 23:51 ccci_ss_xcap
+crw-rw----  1 radio       radio        510,  32 2026-12-13 23:51 ccci_vts
+crw-rw----  1 radio       radio        510,  31 2026-12-13 23:51 ccci_wifi_proxy
+crw-rw----  1 radio       radio        510,  23 2026-12-13 23:51 ccci_woa
+crw-------  1 root        root          10,  48 2026-12-13 23:51 mddp
+crw-r-----  1 system      system        10,  56 2026-12-13 23:51 mdp_sync
+crw-r-----  1 system      system       245,   0 2026-12-13 23:51 mtk_mdp
+--- APN (telephony db) ---
+--- apns-conf ims entries ---
+--- data connection / pcscf ---
+    mDataConnectionState=2
+    mImsCallDisconnectCause=null
+    mPreciseDataConnectionStates={Pair{1 [ApnSetting] 沃宽带用户连接互联网, 2820, 46009, 3gnet, , null, , null, null, 0, supl | hipri | default | xcap, IPV4V6, IPV4V6, true, 0, false, 0, 0, 0, 0, 0, null, , false, UNKNOWN, UNKNOWN, 0, -1, -1, false}= state: CONNECTED, transport: WWAN, id: 100, network type: NR, APN Setting: [ApnSetting] 沃宽带用户连接互联网, 2820, 46009, 3gnet, , null, , null, null, 0, supl | hipri | default | xcap, IPV4V6, IPV4V6, true, 0, false, 0, 0, 0, 0, 0, null, , false, UNKNOWN, UNKNOWN, 0, -1, -1, false, link properties: {InterfaceName: ccmni0 LinkAddresses: [ 10.154.200.190/32 ] DnsAddresses: [ /221.3.131.11,/221.3.131.12 ] Domains: null MTU: 1500 TcpBufferSizes: 2097152,6291456,16777216,512000,2097152,8388608 Routes: [ 0.0.0.0/0 -> 10.154.200.190 ccmni0 mtu 1500 ]}, fail cause: NONE(0x0)}
+    mDataConnectionState=-1
+    mImsCallDisconnectCause=null
+    mPreciseDataConnectionStates={}
+  2026-12-13T23:52:49.821797 - notifyDataConnectionForSubscriber: phoneId=0 subId=1  state: CONNECTING, transport: WWAN, id: -1, network type: NR, APN Setting: [ApnSetting] 沃宽带用户连接互联网, 2820, 46009, 3gnet, , null, , null, null, 0, supl | hipri | default | xcap, IPV4V6, IPV4V6, true, 0, false, 0, 0, 0, 0, 0, null, , false, UNKNOWN, UNKNOWN, 0, -1, -1, false, link properties: {LinkAddresses: [ ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ ]}, fail cause: NONE(0x0)
+  2026-12-13T23:52:49.822060 - onDataConnectionStateChanged(CONNECTING, NR) subId=1, phoneId=0
+  2026-12-13T23:52:50.278790 - notifyDataConnectionForSubscriber: phoneId=0 subId=1  state: CONNECTED, transport: WWAN, id: 100, network type: NR, APN Setting: [ApnSetting] 沃宽带用户连接互联网, 2820, 46009, 3gnet, , null, , null, null, 0, supl | hipri | default | xcap, IPV4V6, IPV4V6, true, 0, false, 0, 0, 0, 0, 0, null, , false, UNKNOWN, UNKNOWN, 0, -1, -1, false, link properties: {InterfaceName: ccmni0 LinkAddresses: [ 10.154.200.190/32 ] DnsAddresses: [ /221.3.131.11,/221.3.131.12 ] Domains: null MTU: 1500 TcpBufferSizes: 2097152,6291456,16777216,512000,2097152,8388608 Routes: [ 0.0.0.0/0 -> 10.154.200.190 ccmni0 mtu 1500 ]}, fail cause: NONE(0x0)
+  2026-12-13T23:52:50.278978 - onDataConnectionStateChanged(CONNECTED, NR) subId=1, phoneId=0
+--- telephony IMS service state ---
+    mImsCallDisconnectCause=null
+    mImsCallDisconnectCause=null
+--- IMS service dump ---
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  (nothing)
+--- AT log (last 400 IMS lines) ---
+12-13 23:52:03.183  1556  1587 I AT      : [0] AT> AT+CIREG? (RIL_CMD_READER_3 tid:517929712896)
+12-13 23:52:03.184  1556  1586 I AT      : [0] AT< +CIREG: 2,0,0 (RIL_CMD_READER_3, tid:517930749184)
+12-13 23:52:04.842  1556  1617 I AT      : [1] AT> AT+EPDNCFG="eims_mtu",0 (RIL_CMD2_READER_4 tid:517081509120)
+12-13 23:52:06.948  1556  1589 I AT      : [0] AT> AT+EPDNCFG="eims_mtu",0 (RIL_CMD_READER_4 tid:517927640320)
+12-13 23:52:49.829  1556  1589 I AT      : [0] AT> AT+EAPNACT=1,"3gnet","default",0,,"dnn=3gnet",,0 (RIL_CMD_READER_4 tid:517927640320)
+--- radio log (IMS keywords) ---
+12-13 23:52:08.655  2519  2519 D ImsResolver: maybeAddedImsService, packageName: com.android.phone
+12-13 23:52:10.803  2519  2519 D ImsResolver: maybeAddedImsService, packageName: me.phh.treble.app
+12-13 23:52:16.734  2519  2519 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 2
+12-13 23:52:16.734  2519  2519 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 2
+12-13 23:52:16.750  2519  2519 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 2
+12-13 23:52:16.965  2519  2519 D ImsResolver: maybeAddedImsService, packageName: com.android.messaging
+12-13 23:52:16.970  2519  2519 D ImsResolver: maybeAddedImsService, packageName: org.lineageos.profiles
+12-13 23:52:16.974  2519  2519 D ImsResolver: maybeAddedImsService, packageName: com.android.gallery3d
+12-13 23:52:16.979  2519  2519 D ImsResolver: maybeAddedImsService, packageName: com.android.inputmethod.latin
+12-13 23:52:16.983  2519  2519 D ImsResolver: maybeAddedImsService, packageName: com.android.settings
+12-13 23:52:41.938  4131  4153 D PHH     : Checking IMS status com.shannon.imsservice persist.sys.phh.ims.sec
+12-13 23:52:49.674  2519  2519 D ImsResolver: maybeAddedImsService, packageName: android
+12-13 23:52:50.107  2519  2519 D ImsResolver: maybeAddedImsService, packageName: org.lineageos.setupwizard
+12-13 23:52:50.405  2519  2519 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 2
+12-13 23:52:50.589  2519  2519 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 2
+12-13 23:52:50.589  2519  2519 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 2
+12-13 23:52:50.617  2519  2519 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 2
+12-13 23:52:50.732  2519  2519 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 2
+12-13 23:52:50.859  2519  2880 W ImsResolver: getResolvedImsServicePackageName: [0, MMTEL], async query complete, took 142 ms with package name: null
+12-13 23:52:50.918  2519  2880 W ImsResolver: getResolvedImsServicePackageName: [0, RCS], async query complete, took 59 ms with package name: null
+12-13 23:53:16.463  2519  2519 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 2
+===== done =====
