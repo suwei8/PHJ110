@@ -11,6 +11,9 @@
 
 ## 0. 给下一位接手的人（TL;DR）
 
+> 零上下文接手先读 `docs\14-交接说明.md`（环境准备、刷机命令、第一条指令），
+> 本文只讲 IMS 这一块的技术细节。
+
 1. **原厂 IMS 不在 AP 侧**：ColorOS 上没有任何 `imsa`/`rcs`/`clientapi`
    IMS HAL 服务（`lshal` 可证），SIP 栈跑在**基带（modem）**里。
    AP 侧只负责“用 AT 命令把 modem 的 IMS 打开 + 建 IMS PDN + 把 P-CSCF 交给 modem”。
