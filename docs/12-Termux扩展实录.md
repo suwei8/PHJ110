@@ -215,6 +215,47 @@ root 可写）；别再用 `su -` 登录式或手动把 `HOME` 改回 `/`。
 同类问题也适用于其它 Termux 命令在 su 里找不到——通用解法是
 `su -m`（保留环境）或把 wrapper 放进 `/sbin`。
 
+## 10. OpenCode 同类问题一并修复（2026-12-13）
+
+现象比 Devin 多一层：su 里 `opencode` 不在 PATH（rc=127）之外，
+给全路径、`HOME=/` 时直接报错：
+
+```
+EROFS: read-only file system, mkdir '/.local'   （Bun 1.2.13, rc=1）
+```
+
+修复（同一套路，但多一层保留）：
+
+1. 原 guysoft wrapper 先备份为 `$PREFIX/bin/opencode-guysoft`
+   （它负责 `LD_PRELOAD libtagfix.so` 关 Bionic 指针标签，**不能绕过直调 `opencode.bin`**）；
+2. 环境校正 wrapper（`scripts\opencode_su_wrapper.sh`）装到
+   `$PREFIX/bin/opencode` 和 `/sbin/opencode`，补 `HOME/PREFIX/TMPDIR`
+   （含 `OPENCODE_TMPDIR`，guysoft wrapper 据此设 `TMPDIR`）后转调
+   `opencode-guysoft`；以 root 运行时预建
+   `~/.local/share/opencode`、`~/.config/opencode`、`~/.cache/opencode`
+   并 `chown 10183`，防止目录变 root 属主卡住普通模式；
+3. 同一个 Magisk 模块（id 不变，`module.prop` 更名为
+   “Termux CLI PATH for su (Devin + OpenCode)”）的 `post-fs-data.sh`
+   增加拷 `/sbin/opencode`。
+
+Devin wrapper 同步升级：以 root 运行时同样预建并 chown
+`~/.local/share/devin` 等目录（实测 root 跑 `devin list` 会在 Termux
+home 建 root 属主的 `cli/logs`、`sessions.db`，已全部 chown 回 10183）。
+
+验收（重启后，14:22）：
+
+```
+普通 Termux:  opencode 1.17.9 / devin 3000.17.16
+Termux→su:    command -v opencode -> /sbin/opencode, --version rc=0
+              全路径在 su 下同样 rc=0（修复前 EROFS）
+adb su:       opencode 1.17.9 / devin 3000.17.16
+/sbin/devin 与 /sbin/opencode 均由模块在开机时自动装回
+```
+
+注意：`run-as` 裸调（不带 Termux 终端环境变量）时 Bun 仍可能报
+`mkdir '/tmp'` EROFS——那是自动化测试的人为环境，真实 Termux 终端
+（`HOME/PREFIX/TMPDIR` 齐全）与 su 都不受影响。
+
 ## 8. 待办（手动）
 
 1. `devin` 首次登录授权（OAuth）；

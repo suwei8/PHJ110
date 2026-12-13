@@ -12,5 +12,9 @@ export PREFIX=/data/data/com.termux/files/usr
 export TMPDIR=/data/data/com.termux/files/usr/tmp
 export SSL_CERT_FILE=$PREFIX/etc/tls/cert.pem
 export PATH=$PREFIX/bin:$PREFIX/bin/applets:$PATH
-mkdir -p "$TMPDIR" 2>/dev/null || true
+mkdir -p "$TMPDIR" "$HOME/.local/share/devin" "$HOME/.config/devin" "$HOME/.cache/devin" 2>/dev/null || true
+if [ "$(id -u)" = "0" ]; then
+  chown 10183:10183 "$HOME/.local" "$HOME/.local/share" "$HOME/.local/share/devin" \
+    "$HOME/.config" "$HOME/.config/devin" "$HOME/.cache" "$HOME/.cache/devin" 2>/dev/null || true
+fi
 exec $PREFIX/libexec/devin-real "$@"
