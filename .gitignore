@@ -27,6 +27,9 @@ tools/downloads/*.apk
 tools/downloads/*.gz
 tools/downloads/*.xz
 tools/downloads/*.img
+tools/downloads/*.deb
+tools/downloads/*SHA256SUMS.txt
+raw/ui_*.xml
 
 # 会话临时状态与截图
 raw/.state_*

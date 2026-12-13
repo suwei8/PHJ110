@@ -174,6 +174,47 @@ devin 3000.17.16 (fd34b432f577)
 
 手机 `/data` 已用 3.5G / 226G。
 
+## 9. 修复：Magisk `su` 环境下启动不了 Devin（2026-12-13）
+
+现象：Termux App 里已给 `Shell`/`Termux` 开超级用户，`su` 进去后敲
+`devin` 报找不到（或全路径也写错地方）。复现定位：
+
+| | Termux 普通 shell | Termux 里 `su -c` |
+|---|---|---|
+| `HOME` | `/data/data/com.termux/files/home` | **`/`** |
+| `PATH` | 含 `$PREFIX/bin` | **只剩** `/debug_ramdisk:/sbin:/sbin/su:/su/bin:/su/xbin:/system/bin:/system/xbin` |
+| `PREFIX` | 有 | 有（保留） |
+| `LD_LIBRARY_PATH` | 有 | 空 |
+
+根因就是 Magisk `su` 重置了 `PATH`（踢掉 Termux bin）并把 `HOME` 设 `/`。
+二进制本身没问题：root 下直接跑
+`/data/data/com.termux/files/usr/libexec/devin-real --version` 输出正常。
+
+修复（两层）：
+
+1. **自带环境校正的 wrapper**（`scripts\devin_su_wrapper.sh`），
+   `$HOME` 为空/`/`/`/root` 时改回 Termux home，并补
+   `PREFIX/TMPDIR/PATH/SSL_CERT_FILE`；装两处：
+   Termux 的 `$PREFIX/bin/devin`（run-as 写入，保持属主/上下文）和
+   su 的 `PATH` 首选位 `/sbin/devin`（root 写入）；
+2. **Magisk 模块持久化** `/data/adb/modules/termux_devin_path/`：
+   `module.prop` + `devin`（wrapper 副本）+ `post-fs-data.sh`
+   （开机把 wrapper 拷回 `/sbin/devin`），因为 `/sbin` 是 tmpfs、重启重建。
+
+验收（Termux→su 链路 + 重启后）：
+
+```
+$ su -c 'command -v devin'        -> /sbin/devin
+$ su -c 'devin --version'         -> devin 3000.17.16 (fd34b432f577)  rc=0
+$ su -c 'devin list'              -> No previous sessions found.
+重启后 /sbin/devin 仍在（14:16，模块自动安装），同上三条全过
+```
+
+注意：root 下跑 Devin 的 session/配置写在 Termux home（app 属主目录，
+root 可写）；别再用 `su -` 登录式或手动把 `HOME` 改回 `/`。
+同类问题也适用于其它 Termux 命令在 su 里找不到——通用解法是
+`su -m`（保留环境）或把 wrapper 放进 `/sbin`。
+
 ## 8. 待办（手动）
 
 1. `devin` 首次登录授权（OAuth）；
