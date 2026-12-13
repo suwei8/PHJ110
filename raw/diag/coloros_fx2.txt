@@ -1,0 +1,238 @@
+== EIMS/ESIP AT count ==
+32
+== AT ims lines (head 100) ==
+I/AT      ( 1632): [0] AT> AT+EIMSRCS=0,0 (RIL_CMD_READER_3 tid:506897583360)
+I/AT      ( 1632): [0] AT> AT+EIMSCFG=1,0,0,0,1,1 (RIL_CMD_READER_3 tid:506897583360)
+I/AT      ( 1632): [0] AT> AT+EIMSCFG=3,0,0,0,1,1 (RIL_CMD_READER_3 tid:506897583360)
+I/AT      ( 1632): [0] AT> AT+EIMSCFG=3,1,0,0,1,1 (RIL_CMD_READER_3 tid:506897583360)
+I/AT      ( 1632): [0] AT> AT+EIMSCFG=3,3,0,0,1,1 (RIL_CMD_READER_3 tid:506897583360)
+I/AT      ( 1632): [0] AT< +EIMSPDN: "notify", 1, 1, "ims",100,0,1,36.8.135.108.0.0.0.0.0.0.0.0.0.0.136.136 (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT> AT+EIMSPDN= "confirm", 1, 0 (RIL_CMD_DATA2_10 tid:506749893888)
+I/AT      ( 1632): [0] AT< +EIMSPDIS:2,1,5,"ccmni0" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +EIMSPDIS:3,1,2,"ccmni0" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT> AT+EIMSPDIS= 2, 5, 0 (RIL_CMD_DATA2_10 tid:506749893888)
+I/AT      ( 1632): [0] AT< +EIMSREGURI=*** (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPREGINFO=*** (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT> AT+EIMSPDIS= 3, 2, 0 (RIL_CMD_DATA2_10 tid:506749893888)
+I/AT      ( 1632): [0] AT< +ESIPREGINFO=*** (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPREGINFO=*** (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPREGINFO=*** (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +CIREGU: 1,d (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +EIMSXUI=*** (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +EIMSREGURI=*** (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPREGINFO=*** (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPREGINFO=*** (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPREGINFO=*** (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT> AT+CIREG? (RIL_CMD_READER_3 tid:506897583360)
+I/AT      ( 1632): [0] AT< +CIREG: 2,1,d (RIL_CMD_READER_3, tid:506898619648)
+I/AT      ( 1632): [0] AT> AT+CIREG? (RIL_CMD_READER_3 tid:506897583360)
+I/AT      ( 1632): [0] AT< +CIREG: 2,1,d (RIL_CMD_READER_3, tid:506898619648)
+I/AT      ( 1632): [0] AT> AT+CGCONTRDP=1 (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGCONTRDP=2 (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGCONTRDP=2 (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,0,0,1,0,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,1,1,1,100,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT> AT+CGCONTRDP=1 (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGCONTRDP=1 (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+== IMS framework tag logs ==
+D/MTKSST  ( 5502): [GsmSST1] setImsRegistrationState: {registered=false mImsRegistrationOnOff=false}
+D/MTKSST  ( 5502): [GsmSST1] setImsRegistrationState: {registered=false mImsRegistrationOnOff=false}
+D/MTKSST  ( 5502): [GsmSST0] setImsRegistrationState: {registered=false mImsRegistrationOnOff=false}
+D/MTKSST  ( 5502): [GsmSST0] setImsRegistrationState: {registered=false mImsRegistrationOnOff=false}
+E/MtkImsManagerIM [-1]( 7023): Invalid main phone -1, return true as don't care
+E/ImsPhoneCallTracker( 5502): [1] cacheCarrierConfiguration: No carrier config service found or not active subId = -1
+D/MTKSST  ( 5502): [GsmSST0] setImsRegistrationState: {registered=true mImsRegistrationOnOff=false}
+D/MTKSST  ( 5502): [GsmSST0] setImsRegistrationState: {registered=true mImsRegistrationOnOff=true}
+E/MtkImsManagerIM [-1]( 7023): Invalid main phone -1, return true as don't care
+E/ImsPhoneCallTracker( 5502): [1] cacheCarrierConfiguration: No carrier config service found or not active subId = -1
+I/ImsPhoneCallTracker( 5502): shouldProcessCall: number: [****], result: 0
+D/MtkImsManagerIM [0]( 5502): isImsResourceSupport, feature:0
+D/MtkImsManagerIM [0]( 5502): isImsResourceSupport(0) return true
+D/MtkImsManagerIM [0]( 5502): isImsResourceSupport, feature:6
+D/MtkImsManagerIM [0]( 5502): isImsResourceSupport(6) return true
+D/MtkImsManagerIM [0]( 5502): Volte, isVolteResourceSupport:true, isVonrResourceSupport:true, isCarrierConfigSupport:true, isGbaValidSupport:true, isFeatureEnableByPlatformExt:true, isPSsupport:true
+D/ImsResolver( 5502): maybeAddedImsService, packageName: com.coloros.sceneservice
+== APN unicom entries ==
+46001-      mmsproxy="172.25.7.31"
+46002-      mmsport="8080"
+46003-      type="mms"
+46004-      authtype="1"
+46005-      protocol="IP"
+46006-      roaming_protocol="IP"
+46007-  />
+46008-
+46009:  <apn carrier="Personal Datos"
+46010-      mcc="722"
+46011-      mnc="034"
+46012-      apn="datos.personal.com"
+46013-      user="datos"
+46014-      password="datos"
+46015-      type="default"
+46016-      authtype="1"
+46017-      protocol="IP"
+46018-      roaming_protocol="IP"
+46019-  />
+46020-  <!-- #endif /*OPLUS_BUG_STABILITY*/-->
+46021-
+46022-  <!-- Yanzhou.Chen@NETWORK.DATA.93425, 2020/10/29. for Brazil market start -->
+46023-    <!-- Zhoumei.Tan@NETWORK.DATA.1584023, 2021/06/24, add Brazil-TIM APN, start-->
+== APN entries with type ims ==
+55-  <apn carrier="IMS"
+56-      mcc="460"
+57-      mnc="03"
+58-      apn="IMS"
+59:      type="ims"
+64-  <apn carrier="CTExcel"
+65-      apn="ctexcel"
+66-      mcc="460"
+67-      mnc="03"
+130-  <apn carrier="IMS"
+131-      mcc="460"
+132-      mnc="11"
+133-      apn="IMS"
+134:      type="ims"
+140-  <apn carrier="CTExcel"
+141-      apn="ctexcel"
+142-      mcc="460"
+152-  <apn carrier="IMS"
+153-      mcc="460"
+154-      mnc="12"
+155-      apn="IMS"
+156:      type="ims"
+163-  <apn carrier="CTNET"
+164-      mcc="460"
+191-  <apn carrier="IMS"
+192-      apn="IMS"
+193:      type="ims"
+194-      mcc="460"
+195-      mnc="05"
+200-  <apn carrier="IMS"
+201-      apn="IMS"
+202:      type="ims"
+203-      mcc="460"
+204-      mnc="59"
+209-  <apn carrier="IMS"
+210-      apn="IMS"
+211:      type="ims"
+212-      mcc="460"
+213-      mnc="99"
+259-  <apn carrier="IMS"
+260-      mcc="204"
+261-      mnc="04"
+262-      apn="IMS"
+263:      type="ims"
+264-      mvno_type="iccid"
+286-  <apn carrier="IMS"
+287-      mcc="204"
+288-      mnc="69"
+289:      apn="ims"
+290:      type="ims"
+319-  <apn carrier="IMS"
+320-      mcc="454"
+321-      mnc="03"
+322-      apn="IMS"
+323:      type="ims"
+324-      mvno_type="iccid"
+350-  <apn carrier="IMS"
+351-      mcc="454"
+352-      mnc="04"
+353-      apn="IMS"
+354:      type="ims"
+355-      mvno_type="spn"
+396-  <apn carrier="IMS"
+397-      mcc="455"
+398-      mnc="02"
+399-      apn="IMS"
+400:      type="ims"
+407-  <apn carrier="CTNET"
+408-      mcc="455"
+440-  <apn carrier="IMS"
+441-      mcc="455"
+442-      mnc="07"
+443-      apn="IMS"
+444:      type="ims"
+451-  <apn carrier="CTNET"
+452-      mcc="455"
+515-  <apn carrier="IMS"
+516-      mcc="202"
+517-      mnc="01"
+518:      apn="ims"
+== pkg info ==
+    codePath=/system/priv-app/ImsService
+    primaryCpuAbi=arm64-v8a
+    versionCode=31 minSdk=31 targetSdk=31
+    versionName=12
+== proc status ==
+com.mediatek.ims                                                                                   
+Uid:	1001	1001	1001	1001
+Gid:	1001	1001	1001	1001
+Groups:	1001 1007 1065 2988 2989 3001 3002 3003 3004 3005 3006 3007 9997 
+== ims init services ==
+== dumpsys mtkIms ==

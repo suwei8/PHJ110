@@ -31,6 +31,17 @@ tools/downloads/*.deb
 tools/downloads/*SHA256SUMS.txt
 raw/ui_*.xml
 
+# 取证产物：OTA 原始镜像（约 12GB）与二进制/大日志仅本地留档
+raw/ota/
+raw/diag/*.apk
+raw/diag/**/*.so
+raw/diag/**/*.jar
+raw/diag/*.png
+raw/diag/log*.txt
+raw/diag/logcat_*.txt
+raw/diag/radio_now.txt
+raw/diag/coloros_apns.xml
+
 # 会话临时状态与截图
 raw/.state_*
 ScreenShot_*.png

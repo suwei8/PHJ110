@@ -1,0 +1,297 @@
+== AT> uplink frequency ==
+     71 AT+ETHERMAL (RIL_CMD_READER_1 tid:506952060160)
+     27 AT+ECSCBLAN? (RIL_CMD_READER_3 tid:506897583360)
+     27 AT+ECSCBLAN=1,"1-1" (RIL_CMD_READER_3 tid:506897583360)
+     27 AT+ECSCBLAN=0,"1-1" (RIL_CMD_READER_3 tid:506897583360)
+     27 AT+ECSCBCHA? (RIL_CMD_READER_3 tid:506897583360)
+     27 AT+ECSCB=1 (RIL_CMD_READER_3 tid:506897583360)
+     16 AT+VLOCINFO? (RIL_CMD_RT_7 tid:506772888832)
+     16 AT+PSBEARER? (RIL_CMD_RT_7 tid:506772888832)
+     16 AT+EOPS? (RIL_CMD_RT_7 tid:506772888832)
+     16 AT+E5GOPT? (RIL_CMD_RT_7 tid:506772888832)
+     12 AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+     11 AT+ESBP=5,"SBP_LTE_PREFER",0,1 (RIL_CMD_READER_1 tid:506952060160)
+     11 AT+ERFTX=11 (RIL_CMD_READER_1 tid:506952060160)
+     11 AT+EPDN==*** (RIL_CMD_READER_4, tid:506878733568)
+     10 AT+ECELL (RIL_CMD_RT_7 tid:506772888832)
+      8 AT+ECFGSET="user_agent","OPPO_PHJ110_11_A.20_230614" (RIL_CMD_READER_1 tid:506952060160)
+      8 AT+ECFGSET="support_video_early_media","3" (RIL_CMD_READER_1 tid:506952060160)
+      8 AT+ECFGSET="handle_euisinfo_after_active","0" (RIL_CMD_READER_1 tid:506952060160)
+      7 AT+EPHYCONFIG=2 (RIL_CMD_RT_7 tid:506772888832)
+      7 AT+ECSCBCHA=1,"4096-4099" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCHA=1,"4096-4098" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCHA=1,"4096-4097" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCHA=0,"4096-4098" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCHA=0,"4096-4097" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCHA=0,"4096-4096" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCFG="4370-4379,4383-4392,4352-4354","--" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCFG="4370-4379,4383-4391,4392","--" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCFG="4370-4378,4383-4391,4379","--" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCFG="4370-4378,4383-4385,4386-4391","--" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCFG="4370-4372,4383-4385,4373-4378","--" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCFG="4370-4372,4383,4384-4385","--" (RIL_CMD_READER_3 tid:506897583360)
+      7 AT+ECSCBCFG="4352-4354,4370-4379,4383-4392,4356","--" (RIL_CMD_READER_3 tid:506897583360)
+      6 AT+EOPS? (RIL_CMD_READER_1 tid:506952060160)
+      6 AT+EOPS? (RIL_ATCI_READER tid:506876660992)
+      6 AT+EGURSPRDP=1 (RIL_CMD_READER_4 tid:506878733568)
+      6 AT+ECSCBCHA=1,"4096-4096" (RIL_CMD_READER_3 tid:506897583360)
+      6 AT+ECSCBCHA=0,"4096-4099" (RIL_CMD_READER_3 tid:506897583360)
+      6 AT+ECSCBCFG="4370,4383,4371-4372","--" (RIL_CMD_READER_3 tid:506897583360)
+      6 AT+ECSCBCFG="4370,4383","--" (RIL_CMD_READER_3 tid:506897583360)
+      6 AT+ECSCBCFG="4370","--" (RIL_CMD_READER_3 tid:506897583360)
+      6 AT+CGCONTRDP=1 (RIL_CMD_READER_4 tid:506878733568)
+      6 AT+C5GQOSRDP=1 (RIL_CMD_READER_4 tid:506878733568)
+      5 AT+ESBP=7,"SBP_NR_CA" (RIL_CMD_READER_1 tid:506952060160)
+      5 AT+ESBP=7,"SBP_NR_BWP_SWITCH" (RIL_CMD_READER_1 tid:506952060160)
+      5 AT+ESBP=5,"SBP_LTE_PREFER",0,1 (RIL_CMD2_READER_1 tid:506726898944)
+      5 AT+EIAAPN=*** (RIL_CMD_READER_4, tid:506878733568)
+      5 AT+EDMFAPP=2,6,6 (RIL_CMD_READER_1 tid:506952060160)
+      5 AT+EDMFAPP=2,6,6 (RIL_CMD2_READER_1 tid:506726898944)
+      5 AT+CNMA=1, 2, "0000" (RIL_CMD_READER_3 tid:506897583360)
+      4 AT+EWIFISIGLVL="wlan",-30,"unknow" (RIL_CMD_READER_3 tid:506897583360)
+      4 AT+EWFCP=2 (RIL_CMD_READER_3 tid:506897583360)
+      4 AT+ECSQ=4, 1, 4, 0, 3000, 2, 4, -128, -118, -108, -98 (RIL_CMD_READER_1 tid:506952060160)
+      4 AT+ECSQ=4, 1, 2, 0, 3000, 2, 4, -115, -105, -95, -85 (RIL_CMD_READER_1 tid:506952060160)
+      4 AT+ECSQ=4, 1, 128, 0, 3000, 2, 4, -110, -90, -80, -65 (RIL_CMD_READER_1 tid:506952060160)
+      4 AT+ECSQ=4, 1, 1, 0, 3000, 2, 4, -107, -103, -97, -89 (RIL_CMD_READER_1 tid:506952060160)
+      4 AT+ECSQ=4, 0, 4, 2, 3000, 2, 4, 0, 0, 0, 0 (RIL_CMD_READER_1 tid:506952060160)
+      4 AT+ECSQ=4, 0, 4, 1, 3000, 2, 4, 0, 0, 0, 0 (RIL_CMD_READER_1 tid:506952060160)
+      4 AT+ECSQ=4, 0, 128, 2, 3000, 2, 4, 0, 0, 0, 0 (RIL_CMD_READER_1 tid:506952060160)
+      4 AT+ECSQ=4, 0, 128, 1, 3000, 2, 4, 0, 0, 0, 0 (RIL_CMD_READER_1 tid:506952060160)
+      3 AT+CGTFTRDP=49 (RIL_CMD_READER_4 tid:506878733568)
+== AT> dial/ims raw ==
+01-01 00:04:50.497 I/AT      ( 1632): [0] AT> AT+EIMSRCS=0,0 (RIL_CMD_READER_3 tid:506897583360)
+01-01 00:04:50.516 I/AT      ( 1632): [0] AT> AT+EIMSCFG=1,0,0,0,1,1 (RIL_CMD_READER_3 tid:506897583360)
+01-01 00:04:50.561 I/AT      ( 1632): [0] AT> AT+EIMSCFG=3,0,0,0,1,1 (RIL_CMD_READER_3 tid:506897583360)
+01-01 00:04:50.583 I/AT      ( 1632): [0] AT> AT+EIMSCFG=3,1,0,0,1,1 (RIL_CMD_READER_3 tid:506897583360)
+01-01 00:04:50.598 I/AT      ( 1632): [0] AT> AT+EIMSCFG=3,3,0,0,1,1 (RIL_CMD_READER_3 tid:506897583360)
+01-01 00:04:51.166 I/AT      ( 1632): [0] AT> AT+EIMSPDN= "confirm", 1, 0 (RIL_CMD_DATA2_10 tid:506749893888)
+01-01 00:04:52.007 I/AT      ( 1632): [0] AT> AT+CIREG? (RIL_CMD_READER_3 tid:506897583360)
+01-01 00:04:52.012 I/AT      ( 1632): [0] AT> AT+CIREG? (RIL_CMD_READER_3 tid:506897583360)
+12-13 21:58:21.889 I/AT      ( 1632): [0] AT> ATD=*** (RIL_CMD_READER_2, tid:506949987584)
+12-13 21:58:26.058 I/AT      ( 1632): [0] AT> AT+CHLD=11 (RIL_CMD_RT_7 tid:506772888832)
+== tail AT> + ESIPCPI ==
+12-13 22:06:49.676 I/AT      ( 1632): [0] AT< +ETHERMAL: 4, 26, 0, 0, 32767, 14080 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:06:49.676 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:06:52.057 I/AT      ( 1632): [0] AT> AT+EDMFAPP=2,6,6 (RIL_CMD_READER_1 tid:506952060160)
+12-13 22:06:52.060 I/AT      ( 1632): [0] AT< +EDMFAPP: 20000,203,-1442840570,301,20,0,0,0,0,0 (RIL_URC_READER, tid:507041127680)
+12-13 22:06:52.060 I/AT      ( 1632): [0] AT< +EDMFAPP: 2,6,6,0,0,0,0,0,0,0,0,0,0,0,290,290,0,0,0,0 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:06:52.063 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:06:52.070 I/AT      ( 1632): [1] AT> AT+EDMFAPP=2,6,6 (RIL_CMD2_READER_1 tid:506726898944)
+12-13 22:06:52.074 I/AT      ( 1632): [1] AT< +EDMFAPP: 2,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 (RIL_CMD2_READER_1, tid:506727935232)
+12-13 22:06:52.074 I/AT      ( 1632): [1] AT< +EDMFAPP: 20000,203,-1442840570,301,20,0,0,0,0,0 (RIL_URC2_READER, tid:507022277888)
+12-13 22:06:52.074 I/AT      ( 1632): [1] AT< OK (RIL_CMD2_READER_1, tid:506727935232)
+12-13 22:06:53.887 I/AT      ( 1632): [0] AT< +ECSQ: 85,56,-397,1,1,-4,-401,32768,49,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:06:59.686 I/AT      ( 1632): [0] AT> AT+ETHERMAL (RIL_CMD_READER_1 tid:506952060160)
+12-13 22:06:59.691 I/AT      ( 1632): [0] AT< +ETHERMAL: 4, 27, 0, 0, 32767, 14080 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:06:59.691 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:00.287 I/AT      ( 1632): [0] AT< +ECSQ: 83,56,-395,1,1,-8,-403,32768,39,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:07:06.687 I/AT      ( 1632): [0] AT< +ECSQ: 83,54,-402,1,1,-8,-410,32768,43,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:07:09.697 I/AT      ( 1632): [0] AT> AT+ETHERMAL (RIL_CMD_READER_1 tid:506952060160)
+12-13 22:07:09.701 I/AT      ( 1632): [0] AT< +ETHERMAL: 4, 27, 0, 0, 32767, 14080 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:09.701 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:13.087 I/AT      ( 1632): [0] AT< +ECSQ: 83,55,-399,1,1,-8,-407,32768,40,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:07:19.488 I/AT      ( 1632): [0] AT< +ECSQ: 84,55,-401,1,1,-5,-406,32768,47,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:07:19.709 I/AT      ( 1632): [0] AT> AT+ETHERMAL (RIL_CMD_READER_1 tid:506952060160)
+12-13 22:07:19.714 I/AT      ( 1632): [0] AT< +ETHERMAL: 4, 27, 0, -28671, 32767, 14310 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:19.714 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:25.888 I/AT      ( 1632): [0] AT< +ECSQ: 83,58,-385,1,1,-8,-393,32768,40,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:07:29.716 I/AT      ( 1632): [0] AT> AT+ETHERMAL (RIL_CMD_READER_1 tid:506952060160)
+12-13 22:07:29.718 I/AT      ( 1632): [0] AT< +ETHERMAL: 4, 26, 0, -28671, 32767, 14310 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:29.718 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:32.288 I/AT      ( 1632): [0] AT< +ECSQ: 81,55,-395,1,1,-11,-406,32768,42,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:07:35.488 I/AT      ( 1632): [0] AT< +ECSQ: 84,57,-395,1,1,-5,-400,32768,58,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:07:39.726 I/AT      ( 1632): [0] AT> AT+ETHERMAL (RIL_CMD_READER_1 tid:506952060160)
+12-13 22:07:39.730 I/AT      ( 1632): [0] AT< +ETHERMAL: 4, 26, 0, 0, 32767, 14080 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:39.730 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:41.247 I/AT      ( 1632): [0] AT< +ECSQ: 84,54,-405,1,1,-6,-411,32768,51,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:07:44.447 I/AT      ( 1632): [0] AT< +ECSQ: 82,58,-385,1,1,-10,-395,32768,40,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:07:49.739 I/AT      ( 1632): [0] AT> AT+ETHERMAL (RIL_CMD_READER_1 tid:506952060160)
+12-13 22:07:49.744 I/AT      ( 1632): [0] AT< +ETHERMAL: 4, 27, 0, 0, 32767, 14080 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:49.744 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:50.848 I/AT      ( 1632): [0] AT< +ECSQ: 82,55,-396,1,1,-9,-405,32768,44,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:07:57.248 I/AT      ( 1632): [0] AT< +ECSQ: 82,55,-398,1,1,-9,-407,32768,50,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:07:59.749 I/AT      ( 1632): [0] AT> AT+ETHERMAL (RIL_CMD_READER_1 tid:506952060160)
+12-13 22:07:59.754 I/AT      ( 1632): [0] AT< +ETHERMAL: 4, 27, 0, 0, 32767, 14080 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:07:59.754 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:08:03.647 I/AT      ( 1632): [0] AT< +ECSQ: 82,56,-393,1,1,-10,-403,32768,56,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:08:08.767 I/AT      ( 1632): [0] AT< +ECSQ: 82,56,-391,1,1,-10,-401,32768,49,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:08:09.762 I/AT      ( 1632): [0] AT> AT+ETHERMAL (RIL_CMD_READER_1 tid:506952060160)
+12-13 22:08:09.766 I/AT      ( 1632): [0] AT< +ETHERMAL: 4, 27, 0, -28671, 32767, 14310 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:08:09.767 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:08:10.687 I/AT      ( 1632): [0] AT< +ECSQ: 81,56,-390,1,1,-12,-402,32768,38,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:08:15.807 I/AT      ( 1632): [0] AT< +ECSQ: 84,55,-402,1,1,-6,-408,32768,48,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:08:19.007 I/AT      ( 1632): [0] AT< +ECSQ: 82,55,-397,1,1,-9,-406,32768,59,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:08:19.773 I/AT      ( 1632): [0] AT> AT+ETHERMAL (RIL_CMD_READER_1 tid:506952060160)
+12-13 22:08:19.778 I/AT      ( 1632): [0] AT< +ETHERMAL: 4, 27, 0, -28671, 32767, 14310 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:08:19.778 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:08:25.408 I/AT      ( 1632): [0] AT< +ECSQ: 84,59,-387,1,1,-5,-392,32768,53,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:08:28.607 I/AT      ( 1632): [0] AT< +ECSQ: 82,57,-388,1,1,-10,-398,32768,42,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+12-13 22:08:29.786 I/AT      ( 1632): [0] AT> AT+ETHERMAL (RIL_CMD_READER_1 tid:506952060160)
+12-13 22:08:29.790 I/AT      ( 1632): [0] AT< +ETHERMAL: 4, 27, 0, 0, 32767, 14080 (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:08:29.790 I/AT      ( 1632): [0] AT< OK (RIL_CMD_READER_1, tid:507112381696)
+12-13 22:08:33.728 I/AT      ( 1632): [0] AT< +ECSQ: 84,55,-401,1,1,-6,-407,32768,45,78,32767,32767,32767 (RIL_URC_READER, tid:507041127680)
+== services ==
+2	ISubsysRadio: [com.oplus.telephony.ISubsysRadio]
+4	OPLUSExService: [android.os.IOplusExService]
+5	OplusLocationManager: [android.location.IOplusLocationManager]
+6	OplusResourceManagerService: [com.oplus.orms.OplusResourceManagerService]
+13	additionald: [android.os.IOplusService]
+35	anti_root_dialog: [com.oplus.exsystemservice.antirootdialog.IAntiRootDialog]
+38	app_compatibility: [com.oplus.compatibility.IOplusCompatibilityService]
+44	athenaservice: [com.oplus.app.IAthenaService]
+60	carrier_config: [com.android.internal.telephony.ICarrierConfigLoader]
+61	channel_service: [com.oplus.preloadsource.IOplusChannelService]
+64	color_screenshot: [com.oplus.screenshot.IOplusScreenshotManager]
+90	dynamic_filter: [com.oplus.filter.IDynamicFilterService]
+93	engineer: [android.engineer.IOplusEngineerManager]
+106	heimdall: [com.oplus.heimdall.IHeimdallService]
+107	hephaestus_app_data_service: [com.oplus.hephaestus.IHephaestus]
+109	imms: [com.android.internal.telephony.IMms]
+110	imtksms: [com.mediatek.internal.telephony.IMtkSms]
+118	ions: [com.android.internal.telephony.IOns]
+120	iphonesubinfo: [com.android.internal.telephony.IPhoneSubInfo]
+121	iphonesubinfoEx: [com.mediatek.internal.telephony.IMtkPhoneSubInfoEx]
+123	isms: [com.android.internal.telephony.ISms]
+124	isub: [com.android.internal.telephony.ISub]
+125	isubstub: [com.mediatek.internal.telephony.IMtkSub]
+157	mtkIms: [com.mediatek.ims.internal.IMtkImsService]
+160	mtksimphonebook: [com.mediatek.internal.telephony.phb.IMtkIccPhoneBook]
+161	multimediaDaemon: [com.oplus.atlas.IOplusMMAtlasService]
+172	networking_control: [android.net.IOplusNetworkingControlManager]
+173	neuronsystem: [com.oplus.neuron.INeuronSystemService]
+175	nwdiagnose: [com.android.internal.telephony.INetworkDiagnoseService]
+178	oemlinklatency: [com.android.internal.telephony.IOemLinkLatencyManager]
+180	onetrace: [android.os.IOplusTraceService]
+181	oplus.hans.IHansComunication: []
+182	oplus_accesscontrol: [com.oplus.app.IOplusAccessControlManager]
+183	oplus_app_data_service: [com.oplus.exsystemservice.appdata.IOplusAppDataService]
+184	oplus_battery_stats_service: [com.android.internal.os.IOplusBatteryStatsService]
+185	oplus_freeze: [com.oplus.app.IOplusHansFreezeManager]
+186	oplus_nec: [com.oplus.nec.IOplusNecService]
+187	oplus_telephony_ext: [com.android.internal.telephony.IOplusTelephonyExt]
+188	oplus_vrr_service: [com.oplus.vrr.IOPlusRefreshRate]
+189	opluscustomize: [android.os.customize.IOplusCustomizeService]
+190	oplusdatalimit: [com.oplus.network.IOplusDataLimit]
+191	oplusdevicepolicy: [android.os.oplusdevicepolicy.IOplusDevicePolicyManagerService]
+192	oplusdynamicvsync: [com.oplus.dynamicvsync.IOplusDynamicVsync]
+193	opluslinkkit: [com.oplus.network.IOlk]
+194	oplusnetd: []
+195	oplusnetworkmanagement: [com.oplus.network.IOplusNetworkManagementService]
+196	oplusnetworkstack: [com.oplus.network.IOplusNetworkStack]
+197	oplusnetworkstats: [com.oplus.network.IOplusNetworkStatsService]
+198	oplusoiface: [com.oplus.oiface.IOIfaceService]
+199	oplusscreenmode: [com.oplus.screenmode.IOplusScreenMode]
+200	oplusstoragemanagerservice: [android.os.storage.IOplusStorageManagerService]
+201	oplusuidpurstats: [com.oplus.network.IOplusUidPurStats]
+202	osensemanager: [com.oplus.osense.IOsenseResManager]
+214	phone: [com.android.internal.telephony.ITelephony]
+215	phoneEx: [com.mediatek.internal.telephony.IMtkTelephonyEx]
+221	power_monitor: [com.oplus.os.IOplusPowerMonitor]
+246	simphonebook: [com.android.internal.telephony.IIccPhoneBook]
+266	telephony.mtkregistry: [com.mediatek.internal.telephony.IMtkTelephonyRegistryEx]
+267	telephony.registry: [com.android.internal.telephony.ITelephonyRegistry]
+268	telephony_ims: [android.telephony.ims.aidl.IImsRcsController]
+282	usage: [android.os.IOplusUsageService]
+== package ims ==
+    codePath=/system/priv-app/ImsService
+    primaryCpuAbi=arm64-v8a
+    versionCode=31 minSdk=31 targetSdk=31
+    versionName=12
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
+        android.permission.READ_SMS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_CALL_LOG: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT]
+        android.permission.RECEIVE_SMS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.BLUETOOTH_CONNECT: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT]
+        android.permission.READ_EXTERNAL_STORAGE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT]
+        android.permission.SEND_SMS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.CALL_PHONE: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT]
+        android.permission.WRITE_CONTACTS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT]
+        android.permission.CAMERA: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT]
+        android.permission.WRITE_CALL_LOG: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.USE_SIP: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT]
+        android.permission.PROCESS_OUTGOING_CALLS: granted=true, flags=[ SYSTEM_FIXED|GRANTED_BY_DEFAULT|RESTRICTION_SYSTEM_EXEMPT|RESTRICTION_UPGRADE_EXEMPT]
+== ims apns ==
+49-      protocol="IPV4V6"
+50-      roaming_protocol="IPV4V6"
+55-  <apn carrier="IMS"
+56-      mcc="460"
+57-      mnc="03"
+58-      apn="IMS"
+59:      type="ims"
+60-      protocol="IPV4V6"
+61-      roaming_protocol="IPV4V6"
+130-  <apn carrier="IMS"
+131-      mcc="460"
+132-      mnc="11"
+133-      apn="IMS"
+134:      type="ims"
+135-      protocol="IPV4V6"
+136-      roaming_protocol="IPV4V6"
+146-      protocol="IPV4V6"
+147-      roaming_protocol="IPV4V6"
+148-      mvno_type="iccid"
+152-  <apn carrier="IMS"
+153-      mcc="460"
+154-      mnc="12"
+155-      apn="IMS"
+156:      type="ims"
+157-      protocol="IPV4V6"
+158-      roaming_protocol="IPV4V6"
+183-      type="supl,mms"
+184-      protocol="IPV4V6"
+185-      roaming_protocol="IPV4V6"
+191-  <apn carrier="IMS"
+192-      apn="IMS"
+193:      type="ims"
+194-      mcc="460"
+195-      mnc="05"
+196-      protocol="IPV4V6"
+197-      roaming_protocol="IPV4V6"
+200-  <apn carrier="IMS"
+201-      apn="IMS"
+202:      type="ims"
+203-      mcc="460"
+204-      mnc="59"
+205-      protocol="IPV4V6"
+206-      roaming_protocol="IPV4V6"
+209-  <apn carrier="IMS"
+210-      apn="IMS"
+211:      type="ims"
+212-      mcc="460"
+213-      mnc="99"
+214-      protocol="IPV4V6"
+215-      roaming_protocol="IPV4V6"
+259-  <apn carrier="IMS"
+260-      mcc="204"
+261-      mnc="04"
+262-      apn="IMS"
+263:      type="ims"
+264-      mvno_type="iccid"
+266-      protocol="IPV4V6"
+267-      roaming_protocol="IPV4V6"
+280-      authtype="1"
+286-  <apn carrier="IMS"
+287-      mcc="204"
+288-      mnc="69"
+289-      apn="ims"
+290:      type="ims"
+291-      protocol="IPV6"
+292-      roaming_protocol="IPV6"
+319-  <apn carrier="IMS"
+320-      mcc="454"
+321-      mnc="03"
+322-      apn="IMS"
+323:      type="ims"
+324-      mvno_type="iccid"
+326-      protocol="IPV4V6"
+327-      roaming_protocol="IPV4V6"
+350-  <apn carrier="IMS"
+351-      mcc="454"
+352-      mnc="04"
+353-      apn="IMS"
+354:      type="ims"
+355-      mvno_type="spn"

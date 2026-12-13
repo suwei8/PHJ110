@@ -1,0 +1,575 @@
+===== ID / ROOT =====
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012 context=u:r:shell:s0
+/data/local/tmp/coloros_fx1.sh[5]: su: inaccessible or not found
+===== FINGERPRINT =====
+OPPO/PHJ110H1/OP526D:12/SP1A.210812.016/S.202306141917:user/release-keys
+12
+user
+===== APN: ims entries =====
+===== APN files =====
+ls: /my_product/etc/apns-conf.xml: No such file or directory
+ls: /odm/etc/apns-conf.xml: No such file or directory
+ls: /my_stock/etc/apns-conf.xml: No such file or directory
+-rw-r--r-- 1 root root 1204381 2023-06-14 18:56 /system/etc/apns-conf.xml
+===== STOCK SYSTEM IMS FILES =====
+-- /system/priv-app
+ImsService
+MtkCapCtrl
+MtkGbaService
+MtkTelephonyAssist
+-- /system/app
+MtkBluetooth
+-- /system/framework
+boot-ims-common.vdex
+boot-mediatek-ims-base.vdex
+boot-mediatek-ims-common.vdex
+boot-oplus-framework-telephony.vdex
+boot-oplus-framework.vdex
+boot-oplus-support-wrapper.vdex
+ims-common.jar
+mediatek-ims-base.jar
+mediatek-ims-common.jar
+mediatek-ims-extension-plugin.jar
+mediatek-ims-legacy.jar
+oplus-framework-telephony.jar
+oplus-framework.jar
+oplus-service-jobscheduler.jar
+oplus-services.jar
+oplus-support-wrapper.jar
+vendor.oplus.hardware.biometrics.face-V1.1-java.jar
+vendor.oplus.hardware.biometrics.fingerprint-V2.1-java.jar
+vendor.oplus.hardware.lmvibrator-V1.0-java.jar
+vendor.oplus.hardware.performance-V1.0-java.jar
+-- /system/etc/permissions
+platform-oplus.xml
+privapp-permissions-oplus.xml
+-- /system/etc/init
+mtk-plpath-utils.rc
+-- /system_ext/priv-app
+MtkCarrierConfig
+MtkWallpaperPicker
+OplusAppPlatform
+OplusExSystemService
+OplusLauncher
+OplusNrMode
+TeleServiceMtk
+TelecomMtk
+TelephonyProvider
+-- /system_ext/etc/permissions
+com.oplus.features_config.xml
+com.oplus.features_secrecy.xml
+oplus-hidl-helper.xml
+oplus-subsystem-service.xml
+oplus.system.features_multimedia.xml
+oplus_feature_multiapp.xml
+privapp-permissions-oplus-ext.xml
+===== VENDOR / ODM IMS FILES =====
+-- /vendor/bin
+rcs_volte_stack
+volte_clientapi_ua
+volte_rcs_ua
+-- /vendor/bin/hw
+-- /vendor/etc/init
+init.fmradio_drv.rc
+-- /vendor/lib64
+libipsec_ims_shr.so
+liboppo_arcSoftBokehEngine.so
+vendor.mediatek.hardware.clientapi@1.0.so
+-- /odm/bin/hw
+subsys_daemon
+vendor-oplus-hardware-engineer@1.0-service
+vendor-oplus-hardware-transmessage@1.0-service
+vendor.oplus.hardware.biometrics.face@1.0-service
+vendor.oplus.hardware.biometrics.fingerprint@2.1-service
+vendor.oplus.hardware.biometrics.fingerprintpay@1.0-service
+vendor.oplus.hardware.cammidasservice@1.0-service
+vendor.oplus.hardware.charger@1.0-service
+vendor.oplus.hardware.cryptoeng@1.0-service
+vendor.oplus.hardware.displaypanelfeature@1.0-service
+vendor.oplus.hardware.fido.fidoca@1.0-service
+vendor.oplus.hardware.gameopt@1.0-service
+vendor.oplus.hardware.misc@1.0-service
+vendor.oplus.hardware.oplusSensor@1.0-service
+vendor.oplus.hardware.orms.ormsHalService@1.0-service
+vendor.oplus.hardware.performance@1.0-service
+vendor.oplus.hardware.rpmh@2.0-service
+vendor.oplus.hardware.stability.oplus_project@1.0-service
+vendor.oplus.hardware.touch@1.0-service
+vendor.oplus.hardware.wifi@1.1-service
+-- /odm/etc/init
+-- /odm/lib64
+libarcsoft_aicolor_image.so
+libarcsoft_distortion_correction.so
+libarcsoft_dualcam_bokeh_api.so
+libarcsoft_dualcam_refocus_left.so
+libarcsoft_dualcam_refocus_preview.so
+libarcsoft_dualcam_refocus_right.so
+libarcsoft_dualcam_refocus_uw.so
+libarcsoft_dualcam_wt_calibration.so
+libarcsoft_dualcam_wt_verification.so
+libarcsoft_frc.so
+libarcsoft_hdr_couple_api.so
+libarcsoft_hdr_denoise_api.so
+libarcsoft_high_dynamic_range.so
+libarcsoft_high_dynamic_range_couple.so
+libarcsoft_lensstaindetection.so
+libarcsoft_low_light_hdr.so
+libarcsoft_low_light_hdr_for_neon.so
+libarcsoft_portrait_super_night_raw.so
+libarcsoft_portraitsupernight.so
+libarcsoft_psn_mtk_apu.so
+libarcsoft_scbokeh_image.so
+libarcsoft_scbokeh_video.so
+libarcsoft_smart_denoise.so
+libarcsoft_sn_mtk_apu.so
+libarcsoft_super_night_raw.so
+libarcsoft_supernight.so
+vendor.oplus.hardware.ims@1.0.so
+===== RUNNING SERVICE NAMES =====
+  iphonesubinfo
+  iphonesubinfoEx
+  mtkIms
+  mtksimphonebook
+  oplus_telephony_ext
+  phone
+  phoneEx
+  simphonebook
+  telephony.mtkregistry
+  telephony.registry
+  telephony_ims
+===== LSHAL radio/ims =====
+DM    ? android.hardware.radio.config@1.0::IRadioConfig/default                               N/A        N/A    
+DM,FC ? android.hardware.radio.config@1.1::IRadioConfig/default                               N/A        N/A    
+DM,FC ? android.hardware.radio.config@1.3::IRadioConfig/default                               N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/se2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/slot1                                              N/A        N/A    
+DM    ? android.hardware.radio@1.0::IRadio/slot2                                              N/A        N/A    
+DM    ? android.hardware.radio@1.0::ISap/slot1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.0::ISap/slot2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/se2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/slot1                                              N/A        N/A    
+DM    ? android.hardware.radio@1.1::IRadio/slot2                                              N/A        N/A    
+DM    ? android.hardware.radio@1.1::ISap/slot1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.1::ISap/slot2                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.2::IRadio/em1                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.2::IRadio/em2                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.2::IRadio/imsAospSlot1                                       N/A        N/A    
+DM,FC ? android.hardware.radio@1.2::IRadio/imsAospSlot2                                       N/A        N/A    
+DM,FC ? android.hardware.radio@1.2::IRadio/se1                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.2::IRadio/se2                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.2::IRadio/slot1                                              N/A        N/A    
+DM,FC ? android.hardware.radio@1.2::IRadio/slot2                                              N/A        N/A    
+DM,FC ? android.hardware.radio@1.2::ISap/slot1                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.2::ISap/slot2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/se2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/slot1                                              N/A        N/A    
+DM    ? android.hardware.radio@1.3::IRadio/slot2                                              N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.4::IRadio/se2                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.4::IRadio/slot1                                              N/A        N/A    
+DM,FC ? android.hardware.radio@1.4::IRadio/slot2                                              N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/em1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/em2                                                N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/imsAospSlot1                                       N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/imsAospSlot2                                       N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/se1                                                N/A        N/A    
+DM    ? android.hardware.radio@1.5::IRadio/se2                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.5::IRadio/slot1                                              N/A        N/A    
+DM,FC ? android.hardware.radio@1.5::IRadio/slot2                                              N/A        N/A    
+DM,FC ? android.hardware.radio@1.6::IRadio/em1                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.6::IRadio/em2                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.6::IRadio/imsAospSlot1                                       N/A        N/A    
+DM,FC ? android.hardware.radio@1.6::IRadio/imsAospSlot2                                       N/A        N/A    
+DM,FC ? android.hardware.radio@1.6::IRadio/se1                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.6::IRadio/se2                                                N/A        N/A    
+DM,FC ? android.hardware.radio@1.6::IRadio/slot1                                              N/A        N/A    
+DM,FC ? android.hardware.radio@1.6::IRadio/slot2                                              N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/imsAospSlot1                                             N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/imsAospSlot2                                             N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/imsSlot1                                                 N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/imsSlot2                                                 N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/mtkRcs1                                                  N/A        N/A    
+X     ? android.hidl.base@1.0::IBase/mtkRcs2                                                  N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/imsSlot1                         N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/imsSlot2                         N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkAssist1                       N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkAssist2                       N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkCap1                          N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkCap2                          N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkEm1                           N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkEm2                           N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRcs1                          N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRcs2                          N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRsu1                          N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkRsu2                          N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSe1                           N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSe2                           N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSlot1                         N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSlot2                         N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSmartRatSwitch1               N/A        N/A    
+DM,FC ? vendor.mediatek.hardware.mtkradioex@3.0::IMtkRadioEx/mtkSmartRatSwitch2               N/A        N/A    
+DM,FC ? vendor.oplus.hardware.appradio@1.0::IOplusAppRadio/oplus_app_slot1                    N/A        N/A    
+DM,FC ? vendor.oplus.hardware.appradio@1.0::IOplusAppRadio/oplus_app_slot2                    N/A        N/A    
+DM,FC ? vendor.oplus.hardware.radio@1.0::IOplusRadio/oplus_slot1                              N/A        N/A    
+DM,FC ? vendor.oplus.hardware.radio@1.0::IOplusRadio/oplus_slot2                              N/A        N/A    
+===== PROPS ims/volte/rcs =====
+[gsm.ims.type0]: [volte]
+[gsm.ims.type1]: []
+[gsm.operator.alpha]: [中国联通,]
+[gsm.operator.iso-country]: [cn,]
+[gsm.operator.isroaming]: [false,false]
+[gsm.operator.numeric]: [46001,]
+[gsm.sim.operator.alpha]: [中国联通]
+[gsm.sim.operator.iso-country]: [cn]
+[gsm.sim.operator.numeric]: [46009]
+[persist.log.tag.IMSRILRequest]: [I]
+[persist.log.tag.IMS_RILA]: [I]
+[persist.log.tag.ImsApp]: [I]
+[persist.log.tag.ImsBaseCommands]: [I]
+[persist.log.tag.ImsCall]: [I]
+[persist.log.tag.ImsCallProfile]: [I]
+[persist.log.tag.ImsCallSession]: [I]
+[persist.log.tag.ImsEcbm]: [I]
+[persist.log.tag.ImsEcbmProxy]: [I]
+[persist.log.tag.ImsManager]: [I]
+[persist.log.tag.ImsPhone]: [I]
+[persist.log.tag.ImsPhoneBase]: [I]
+[persist.log.tag.ImsPhoneCall]: [I]
+[persist.log.tag.ImsService]: [I]
+[persist.log.tag.ImsVTProvider]: [I]
+[persist.log.tag.MtkImsManager]: [I]
+[persist.log.tag.MtkImsService]: [I]
+[persist.log.tag.OperatorUtils]: [I]
+[persist.log.tag.RmcImsCtlReqHdl]: [I]
+[persist.log.tag.RmcImsCtlUrcHdl]: [I]
+[persist.log.tag.RtcIms]: [I]
+[persist.log.tag.RtcImsConference]: [I]
+[persist.log.tag.RtcImsConfigController]: [I]
+[persist.log.tag.RtcImsDialog]: [I]
+[persist.log.tag.SimSwitchOP01]: [I]
+[persist.log.tag.SimSwitchOP02]: [I]
+[persist.log.tag.SimSwitchOP18]: [I]
+[persist.vendor.ims_support]: [1]
+[persist.vendor.mims_support]: [2]
+[persist.vendor.mtk.volte.enable]: [1]
+[persist.vendor.mtk.vonr.enable]: [1]
+[persist.vendor.mtk_ct_volte_support]: [3]
+[persist.vendor.mtk_dynamic_ims_switch]: [1]
+[persist.vendor.radio.simswitch]: [1]
+[persist.vendor.radio.volte_state]: [1]
+[persist.vendor.volte_support]: [1]
+[ro.build.display.id_ims]: [PHJ110_11_A.20_230614]
+[ro.vendor.md_auto_setup_ims]: [1]
+[ro.vendor.md_mims_support]: [2]
+[vendor.ims.eims.pdn.info]: [ims_0_100,]
+[vendor.net.ims.ipsec.version]: [2.0]
+[vendor.ril.mtk_hvolte_indicator]: [0,0]
+[vendor.ril.simswitch.no_reset_support]: [1]
+[vendor.ril.simswitch.tpluswsupport]: [1]
+===== DUMPSYS isms =====
+SmsManager for subId = 1:
+    Enabled GSM channels: [4352-4354],[4356-4356],[4370-4379],[4383-4392]
+    Enabled CDMA channels: [4096-4099]
+    CellBroadcast log:
+    2026-12-13T21:56:58.095276 - Added cdma broadcast channels range 4099 to 4099
+    2026-12-13T21:56:58.110084 - Added GSM cell broadcast channels range 4392 to 4392
+    2026-12-13T21:56:58.111088 - Failed to remove GSM cell broadcast channels range 4380 to 4380
+    2026-12-13T21:56:58.111891 - Failed to remove cdma broadcast channels range 4100 to 4100
+    2026-12-13T21:56:58.112507 - Failed to remove GSM cell broadcast channels range 4393 to 4393
+    2026-12-13T21:56:58.113106 - Failed to remove GSM cell broadcast channels range 4381 to 4381
+    2026-12-13T21:56:58.113872 - Failed to remove GSM cell broadcast channels range 4394 to 4394
+    2026-12-13T21:56:58.114692 - Failed to remove GSM cell broadcast channels range 4382 to 4382
+    2026-12-13T21:56:58.115559 - Failed to remove GSM cell broadcast channels range 4395 to 4395
+    2026-12-13T21:56:58.121560 - Added GSM cell broadcast channels range 4352 to 4354
+    2026-12-13T21:56:58.129972 - Added GSM cell broadcast channels range 4356 to 4356
+    2026-12-13T21:56:58.130703 - Failed to remove GSM cell broadcast channels range 4355 to 4355
+    2026-12-13T21:56:58.144495 - Added GSM cell broadcast channels range 4370 to 4370
+    2026-12-13T21:56:58.160828 - Added cdma broadcast channels range 4096 to 4096
+    2026-12-13T21:56:58.171883 - Added GSM cell broadcast channels range 4383 to 4383
+    2026-12-13T21:56:58.176172 - Added GSM cell broadcast channels range 4371 to 4372
+    2026-12-13T21:56:58.191227 - Added cdma broadcast channels range 4097 to 4097
+    2026-12-13T21:56:58.202517 - Added GSM cell broadcast channels range 4384 to 4385
+    2026-12-13T21:56:58.208708 - Added GSM cell broadcast channels range 4373 to 4378
+    2026-12-13T21:56:58.225082 - Added cdma broadcast channels range 4098 to 4098
+    2026-12-13T21:56:58.238617 - Added GSM cell broadcast channels range 4386 to 4391
+    2026-12-13T21:56:58.248623 - Added GSM cell broadcast channels range 4379 to 4379
+    2026-12-13T21:56:58.272503 - Added cdma broadcast channels range 4099 to 4099
+    2026-12-13T21:56:58.293349 - Added GSM cell broadcast channels range 4392 to 4392
+    2026-12-13T21:56:58.294188 - Failed to remove GSM cell broadcast channels range 4380 to 4380
+    2026-12-13T21:56:58.294847 - Failed to remove cdma broadcast channels range 4100 to 4100
+    2026-12-13T21:56:58.295668 - Failed to remove GSM cell broadcast channels range 4393 to 4393
+    2026-12-13T21:56:58.296410 - Failed to remove GSM cell broadcast channels range 4381 to 4381
+    2026-12-13T21:56:58.297627 - Failed to remove GSM cell broadcast channels range 4394 to 4394
+    2026-12-13T21:56:58.298346 - Failed to remove GSM cell broadcast channels range 4382 to 4382
+    2026-12-13T21:56:58.299023 - Failed to remove GSM cell broadcast channels range 4395 to 4395
+    2026-12-13T21:56:58.304341 - Added GSM cell broadcast channels range 4352 to 4354
+    2026-12-13T21:56:58.313853 - Added GSM cell broadcast channels range 4356 to 4356
+    2026-12-13T21:56:58.315453 - Failed to remove GSM cell broadcast channels range 4355 to 4355
+    2026-12-13T21:56:58.324814 - Added GSM cell broadcast channels range 4370 to 4370
+    2026-12-13T21:56:58.344388 - Added cdma broadcast channels range 4096 to 4096
+    2026-12-13T21:56:58.366275 - Added GSM cell broadcast channels range 4383 to 4383
+    2026-12-13T21:56:58.374485 - Added GSM cell broadcast channels range 4371 to 4372
+    2026-12-13T21:56:58.394582 - Added cdma broadcast channels range 4097 to 4097
+    2026-12-13T21:56:58.407420 - Added GSM cell broadcast channels range 4384 to 4385
+    2026-12-13T21:56:58.415817 - Added GSM cell broadcast channels range 4373 to 4378
+    2026-12-13T21:56:58.434735 - Added cdma broadcast channels range 4098 to 4098
+    2026-12-13T21:56:58.447562 - Added GSM cell broadcast channels range 4386 to 4391
+    2026-12-13T21:56:58.452980 - Added GSM cell broadcast channels range 4379 to 4379
+    2026-12-13T21:56:58.469824 - Added cdma broadcast channels range 4099 to 4099
+    2026-12-13T21:56:58.481897 - Added GSM cell broadcast channels range 4392 to 4392
+    2026-12-13T21:56:58.482783 - Failed to remove GSM cell broadcast channels range 4380 to 4380
+    2026-12-13T21:56:58.483492 - Failed to remove cdma broadcast channels range 4100 to 4100
+    2026-12-13T21:56:58.484028 - Failed to remove GSM cell broadcast channels range 4393 to 4393
+    2026-12-13T21:56:58.484588 - Failed to remove GSM cell broadcast channels range 4381 to 4381
+    2026-12-13T21:56:58.485136 - Failed to remove GSM cell broadcast channels range 4394 to 4394
+    2026-12-13T21:56:58.485728 - Failed to remove GSM cell broadcast channels range 4382 to 4382
+    2026-12-13T21:56:58.486249 - Failed to remove GSM cell broadcast channels range 4395 to 4395
+    2026-12-13T21:56:58.492872 - Added GSM cell broadcast channels range 4352 to 4354
+    2026-12-13T21:56:58.499692 - Added GSM cell broadcast channels range 4356 to 4356
+    2026-12-13T21:56:58.500844 - Failed to remove GSM cell broadcast channels range 4355 to 4355
+    2026-12-13T21:56:58.509544 - Added GSM cell broadcast channels range 4370 to 4370
+    2026-12-13T21:56:58.526054 - Added cdma broadcast channels range 4096 to 4096
+    2026-12-13T21:56:58.538890 - Added GSM cell broadcast channels range 4383 to 4383
+    2026-12-13T21:56:58.547816 - Added GSM cell broadcast channels range 4371 to 4372
+    2026-12-13T21:56:58.566370 - Added cdma broadcast channels range 4097 to 4097
+    2026-12-13T21:56:58.581474 - Added GSM cell broadcast channels range 4384 to 4385
+    2026-12-13T21:56:58.591713 - Added GSM cell broadcast channels range 4373 to 4378
+    2026-12-13T21:56:58.611452 - Added cdma broadcast channels range 4098 to 4098
+    2026-12-13T21:56:58.621795 - Added GSM cell broadcast channels range 4386 to 4391
+    2026-12-13T21:56:58.629254 - Added GSM cell broadcast channels range 4379 to 4379
+    2026-12-13T21:56:58.644837 - Added cdma broadcast channels range 4099 to 4099
+    2026-12-13T21:56:58.656014 - Added GSM cell broadcast channels range 4392 to 4392
+    2026-12-13T21:56:58.656728 - Failed to remove GSM cell broadcast channels range 4380 to 4380
+    2026-12-13T21:56:58.657511 - Failed to remove cdma broadcast channels range 4100 to 4100
+    2026-12-13T21:56:58.658304 - Failed to remove GSM cell broadcast channels range 4393 to 4393
+    2026-12-13T21:56:58.659016 - Failed to remove GSM cell broadcast channels range 4381 to 4381
+    2026-12-13T21:56:58.659635 - Failed to remove GSM cell broadcast channels range 4394 to 4394
+    2026-12-13T21:56:58.660190 - Failed to remove GSM cell broadcast channels range 4382 to 4382
+    2026-12-13T21:56:58.660607 - Failed to remove GSM cell broadcast channels range 4395 to 4395
+    2026-12-13T21:56:58.666323 - Added GSM cell broadcast channels range 4352 to 4354
+===== TELEPHONY.REGISTRY IMS =====
+    mServiceState={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+    mImsCallDisconnectCause=ImsReasonInfo :: {504 : CODE_USER_DECLINE, 0, null}
+    mPreciseDataConnectionStates={Pair{1 [ApnSettingV7] IMS, 3469, 46009, ims, null, null, null, null, null, -1, ims, IPV4V6, IPV4V6, true, 0, false, 0, 0, 0, 0, null, null, false, 0, 0, -1, -1}= state: CONNECTED, transport: WWAN, id: 100, network type: NR, APN Setting: [ApnSettingV7] IMS, 3469, 46009, ims, null, null, null, null, null, -1, ims, IPV4V6, IPV4V6, true, 0, false, 0, 0, 0, 0, null, null, false, 0, 0, -1, -1, link properties: {InterfaceName: ccmni0 LinkAddresses: [ 2408:856c:3730:31b1:18f0:d4c9:42ac:5fed/64 ] DnsAddresses: [ /2408:876c::8888 ] PcscfAddresses: [ /2408:8143:2001:100::26,/2408:8143:2001:101::46 ] Domains: null MTU: 1400 TcpBufferSizes: 2097152,6291456,16777216,512000,2097152,8388608 Routes: [ ::/0 -> :: ccmni0 mtu 0 ]}, fail cause: NONE}
+    mServiceState={mVoiceRegState=3(POWER_OFF), mDataRegState=3(POWER_OFF), mChannelNumber=-1, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=null, mOperatorAlphaShort=null, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=0(Unknown), getRilDataRadioTechnology=0(Unknown), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=UNKNOWN roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=null nrState=**** rRplmn= isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=UNKNOWN roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=null nrState=**** rRplmn= isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=null, mOperatorAlphaShortRaw=null, mIsIwlanPreferred=false, Ril Voice Regist state=0, Ril Data Regist state=0, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=3, CellularDataRegState=3, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+    mImsCallDisconnectCause=null
+  2023-01-01T00:04:36.089892 - notifyDataConnectionForSubscriber: phoneId=0 subId=-1  state: DISCONNECTED, transport: WWAN, id: -1, network type: UNKNOWN, APN Setting: [ApnSettingV7] null, 0, null, null, null, null, null, null, null, 0, ims, null, null, false, 0, false, 0, 0, 0, 0, null, null, false, 0, 0, -1, -1, link properties: null, fail cause: NONE
+  2023-01-01T00:04:36.125147 - notifyDataConnectionForSubscriber: phoneId=0 subId=-1  state: DISCONNECTED, transport: WLAN, id: -1, network type: UNKNOWN, APN Setting: [ApnSettingV7] null, 0, null, null, null, null, null, null, null, 0, ims, null, null, false, 0, false, 0, 0, 0, 0, null, null, false, 0, 0, -1, -1, link properties: null, fail cause: NONE
+  2023-01-01T00:04:36.403949 - notifyDataConnectionForSubscriber: phoneId=1 subId=-1  state: DISCONNECTED, transport: WWAN, id: -1, network type: UNKNOWN, APN Setting: [ApnSettingV7] null, 0, null, null, null, null, null, null, null, 0, ims, null, null, false, 0, false, 0, 0, 0, 0, null, null, false, 0, 0, -1, -1, link properties: null, fail cause: NONE
+  2023-01-01T00:04:36.450260 - notifyDataConnectionForSubscriber: phoneId=1 subId=-1  state: DISCONNECTED, transport: WLAN, id: -1, network type: UNKNOWN, APN Setting: [ApnSettingV7] null, 0, null, null, null, null, null, null, null, 0, ims, null, null, false, 0, false, 0, 0, 0, 0, null, null, false, 0, 0, -1, -1, link properties: null, fail cause: NONE
+  2023-01-01T00:04:40.098054 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=-1, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn= isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn= isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=null, mOperatorAlphaShortRaw=null, mIsIwlanPreferred=false, Ril Voice Regist state=0, Ril Data Regist state=0, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2023-01-01T00:04:43.304564 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=627264, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2023-01-01T00:04:43.757243 - notifyServiceStateForSubscriber: subId=-1 phoneId=1 state={mVoiceRegState=3(POWER_OFF), mDataRegState=3(POWER_OFF), mChannelNumber=-1, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=null, mOperatorAlphaShort=null, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=0(Unknown), getRilDataRadioTechnology=0(Unknown), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=UNKNOWN roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=null nrState=**** rRplmn= isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=UNKNOWN roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=null nrState=**** rRplmn= isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=null, mOperatorAlphaShortRaw=null, mIsIwlanPreferred=false, Ril Voice Regist state=0, Ril Data Regist state=0, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=3, CellularDataRegState=3, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2023-01-01T00:04:43.764446 - notifyServiceStateForSubscriber: subId=2147483646 phoneId=1 state={mVoiceRegState=3(POWER_OFF), mDataRegState=3(POWER_OFF), mChannelNumber=-1, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=null, mOperatorAlphaShort=null, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=0(Unknown), getRilDataRadioTechnology=0(Unknown), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=UNKNOWN roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=null nrState=**** rRplmn= isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=UNKNOWN roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=null nrState=**** rRplmn= isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=null, mOperatorAlphaShortRaw=null, mIsIwlanPreferred=false, Ril Voice Regist state=0, Ril Data Regist state=0, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=3, CellularDataRegState=3, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2023-01-01T00:04:44.581044 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2023-01-01T00:04:50.835147 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=627264, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2023-01-01T00:04:50.961927 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=627264, duplexMode()=0, mCellBandwidths=[20000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2023-01-01T00:04:51.012791 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[20000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2023-01-01T00:04:51.027190 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[40000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2023-01-01T00:04:51.149853 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[40000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2023-01-01T00:04:52.227885 - notifyDataConnectionForSubscriber: phoneId=0 subId=1  state: CONNECTING, transport: WWAN, id: -1, network type: NR, APN Setting: [ApnSettingV7] IMS, 3469, 46009, ims, null, null, null, null, null, -1, ims, IPV4V6, IPV4V6, true, 0, false, 0, 0, 0, 0, null, null, false, 0, 0, -1, -1, link properties: {LinkAddresses: [ ] DnsAddresses: [ ] Domains: null MTU: 0 TcpBufferSizes: 2097152,6291456,16777216,512000,2097152,8388608 Routes: [ ]}, fail cause: NONE
+  2023-01-01T00:04:52.297043 - notifyDataConnectionForSubscriber: phoneId=0 subId=1  state: CONNECTED, transport: WWAN, id: 100, network type: NR, APN Setting: [ApnSettingV7] IMS, 3469, 46009, ims, null, null, null, null, null, -1, ims, IPV4V6, IPV4V6, true, 0, false, 0, 0, 0, 0, null, null, false, 0, 0, -1, -1, link properties: {InterfaceName: ccmni0 LinkAddresses: [ 2408:856c:3730:31b1:18f0:d4c9:42ac:5fed/64 ] DnsAddresses: [ /2408:876c::8888 ] PcscfAddresses: [ /2408:8143:2001:100::26,/2408:8143:2001:101::46 ] Domains: null MTU: 1400 TcpBufferSizes: 2097152,6291456,16777216,512000,2097152,8388608 Routes: [ ::/0 -> :: ccmni0 mtu 0 ]}, fail cause: NONE
+  2023-01-01T00:04:55.274728 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[40000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2026-12-13T21:57:16.321354 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[40000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2026-12-13T21:57:27.342089 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[40000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2026-12-13T21:57:28.968180 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2026-12-13T21:57:54.502173 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[100000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2026-12-13T21:57:54.620951 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=627264, duplexMode()=0, mCellBandwidths=[100000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2026-12-13T21:58:09.615691 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=627264, duplexMode()=0, mCellBandwidths=[100000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2026-12-13T21:58:22.230824 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=627264, duplexMode()=0, mCellBandwidths=[100000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2026-12-13T21:58:37.268310 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=627264, duplexMode()=0, mCellBandwidths=[100000], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 929 mTac = 11292928 mNrArfcn = 627264 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2026-12-13T21:59:00.573420 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [1] mMcc = 460 mMnc = 01 mNci = 46340158465 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+  2026-12-13T21:59:01.759015 - notifyServiceStateForSubscriber: subId=1 phoneId=0 state={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=428910, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=中国联通, mOperatorAlphaShort=中国联通, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=20(NR_SA), getRilDataRadioTechnology=20(NR_SA), mCssIndicator=unsupported, mNetworkId=-1, mSystemId=-1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=NOT_REG_OR_SEARCHING roamingType=NOT_ROAMING accessNetworkTechnology=UNKNOWN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 0 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false LteVopsSupportInfo :  mVopsSupport = 1 mEmcBearerSupport = 1 } nrState=**** rRplmn=null isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=NR rejectCause=0 emergencyEnabled=false availableServices=[DATA] cellIdentity=CellIdentityNr:{ mPci = 43 mTac = 11292928 mNrArfcn = 428910 mBands = [78] mMcc = 460 mMnc = 01 mNci = 46340149248 mAlphaLong = 中国联通 mAlphaShort = 中国联通 mAdditionalPlmns = {} } voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false NrVopsSupportInfo :  mVopsSupport = 1 mEmcSupport = 0 mEmfSupport = 0 } nrState=**** rRplmn=46001 isUsingCarrierAggregation=false}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=中国联通, mOperatorAlphaShortRaw=中国联通, mIsIwlanPreferred=false, Ril Voice Regist state=1, Ril Data Regist state=1, VoiceRejectCause=-1, DataRejectCause=-1, IwlanRegState=1, CellularVoiceRegState=0, CellularDataRegState=0, RilCellularDataRegState=0, CellularDataRoamingType=0, CellularDataNetworkType=0}
+registrations: count=107
+===== CARRIER CONFIG IMS =====
+            allow_hold_in_ims_call = true
+            apn_priority_string_array = [enterprise:0, default:1, mms:2, supl:2, dun:2, hipri:3, fota:2, ims:2, cbs:2, ia:2, emergency:2, mcx:3, xcap:3]
+            carrier_allow_deflect_ims_call_bool = false
+            carrier_allow_transfer_ims_call_bool = false
+            carrier_allow_turnoff_ims_bool = true
+            carrier_app_wake_signal_config = [com.android.carrierdefaultapp/.CarrierDefaultBroadcastReceiver:com.android.internal.telephony.CARRIER_SIGNAL_RESET, com.mediatek.ims.pco/.PCOBootCompletedReceiver:com.android.internal.telephony.CARRIER_SIGNAL_PCO_VALUE]
+            carrier_cross_sim_ims_available_bool = false
+            carrier_data_call_retry_config_strings = [default:default_randomization=2000,5000,10000,20000,40000,80000:5000,160000:5000,320000:5000,640000:5000,1280000:5000,1800000:5000, mms:default_randomization=2000,5000,10000,20000,40000,80000:5000,160000:5000,320000:5000,640000:5000,1280000:5000,1800000:5000, ims:max_retries=10, 5000, 5000, 5000, others:max_retries=3, 5000, 5000, 5000]
+            carrier_default_wfc_ims_enabled_bool = false
+            carrier_default_wfc_ims_mode_int = 2
+            carrier_default_wfc_ims_roaming_enabled_bool = false
+            carrier_default_wfc_ims_roaming_mode_int = 2
+            carrier_ims_gba_required_bool = false
+            carrier_show_ims_conference_list_without_cep_config = false
+            carrier_use_ims_first_for_emergency_bool = true
+            carrier_volte_available_bool = false
+            carrier_volte_fr1_bool = false
+            carrier_volte_fr1_int_array = [-999, -999, -999]
+            carrier_volte_override_wfc_provisioning_bool = false
+            carrier_volte_provisioned_bool = false
+            carrier_volte_provisioning_required_bool = false
+            carrier_volte_tty_supported_bool = true
+            carrier_wfc_ims_available_bool = false
+            config_ims_mmtel_package_override_string = null
+            config_ims_package_override_string = null
+            config_ims_rcs_package_override_string = null
+            default_vm_number_roaming_and_ims_unregistered_string = 
+            hide_ims_apn_bool = false
+            ims.enable_presence_capability_exchange_bool = false
+            ims.enable_presence_group_subscribe_bool = false
+            ims.enable_presence_publish_bool = false
+            ims.ims_single_registration_required_bool = false
+            ims.non_rcs_capabilities_cache_expiration_sec_int = 2592000
+            ims.publish_service_desc_feature_tag_map_override_string_array = []
+            ims.rcs_bulk_capability_exchange_bool = false
+            ims.rcs_feature_tag_allowed_string_array = [+g.3gpp.icsi-ref="urn%3Aurn-7%3A3gpp-service.ims.icsi.oma.cpm.msg", +g.3gpp.icsi-ref="urn%3Aurn-7%3A3gpp-service.ims.icsi.oma.cpm.largemsg", +g.3gpp.icsi-ref="urn%3Aurn-7%3A3gpp-service.ims.icsi.oma.cpm.deferred", +g.gsma.rcs.cpm.pager-large, +g.3gpp.icsi-ref="urn%3Aurn-7%3A3gpp-service.ims.icsi.oma.cpm.session", +g.3gpp.icsi-ref="urn%3Aurn-7%3A3gpp-service.ims.icsi.oma.cpm.filetransfer", +g.3gpp.iari-ref="urn%3Aurn-7%3A3gpp-application.ims.iari.rcs.fthttp", +g.3gpp.iari-ref="urn%3Aurn-7%3A3gpp-application.ims.iari.rcs.ftsms", +g.3gpp.iari-ref="urn%3Aurn-7%3A3gpp-service.ims.icsi.gsma.callcomposer", +g.gsma.callcomposer, +g.3gpp.icsi-ref="urn%3Aurn-7%3A3gpp-service.ims.icsi.gsma.callunanswered", +g.3gpp.icsi-ref="urn%3Aurn-7%3A3gpp-service.ims.icsi.gsma.sharedmap", +g.3gpp.icsi-ref="urn%3Aurn-7%3A3gpp-service.ims.icsi.gsma.sharedsketch", +g.3gpp.iari-ref="urn%3Aurn-7%3A3gpp-application.ims.iari.rcs.geopush", +g.3gpp.iari-ref="urn%3Aurn-7%3A3gpp-application.ims.iari.rcs.geosms", +g.3gpp.iari-ref="urn%3Aurn-7%3A3gpp-application.ims.iari.rcs.chatbot", +g.3gpp.iari-ref="urn%3Aurn-7%3A3gpp-application.ims.iari.rcs.chatbot.sa", +g.gsma.rcs.botversion="#=1,#=2", +g.gsma.rcs.cpimext]
+            ims.rcs_request_forbidden_by_sip_489_bool = false
+            ims.rcs_request_retry_interval_millis_long = 1200000
+            ims.wifi_off_deferring_time_millis_int = 4000
+            ims_conference_size_limit_int = 5
+===== SETTINGS =====
+null
+null
+oplus_customize_volte_change=0
+record_volte_call_status1=1
+simsettings_manual_select_1=
+simsettings_manual_select_2=
+volte_call_status1=1
+volte_subscription0=1
+volte_vt_enabled1=1
+===== AT UPLINK/DOWNLINK IMS =====
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGCONTRDP=2 (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,0,0,1,0,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,1,1,1,100,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT> AT+CGCONTRDP=1 (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGCONTRDP=1 (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,1,1,1,183,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,0,0,13,0,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGCONTRDP=1 (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,1,1,13,200,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,0,0,3,0,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,1,1,3,200,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,1,1,1,180,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,0,0,4,0,"User ends call" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,1,1,4,200,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT< +ESIPCPI: 1,1,1,1,487,"" (RIL_URC_READER, tid:507041127680)
+I/AT      ( 1632): [0] AT> AT+CGCONTRDP=1 (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGCONTRDP=1 (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGCONTRDP:=*** (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT> AT+CGACT? (RIL_CMD_READER_4 tid:506878733568)
+I/AT      ( 1632): [0] AT< +CGACT: 0,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 1,1 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 2,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 3,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 4,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 5,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 6,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 7,0 (RIL_CMD_READER_4, tid:506879769856)
+I/AT      ( 1632): [0] AT< +CGACT: 8,0 (RIL_CMD_READER_4, tid:506879769856)
+===== DONE =====
