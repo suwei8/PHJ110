@@ -256,6 +256,37 @@ adb su:       opencode 1.17.9 / devin 3000.17.16
 `mkdir '/tmp'` EROFS——那是自动化测试的人为环境，真实 Termux 终端
 （`HOME/PREFIX/TMPDIR` 齐全）与 su 都不受影响。
 
+## 11. 中文输入法（Fcitx5）与微信（2026-12-13）
+
+干净 GSI 里只有 AOSP LatinIME（英文布局），无中文引擎。装
+**Fcitx5（小企鹅）Android 0.1.3**（GitHub 官方 release arm64 主程序
+45,935,104 B，SHA-256 `8E5DE103…106D`；拼音/双拼/五笔/仓颉内置，
+无需插件）：
+
+```powershell
+adb install -r tools\downloads\fcitx5-android_0.1.3_arm64.apk
+adb shell "ime enable org.fcitx.fcitx5.android/.input.FcitxInputMethodService"
+adb shell "ime set org.fcitx.fcitx5.android/.input.FcitxInputMethodService"
+```
+
+配置在 `/sdcard/Android/data/org.fcitx.fcitx5.android/files/config/profile`：
+组「默认」含 `keyboard-us` + `pinyin`，`DefaultIM=pinyin`，
+键盘上点地球图标切换 English/拼音。实测 `ni hao` → 候选“你好👋”。
+
+坑：`secure show_ime_with_hard_keyboard=0`（默认）时软键盘不弹
+（状态栏显示硬件键盘 `En`）。已设为 `1`：
+`settings put secure show_ime_with_hard_keyboard 1`。
+
+微信：腾讯官网 CDN 直链 arm64 包
+`weixin8081android3240_0x28005130_arm64.apk`（296,719,379 B，
+SHA-256 `60D653E1…D83DB`），`adb install -r` 后
+`com.tencent.mm 8.0.81 (3240)`，启动直达手机号登录页（登录由机主手点）。
+
+Chrome：未装成。无 Play 商店时官方 CDN 私有桶 403、APKMirror/APKPure
+挡自动化；Aurora Store 匿名登录被 Google 按 VPN/机房 IP 拒
+（“你在使⽤VPN或Tor吗”），用户改走谷歌账号登录又删除了 Aurora，
+此事先放着，回头另行处理（官方包或用户登录二选一）。
+
 ## 8. 待办（手动）
 
 1. `devin` 首次登录授权（OAuth）；
