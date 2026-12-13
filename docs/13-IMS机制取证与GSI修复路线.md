@@ -431,3 +431,34 @@ vbmeta vbmeta_system vbmeta_vendor`（其余早前已提取）。
 > 而是 AP 侧没能把 `AT+EIMSCFG` 和 IMS PDN 这一步走完。
 > 先回 GSI 抓一次 `AT+EIMSCFG/+EIMSPDN/AT+EAPNACT`，再决定走
 > ATCI 守护进程（首选）还是移植 A13 IMS 栈；ColorOS+Magisk 是保底。
+
+---
+
+## 10. 换机器接手（2026-12-13 22:4x 存档）
+
+本轮所有结论已提交并推送到 `main`：**`951e647`**
+（`docs/03` 追加日志、`docs/13` 本文、`scripts/restore_coloros.ps1`、
+`scripts/ims_probe.sh`、`scripts/ozip_extract.py`、`.gitattributes` 强制 `*.sh` 为 LF）。
+
+新机器上：
+
+```powershell
+git clone https://github.com/suwei8/PHJ110.git
+cd PHJ110
+# 大文件不在仓库里，需要时重新准备：
+#   1) GSI 镜像 tools\downloads\lineage-20.0-20251021-arm64_bvN.img（SHA-256 见 docs\10）
+#   2) 若要再刷回 ColorOS：ColorOS A.20 的 .ozip → scripts\ozip_extract.py 提取 raw\ota\*.img
+#      （ozip 解密密钥/流程见 docs\04、docs\10；GitHub 上没有 ozip 本身）
+```
+
+设备侧首选脚本就是 `scripts\ims_probe.sh`（无 root 也能跑大部分）：
+
+```powershell
+adb devices
+adb push scripts\ims_probe.sh /data/local/tmp/ims_probe.sh
+adb shell "su -c 'sh /data/local/tmp/ims_probe.sh > /data/local/tmp/ims_probe1.txt 2>&1'"
+adb pull /data/local/tmp/ims_probe1.txt raw\diag\gsi_ims_probe_before.txt
+```
+
+阅读顺序建议：本文第 2 节（原厂怎么工作）→ 第 3 节（GSI 缺哪一环）→
+第 4.3 节判定分支；不要重走第 3 节“已知死路”。
