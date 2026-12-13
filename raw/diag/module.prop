@@ -1,0 +1,6 @@
+id=mtk_eaic_fix
+name=MTK EAIC incoming-call fix
+version=1.0
+versionCode=1
+author=devin
+description=Patch libmtk-ril.so AT+EAIC=3 to 2 so incoming IMS calls are indicated to com.mediatek.ims
