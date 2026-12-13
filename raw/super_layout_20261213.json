@@ -1,0 +1,139 @@
+{
+ "enabled": true,
+ "partitions": [
+  {
+   "name": "vendor",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "363683840",
+   "fs_size": "359661568",
+   "fs_used": "359661568"
+  },
+  {
+   "name": "system",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "740454400",
+   "fs_size": "732344320",
+   "fs_used": "732344320"
+  },
+  {
+   "name": "product",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "2584576",
+   "fs_size": "2416640",
+   "fs_used": "2416640"
+  },
+  {
+   "name": "odm",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "834469888",
+   "fs_size": "825344000",
+   "fs_used": "825344000"
+  },
+  {
+   "name": "my_engineering",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "335872",
+   "fs_size": "12288",
+   "fs_used": "12288"
+  },
+  {
+   "name": "system_ext",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "922644480",
+   "fs_size": "912564224",
+   "fs_used": "912564224"
+  },
+  {
+   "name": "my_product",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "276520960",
+   "fs_size": "273440768",
+   "fs_used": "273440768"
+  },
+  {
+   "name": "my_stock",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "1812832256",
+   "fs_size": "1793097728",
+   "fs_used": "1793097728"
+  },
+  {
+   "name": "my_heytap",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "1043333120",
+   "fs_size": "1031946240",
+   "fs_used": "1031946240"
+  },
+  {
+   "name": "my_company",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "335872",
+   "fs_size": "4096",
+   "fs_used": "4096"
+  },
+  {
+   "name": "my_carrier",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "335872",
+   "fs_size": "4096",
+   "fs_used": "4096"
+  },
+  {
+   "name": "my_region",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "2732032",
+   "fs_size": "2625536",
+   "fs_used": "2625536"
+  },
+  {
+   "name": "my_preload",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "1239760896",
+   "fs_size": "1226240000",
+   "fs_used": "1226240000"
+  },
+  {
+   "name": "my_bigball",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "526360576",
+   "fs_size": "520577024",
+   "fs_used": "520577024"
+  },
+  {
+   "name": "my_manifest",
+   "group_name": "main",
+   "is_dynamic": true,
+   "size": "442368",
+   "fs_size": "364544",
+   "fs_used": "364544"
+  }
+ ],
+ "groups": [
+  {
+   "name": "main",
+   "maximum_size": "11723079680"
+  }
+ ],
+ "block_devices": [
+  {
+   "name": "super",
+   "size": "11727273984",
+   "block_size": "4096",
+   "alignment": "4096"
+  }
+ ]
+}

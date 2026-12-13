@@ -1,0 +1,223 @@
+Slot 1:
+Metadata version: 10.2
+Metadata size: 2572 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 3
+Header flags: virtual_ab_device
+Partition table:
+------------------------
+  Name: vendor_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 710319 linear super 2048
+------------------------
+  Name: system_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 1446199 linear super 712704
+------------------------
+  Name: product_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 3447 linear super 2160640
+    3448 .. 5047 linear super 15170032
+------------------------
+  Name: odm_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 1629823 linear super 2166784
+------------------------
+  Name: my_engineering_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 655 linear super 3796992
+------------------------
+  Name: system_ext_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 1802039 linear super 3799040
+------------------------
+  Name: my_product_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 540079 linear super 5601280
+------------------------
+  Name: my_stock_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 3540687 linear super 6141952
+------------------------
+  Name: my_heytap_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 2037759 linear super 9682944
+------------------------
+  Name: my_company_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 655 linear super 11720704
+------------------------
+  Name: my_carrier_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 655 linear super 11722752
+------------------------
+  Name: my_region_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 5335 linear super 11724800
+------------------------
+  Name: my_preload_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 2012287 linear super 11730944
+    2012288 .. 2012623 linear super 712368
+    2012624 .. 2014359 linear super 2158904
+    2014360 .. 2017055 linear super 2164088
+    2017056 .. 2017439 linear super 3796608
+    2017440 .. 2018831 linear super 3797648
+    2018832 .. 2019031 linear super 5601080
+    2019032 .. 2019623 linear super 6141360
+    2019624 .. 2019927 linear super 9682640
+    2019928 .. 2021319 linear super 11721360
+    2021320 .. 2022711 linear super 11723408
+    2022712 .. 2023519 linear super 11730136
+    2023520 .. 2024415 linear super 13743232
+    2024416 .. 2024463 linear super 14772176
+    2024464 .. 2421407 linear super 14773088
+------------------------
+  Name: my_bigball_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 1028047 linear super 13744128
+------------------------
+  Name: my_manifest_b
+  Group: main_b
+  Attributes: readonly,updated
+  Extents:
+    0 .. 863 linear super 14772224
+------------------------
+  Name: vendor_b-cow
+  Group: cow
+  Attributes: none
+  Extents:
+    0 .. 713103 linear super 16554896
+------------------------
+  Name: system_b-cow
+  Group: cow
+  Attributes: none
+  Extents:
+    0 .. 1451863 linear super 17268000
+------------------------
+  Name: product_b-cow
+  Group: cow
+  Attributes: none
+  Extents:
+    0 .. 5079 linear super 18719864
+------------------------
+  Name: odm_b-cow
+  Group: cow
+  Attributes: none
+  Extents:
+    0 .. 1636199 linear super 18724944
+------------------------
+  Name: my_engineering_b-cow
+  Group: cow
+  Attributes: none
+  Extents:
+    0 .. 671 linear super 20361144
+------------------------
+  Name: system_ext_b-cow
+  Group: cow
+  Attributes: none
+  Extents:
+    0 .. 1809087 linear super 20361816
+------------------------
+  Name: my_product_b-cow
+  Group: cow
+  Attributes: none
+  Extents:
+    0 .. 542199 linear super 22170904
+------------------------
+  Name: my_stock_b-cow
+  Group: cow
+  Attributes: none
+  Extents:
+    0 .. 191727 linear super 22713104
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 712368: vendor_b (710320 sectors)
+super: 712368 .. 712704: my_preload_b (336 sectors)
+super: 712704 .. 2158904: system_b (1446200 sectors)
+super: 2158904 .. 2160640: my_preload_b (1736 sectors)
+super: 2160640 .. 2164088: product_b (3448 sectors)
+super: 2164088 .. 2166784: my_preload_b (2696 sectors)
+super: 2166784 .. 3796608: odm_b (1629824 sectors)
+super: 3796608 .. 3796992: my_preload_b (384 sectors)
+super: 3796992 .. 3797648: my_engineering_b (656 sectors)
+super: 3797648 .. 3799040: my_preload_b (1392 sectors)
+super: 3799040 .. 5601080: system_ext_b (1802040 sectors)
+super: 5601080 .. 5601280: my_preload_b (200 sectors)
+super: 5601280 .. 6141360: my_product_b (540080 sectors)
+super: 6141360 .. 6141952: my_preload_b (592 sectors)
+super: 6141952 .. 9682640: my_stock_b (3540688 sectors)
+super: 9682640 .. 9682944: my_preload_b (304 sectors)
+super: 9682944 .. 11720704: my_heytap_b (2037760 sectors)
+super: 11720704 .. 11721360: my_company_b (656 sectors)
+super: 11721360 .. 11722752: my_preload_b (1392 sectors)
+super: 11722752 .. 11723408: my_carrier_b (656 sectors)
+super: 11723408 .. 11724800: my_preload_b (1392 sectors)
+super: 11724800 .. 11730136: my_region_b (5336 sectors)
+super: 11730136 .. 11730944: my_preload_b (808 sectors)
+super: 11730944 .. 13743232: my_preload_b (2012288 sectors)
+super: 13743232 .. 13744128: my_preload_b (896 sectors)
+super: 13744128 .. 14772176: my_bigball_b (1028048 sectors)
+super: 14772176 .. 14772224: my_preload_b (48 sectors)
+super: 14772224 .. 14773088: my_manifest_b (864 sectors)
+super: 14773088 .. 15170032: my_preload_b (396944 sectors)
+super: 15170032 .. 15171632: product_b (1600 sectors)
+super: 16554896 .. 17268000: vendor_b-cow (713104 sectors)
+super: 17268000 .. 18719864: system_b-cow (1451864 sectors)
+super: 18719864 .. 18724944: product_b-cow (5080 sectors)
+super: 18724944 .. 20361144: odm_b-cow (1636200 sectors)
+super: 20361144 .. 20361816: my_engineering_b-cow (672 sectors)
+super: 20361816 .. 22170904: system_ext_b-cow (1809088 sectors)
+super: 22170904 .. 22713104: my_product_b-cow (542200 sectors)
+super: 22713104 .. 22904832: my_stock_b-cow (191728 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 11727273984 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: main_b
+  Maximum size: 11723079680 bytes
+  Flags: none
+------------------------
+  Name: cow
+  Maximum size: 0 bytes
+  Flags: none
+------------------------

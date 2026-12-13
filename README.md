@@ -1,142 +1,133 @@
-# PHJ110 Root / 刷机项目
+# PHJ110 解锁 / Root / 刷机项目
 
-> 目标：解锁 bootloader → 备份 → 刷 Treble GSI 原生系统（Android 13，arm64-ab）
-> 当前阶段：**阶段 1 已完成 —— 结论：纯软件路线全部堵死，只剩「拆机进 BROM」**
-> 最后更新：2026-12-12 11:50（手机已回到 Android，系统完好）
+> **目标**：免拆机解锁 bootloader → Magisk root → 刷 Treble GSI，最终作为 **24h 挂机的 APK 调试机 / 小型 Linux 服务器**使用。
 >
-> **先读这个：** [`docs\05-解锁可行性结论.md`](docs/05-解锁可行性结论.md)
+> **当前阶段**：**解锁 ✅ + Magisk root ✅ 已完成**，进入 **GSI / 服务器化** 阶段。
+> 最后更新：2026-12-13
 
-## 已确认决策（2026-12-12 机主确认）
-
-| 项 | 决定 |
+| 关键文档 | 说明 |
 |---|---|
-| 最终目标 | 刷 **GSI 原生系统**（不是保留 ColorOS） |
-| 数据 | 可以全部清空（已备份） |
-| 风险 | 接受，且有备用机 |
-| 因此路线 | 官方解锁（若可行）→ 否则 **MTK BROM / mtkclient** → 全盘备份 → 解锁 → GSI |
+| [`docs\09-解锁与Root实录.md`](docs/09-解锁与Root实录.md) | ★ **可复现的完整配方**（备份 → RPMB 镜像 → seccfg → 解锁 → Magisk），接手先读 |
+| [`docs\03-操作日志.md`](docs/03-操作日志.md) | 全部实测命令与结果（断点续做依据） |
+| [`docs\08-移交文档-2026-12-12.md`](docs/08-移交文档-2026-12-12.md) | 环境重建、脚本清单、踩坑记录 |
+| [`docs\05-解锁可行性结论.md`](docs/05-解锁可行性结论.md) | 历史：为什么一开始所有免费路线都被判死（已被 12-13 的实证推翻） |
 
 ---
 
-## 1. 设备速览
+## 1. 设备现状（2026-12-13）
 
-| 项目 | 值 |
+| 项 | 值 |
 |---|---|
-| 品牌 / 型号 | OPPO **PHJ110**（市场名 **OPPO A58 5G**；内部名 PHJ110H1 / 硬件 OP526D） |
+| 品牌 / 型号 | OPPO **PHJ110**（市场名 A58 5G；内部 PHJ110H1 / OP526D） |
 | 序列号 | `XWX4F6CUJJVCZX4X` |
-| 系统 | ColorOS **13.0**（V13.0.0）/ Android **13**（SDK 33） |
-| 构建号 | `PHJ110_11_C.20`（`PHJ110A1_11.C.20_1200_202604142212`） |
-| 构建日期 | 2026-04-14，安全补丁 2026-01-01 |
-| SoC | MediaTek **MT6833G**（Dimensity 700 系） |
-| 内核 | 4.19.191+ aarch64 |
-| 存储 | 256 GB（userdata 226 GB） |
-| 分区方案 | A/B + 动态分区（super）+ AVB 1.2 |
-| 区域 | CN（国行，`ro.vendor.oplus.regionmark=CN`） |
-| 引导安全 | verified boot `green`、bootloader `locked`、dm-verity `enforcing` |
-| OEM 解锁 | `sys.oem_unlock_allowed=0`（开关未开 / 可能被隐藏） |
+| SoC / 内核 | MediaTek **MT6833**（天玑 700）/ Linux 4.19 aarch64 |
+| 系统 | **PHJ110_11_A.20（Android 12，补丁 2023-06-05）**，槽位 **b** |
+| Bootloader | **已解锁**：`ro.boot.flash.locked=0`、`verifiedbootstate=orange`、`fastbootd unlocked: yes` |
+| Root | **Magisk v31.1**（`31.1:MAGISK:R`，`su -c id` → `uid=0(root)`） |
+| preloader | 补丁版（硬锁标志清零），原版在 `raw\boot1_backup.bin` |
+| seccfg | `lock_state=3`、`dm_verity=1`，SEJ V4 硬件 keyed 摘要有效 |
+| RPMB boot-info | region 0 block `0x1DC..0x1DF`，镜像 `+0xC=3`（非 1 → LK 不回锁） |
+| 分区 | A/B + 动态分区；`super` 11.7GB（已用 7.4GB / 空闲 3.8GB） |
+| 存储 | 256GB，`/data` 约 226GB（已格式化，空） |
 
-## 2. 已确认的关键结论
+## 2. 解锁实证（一句话版）
 
-> 完整证据见 `docs\05-解锁可行性结论.md`。
+本机 LK 在**每次开机**读取 RPMB region 0 block `0x1DC` 的 boot-info 镜像，
+并据此决定是否回锁：
 
-1. **bootloader 是锁死的**，且 AVB / dm-verity 全开 —— 任何刷写前必须先解锁。
-2. **`adb reboot bootloader` 进的是 OPPO 私有模式**：只枚举出 `22D9:2046` 且**只有一个 Audio 接口**，
-   不是 fastboot 协议，`fastboot devices` 永远为空，约 30 秒自动回系统。
-3. **`adb reboot edl` 能进 Preloader（`22D9:0006`）**，窗口 15–20 秒。
-   已用 **Zadig 绑 WinUSB**，mtkclient 可以握手成功：
-   `MT6833 / Target config 0x5 / SBC=True / SLA=False / DAA=True`。
-4. **但 Preloader 拒绝未签名 DA**：mtkclient 的 4 种 crash-to-BROM 手法全部返回
-   `upload_data failed: 0x1d18`，从未出现 BROM 设备（`0E8D:0003`）。
-   这是 modern OPPO A 系列通病（mtkclient issue #319 / #256 / #368）。
-5. **`adb reboot fastboot` 能进 fastbootd**（`18D1:4EE0`），装 Google `usb_driver_r13` 后
-   `fastboot devices` 正常。但 `unlocked: no`，且 fastbootd 不实现 `flashing unlock`，
-   所有 `oem *` 命令都 `Unable to open fastboot HAL`。
-6. **官方 OEM 解锁通道不存在**：`ro.oem_unlock_supported` 为空，
-   `sys.oem_unlock_allowed=0`，开发者选项无 OEM 解锁开关。
-7. **唯一出路 = 物理进 BROM**：拆机 → 断开电池 / 短接 BROM 测试点 → `0E8D:0003`。
-   即使进了 BROM，`SBC=True` 也意味着 kamakiri 类漏洞可能已被修补，**成功率未知**。
-8. 这台机器**没有第三方 ROM**，只能走 Treble GSI，且相机 / VoLTE / 指纹 / 人脸 /
-   银行 App（银联 TSM）/ Widevine L1 大概率有损。
+- `double_check_lock_state`@`0x7f8b8`：**只有镜像 `+0xC == 1`** 才
+  `sec_set_device_lock(1)`（把 seccfg 改回 4 并重启）；其它值一律正常开机；
+- 镜像 SHA-256 不符时，LK 清零镜像并当"无镜像"处理（不会变砖）；
+- **配方**：一次 EDL 会话内 → 把镜像 `+0xC` 从 1 改成 3（重算 SHA-256）→
+  把 seccfg 写成 `lock_state=3`（dm_verity 保持原值，摘要由设备 SEJ 重算）→
+  重启 → 格式化 userdata（`init_user0_failed` 属解锁正常现象）。
 
-## 3. 阻塞项（阶段 1 已全部回答）
+完整步骤、命令、校验点见 `docs\09-解锁与Root实录.md`。
 
-| # | 问题 | 状态 |
-|---|---|---|
-| 1 | 数据可清空？ | ✅ 已确认：可以 |
-| 2 | 目标？ | ✅ 已确认：GSI 原生系统 |
-| 3 | 风险接受度？ | ✅ 已确认：接受，有备用机 |
-| 4 | 有没有「OEM 解锁」开关 / 官方深度测试？ | ✅ **已确认没有**：`ro.oem_unlock_supported` 为空、`sys.oem_unlock_allowed=0`、fastbootd 无解锁命令 |
-| 5 | 纯软件能否进 BROM？ | ✅ **已确认不能**：4 种 crash 手法全 `0x1d18` |
-| 6 | fastbootd 能否刷写？ | ✅ 能连、不能写：`unlocked: no`，`flashing unlock` 不支持 |
-| 7 | 是否愿意拆机？ | ⏳ **当前唯一阻塞项**，需机主决定（见 `docs\05`） |
+## 3. 关键工具与脚本
 
-## 4. 目录结构
+| 脚本 | 用途 |
+|---|---|
+| `scripts\rpmb_run.ps1` | EDL 会话封装：先起 Python 再 `adb reboot edl`，超时清理子进程 |
+| `scripts\rpmb_ops.py` | 实机会话入口：`--bootinfo`（只读镜像）、`--bootinfo-unlock`（写镜像+seccfg）、`--dump-partitions`、`--flash-partition`（写后全量校验） |
+| `scripts\flash_gsi.ps1` | GSI 刷写：删 ColorOS 专属逻辑分区 → resize → 刷 vbmeta（关 verity）→ 刷 system → 可选 `-w` |
+| `scripts\dump_super.cmd` | 经 root `dd` 导出整个 super（11.7GB 回滚备份） |
+| `scripts\mtk_run.ps1` | 通用 mtkclient 一次性运行器 |
+| `scripts\da_build.py` / `da_patch.py` / `da_inspect.py` | DA 移植/改码/解析 |
+| `scripts\lk_pic_xref.py` / `lk_const.py` / `lk_xref.py` | LK（PIC/Thumb-2）字符串与常量交叉引用分析 |
+| `scripts\seccfg_analyze.py` / `bindiff.py` | seccfg 结构分析 / 二进制 diff |
+
+DA 基线：`tools\downloads\MT6833_geek_2025_sig0.bin`（GeekFlashTool 2025
+MT6833 DA1/DA2 移植进 oplusD3 模板，mtkclient 打 `docs\patches\mtkclient_local.patch`）。
+
+## 4. 目录结构（摘要）
 
 ```
 D:\dev_root\PHJ110\
-├─ README.md                    ← 本文件（项目总览 / 进度 / 决策）
+├─ README.md                       ← 本文件
+├─ AGENT_KICKOFF_PROMPT.md         ← 旧接手提示词（任务已完成，仅存档）
 ├─ docs\
-│  ├─ 01-设备分析.md             ← 完整硬件 / 系统 / 分区 / 安全状态
-│  ├─ 02-方案与风险.md           ← 三条路线对比、决策树、风险评估
-│  ├─ 03-操作日志.md             ← 已执行命令 + 结果 + 结论（断点续做依据）
-│  ├─ 04-命令速查.md             ← 常用 adb / fastboot / mtkclient 命令
-│  ├─ 05-解锁可行性结论.md       ← 为什么免费软件路线堵死，A/B/C 三条路
-│  ├─ 06-免拆解锁路线.md         ← UnlockTool PRELOADER AUTH（付费对照）
-│  ├─ 07-USBDL与BROM尝试记录.md  ← 寄存器探测、misc_lock 卡点全记录
-│  ├─ 08-移交文档-2026-12-12.md  ← ★最新：降级+DA移植+解锁现状与卡点，接手先读
-│  └─ patches\mtkclient_local.patch ← 对 mtkclient 的 2 处本地补丁
-├─ raw\
-│  ├─ device-properties.txt     ← adb shell getprop 全量转储
-│  ├─ partitions-by-name.txt    ← /dev/block/by-name 全量
-│  ├─ df.txt                    ← 挂载 / 容量
-│  ├─ packages-all.txt          ← 全部包名
-│  ├─ packages-user.txt         ← 第三方包名
-│  ├─ misc.txt                  ← uptime / uname
-│  ├─ bootloader-usb.txt        ← bootloader 模式 USB 描述符
-│  ├─ fastboot-getvar-all.txt   ← fastbootd 全量变量（290 行）
-│  ├─ mtk-printgpt.log          ← mtkclient 握手 + crash 失败日志
-│  ├─ crash-mode-{1,2,3}.log    ← 三种 crash 手法日志
-│  ├─ edl-loop.log              ← EDL 循环触发记录
-│  └─ brom-monitor{,2}.log      ← USB 枚举监控记录
+│  ├─ 01-设备分析.md               ← 硬件/系统/分区/安全状态
+│  ├─ 02-方案与风险.md             ← 三条路线对比与风险评估
+│  ├─ 03-操作日志.md               ← 全部实测命令 + 结果（★ 断点续做）
+│  ├─ 04-命令速查.md               ← adb / fastboot / mtkclient 命令
+│  ├─ 05-解锁可行性结论.md         ← 历史：早期"全堵死"结论（已被推翻）
+│  ├─ 06-免拆解锁路线.md           ← 商业工具路线对照（未采用）
+│  ├─ 07-USBDL与BROM尝试记录.md    ← 寄存器探测 / misc_lock 记录
+│  ├─ 08-移交文档-2026-12-12.md    ← 环境重建 / 脚本清单 / 坑
+│  ├─ 09-解锁与Root实录.md         ← ★ 可复现配方与经验
+│  └─ patches\mtkclient_local.patch
+├─ raw\                            ← 备份与日志（大镜像不入库，见 .gitignore）
+│  ├─ boot1_backup.bin / boot1_patched.bin（preloader）
+│  ├─ seccfg_backup.bin / seccfg_before_unlock_20261213_113832.bin
+│  ├─ rpmb_bootinfo_backup_20261213_113453.bin / _113832.bin
+│  ├─ boot_b_stock_20261213_120921.bin / vbmeta_b_stock_20261213_120921.bin
+│  ├─ magisk_patched_boot_b_20261213.img
+│  ├─ super_stock_a20_20261213.bin（11.7GB，ColorOS 回滚用）
+│  └─ lk_b_20261212.bin / rpmb_r0_01c0_01ff.bin / *.log
 ├─ tools\
-│  ├─ mtkclient\                ← bkerler/mtkclient v2.1.4（含 MT6833 payload）
-│  ├─ downloads\
-│  │  ├─ zadig-2.9.exe          ← 已用于给 Preloader 绑 WinUSB ✅
-│  │  ├─ usb_driver_r13.zip     ← Google 官方 USB 驱动
-│  │  └─ google_usb\            ← 解压后（android_winusb.inf 含 18D1:4EE0）✅
-│  └─ drivers\mtkpreloader.inf  ← 自签 INF（未签名，pnputil 拒绝，改用 Zadig）
-└─ scripts\
-   ├─ collect-info.ps1          ← 一键重新采集设备信息
-   ├─ fastboot-probe.ps1        ← 带 USB 枚举监控的 bootloader 探针
-   ├─ edl-loop.ps1              ← 循环 `adb reboot edl`（配合 Zadig 抢窗口）
-   └─ try-crash-modes.ps1       ← 依次试 mtkclient crash 模式并检测 BROM
+│  ├─ mtkclient\（不入库）         ← bkerler/mtkclient + 本地补丁
+│  ├─ downloads\                   ← DA、Magisk APK、GSI（不入库）
+│  └─ drivers\
+└─ scripts\                        ← 见第 3 节
 ```
 
-> 已装驱动：`oem137.inf`（Google Android USB，绑 `18D1:4EE0` fastbootd）、
-> WinUSB（绑 `22D9:0006` Preloader）。
-> Python 环境：`.venv\Scripts\python.exe`（mtkclient 依赖已装）。
+## 5. 中断后如何恢复现场
 
-## 5. 恢复现场（中断后从这里继续）
+1. 手机连 USB，确认 `adb devices` 出现 `XWX4F6CUJJVCZX4X  device`；
+   看不到就先在手机上允许 USB 调试。
+2. **Preloader 黑屏 / 会话僵死**：`电源 + 音量上` 强制重启回桌面
+   （DM 模式停住时轻点电源）。
+3. 读 `docs\03-操作日志.md` 最后一条，确认上次做到哪一步；
+   GSI 阶段读 `docs\09` 与 `scripts\flash_gsi.ps1` 的注释。
+4. 进入 EDL：`adb reboot edl`；进入 fastbootd：`adb reboot fastboot`。
 
-1. 手机用 USB 连电脑，确认 `adb devices` 能看到 `XWX4F6CUJJVCZX4X  device`。
-   看不到就先在手机上重新允许「USB 调试」。
-2. 读 `docs/03-操作日志.md` 最后一条，确认上次做到哪一步。
-3. 读 `docs/08-移交文档-2026-12-12.md`（最新状态与卡点），细节看 `docs/07`。
-4. 如果手机进了 bootloader / fastbootd 且卡住：**长按电源键 10–15 秒**强制重启。
+## 6. 下一步（进行中）
 
-## 6. 当前状态（2026-12-12 晚，详见 `docs\08`）
+| # | 任务 | 状态 |
+|---|---|---|
+| 1 | super 整盘备份（11.7GB） | 进行中（已到 10.9GB） |
+| 2 | 下载 LineageOS 20 TD `arm64_bvN`（A13 vanilla） | ✅ 已下载解压（2.24GB，SHA-256 `ed058127…6baf4`） |
+| 3 | fastbootd：删 `my_*` 逻辑分区 + resize + 刷 GSI + 关 verity | 待执行（`scripts\flash_gsi.ps1`） |
+| 4 | 首次开机验证（wifi / 存储 / 温度 / adb） | — |
+| 5 | Magisk 重新安装并授权 | — |
+| 6 | Termux + openssh + Debian chroot（ssh 服务器化） | — |
+| 7 | （可选）自建 GSI 构建流水线（self-hosted runner） | 讨论中 |
 
-| 项 | 状态 |
-|---|---|
-| 固件 | **已降级 PHJ110_11_A.20（Android 12，补丁 2023-06-05）**，当前槽位 b |
-| DA 读写 | ✅ 已通：GeekFlashTool 2025 MT6833 DA1/DA2 移植包（`tools\downloads\MT6833_geek_2025_sig0.bin`） |
-| seccfg | ✅ 已写 critical 解锁（lock=3, dmv=1），LK 出现 dm-verity 警告 |
-| preloader | 🔧 已刷补丁版（硬锁标志清零），原版在 `raw\boot1_backup.bin` |
-| 解锁结果 | ❌ `unlocked: no` 仍未过——疑似还差 RPMB 锁或其他校验源，见 `docs\08` 第 4 节 |
-| 开机注意 | 每次开机 dm-verity 警告页需**轻点电源键**继续；Preloader 僵死时电源+音量上回桌面 |
+## 7. 历史结论（阶段 1，保留备查）
 
-### 剩余路线（按优先级，详见 docs\08 第 4 节）
+以下结论均被 2026-12-13 的实证**部分推翻**，仅作为研究记录：
 
-1. fastbootd 实测真锁/假锁（试刷 logo、`oem unlock`）。
-2. 编译 GeekFlashCore CLI 或跑 GeekFlashTool GUI 做对照解锁（含 RPMB 步骤）。
-3. 按 Penumbra2 扩展协议读写 RPMB 锁块（payload 在 `tools\downloads\penumbra_payloads\`）。
-4. dump `lk_a` 逆向 LK 的锁状态校验点。
+1. 官方 OEM 解锁通道不存在（`sys.oem_unlock_allowed=0`、无深度测试开关）；
+2. C.20 的 Preloader 只认 oplusD3 V4.1 签名 DA → 必须先降级到 A.20；
+3. 未签名 DA 一律 `0x1d18`/`0x7024`，4 种 crash-to-BROM 手法全部失败；
+4. 早期判断"纯软件路线全部堵死、只剩拆机"——**错**。真正缺的是：
+   ① 一份能在 A.20 上过签名+防回滚的 DA（Geek 2025 版）；
+   ② LK 的 RPMB 回锁机制没被理解（见第 2 节）。
+   两者都靠公开资料 + 本机反汇编解决，零付费、零拆机。
+
+## 8. 安全备注
+
+- 仓库 origin 内嵌的 GitHub PAT 曾在聊天中出现，**请吊销并轮换**；仓库内不保存凭据。
+- 大体积镜像（super / boot_b / GSI / APK）按 `.gitignore` 只留本地，文档记录大小与 SHA-256。
+- 任何写分区操作前，先确认 `raw\` 对应备份存在且大小正确。

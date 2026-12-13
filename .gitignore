@@ -10,6 +10,7 @@ raw/boot_b_stock_*.bin
 raw/vbmeta_b_stock_*.bin
 raw/magisk_patched_*.img
 raw/seccfg_before_unlock_*.bin
+raw/super_*.bin
 raw/seccfg_verify_*.bin
 raw/boot1_verify_*.bin
 raw/logo_backup_*.bin
@@ -23,6 +24,9 @@ raw/stock_mtkda_v5_da2.bin
 raw/penumbra_*.txt
 
 tools/downloads/*.apk
+tools/downloads/*.gz
+tools/downloads/*.xz
+tools/downloads/*.img
 
 # 会话临时状态与截图
 raw/.state_*
