@@ -24,7 +24,7 @@
 | SoC / 内核 | MediaTek **MT6833**（天玑 700）/ Linux 4.19 aarch64 |
 | 系统 | **LineageOS 20 GSI（Android 13 / `tdgsi_arm64_ab`）**，槽位 **b**；原厂 vendor/odm/system_ext 保留 |
 | Bootloader | **已解锁**：`ro.boot.flash.locked=0`、`verifiedbootstate=orange`、`fastbootd unlocked: yes` |
-| Root | Magisk v31.1 二进制在（`/sbin/magisk`，`31.1:MAGISK:R`）；格式化 /data 后 **App 待重装并重新给 Shell 授权** |
+| Root | Magisk v31.1 已恢复：App 重装，`policies` 里 Shell=`policy=2`，`su -c id` → `uid=0(root)`（2026-12-13 13:06） |
 | preloader | 补丁版（硬锁标志清零），原版在 `raw\boot1_backup.bin` |
 | seccfg | `lock_state=3`、`dm_verity=1`，SEJ V4 硬件 keyed 摘要有效 |
 | RPMB boot-info | region 0 block `0x1DC..0x1DF`，镜像 `+0xC=3`（非 1 → LK 不回锁） |
@@ -111,8 +111,8 @@ D:\dev_root\PHJ110\
 | 2 | 下载 LineageOS 20 TD `arm64_bvN`（A13 vanilla） | ✅ 已下载解压（2.24GB，SHA-256 `ed058127…6baf4`） |
 | 3 | fastbootd：删 `my_*` 逻辑分区 + resize + 刷 GSI + 关 verity | ✅ 完成（`-w` 不被 OPPO fastbootd 支持，改用恢复模式格式化 /data） |
 | 4 | 首次开机验证（wifi / 存储 / 温度 / adb） | ✅ **已进桌面**：`boot_completed=1`、223G 可用、26.5°C、无 OPPO 包 |
-| 5 | Magisk 重新安装并授权 | 进行中（`/sbin/magisk` 31.1 已在，App 待装） |
-| 6 | Termux + openssh + Debian chroot（ssh 服务器化） | 待开始 |
+| 5 | Magisk 重新安装并授权 | ✅ 完成（App 31.1 重装，Shell policy=2，`su` 实测 uid=0） |
+| 6 | Termux + openssh + Debian chroot（ssh 服务器化） | 下一步 |
 | 7 | （可选）自建 GSI 构建流水线（self-hosted runner） | 讨论中 |
 
 ## 7. 历史结论（阶段 1，保留备查）

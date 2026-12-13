@@ -144,8 +144,9 @@ USB 设备为 `22D9:2769`（PHJ110），**新系统默认开启 adb**（userdebu
 ## 7. 刷后待办
 
 1. 走完 LineageOS 向导（日期/时间 → 完成），连接 Wi-Fi；
-2. 重装 Magisk App（`tools\downloads\Magisk-v31.1.apk`），
-   `/data` 已清 → 需重新给 `Shell` 授权（v31 无弹窗，手动开关）；
+2. ✅ **Magisk App 已重装 (31.1) 并恢复授权**（2026-12-13 13:06）：
+   userdebug 可 `adb root`，直写 `policies (2000,2,0,1,0)` + 手机上手动勾选确认，
+   `su -c id` = `uid=0(root)`；
 3. Termux（F-Droid）+ openssh + Termux:Boot + wake-lock；
 4. Debian arm64 chroot（proot-distro）或直接 Termux 跑服务；
 5. Tailscale（远程 SSH）；
