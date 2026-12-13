@@ -1,0 +1,68 @@
+DAconfig - Using custom loader: raw\da_penumbra_patched.bin
+Preloader - Status: Waiting for PreLoader VCOM, please reconnect mobile/iot device to brom mode
+Port - Device detected :)
+Preloader - Detected regular mode !
+Preloader - 	CPU:			MT6833(Dimensity 700 5G k6833)
+Preloader - 	HW version:		0x0
+Preloader - 	WDT:			0x10007000
+Preloader - 	Uart:			0x11002000
+Preloader - 	Brom payload addr:	0x100a00
+Preloader - 	DA payload addr:	0x201000
+Preloader - 	CQ_DMA addr:		0x10212000
+Preloader - 	Var1:			0x73
+Preloader - Disabling Watchdog...
+Preloader - HW code:			0x989
+Preloader - Target config:		0x5
+Preloader - 	SBC enabled:		True
+Preloader - 	SLA enabled:		False
+Preloader - 	DAA enabled:		True
+Preloader - 	SWJTAG enabled:		True
+Preloader - 	EPP_PARAM at 0x600 after EMMC_BOOT/SDMMC_BOOT:	False
+Preloader - 	Root cert required:	False
+Preloader - 	Mem read auth:		False
+Preloader - 	Mem write auth:		False
+Preloader - 	Cmd 0xC8 blocked:	False
+Preloader - Get Target info
+Preloader - 	HW subcode:		0x8a00
+Preloader - 	HW Ver:			0xca00
+Preloader - 	SW Ver:			0x0
+Preloader - ME_ID:			6B5B1706567183D3D0B605F792B3A3D4
+Preloader - SOC_ID:			56C7B2322ADD5494956F35625EC7C65DC72E6A3179ACCB07AEDAF1D9704B46C2
+DaHandler - Device is protected.
+DaHandler - Device is in Preloader-Mode.
+DAXFlash - Uploading xflash stage 1 from da_penumbra_patched.bin
+DAXFlash - Successfully uploaded stage 1, jumping ..
+Preloader - Jumping to 0x200000
+Preloader - Jumping to 0x200000: ok.
+DAXFlash - Successfully received DA sync
+DAXFlash - Uploading stage 2...
+Mtk - Patched "Patched loader msg" in preloader
+Mtk - Patched "get_vfy_policy" in preloader
+XFlashExt - Patching da2 ...
+XFlashExt - Security check patched
+XFlashExt - DA version anti-rollback patched
+XFlashExt - SBC patched to be disabled
+XFlashExt - Register read/write not allowed patched
+DAXFlash
+DAXFlash - [LIB]: [31mError on sending data: DA hash mismatch (0xc0070004)[0m
+DAXFlash
+DAXFlash - [LIB]: [31mError on boot to send_data, addr: 0x23b439[0m
+DAXFlash - Upload data was accepted. Jumping to stage 2...
+DAXFlash - Boot to succeeded.
+DAXFlash - Successfully uploaded stage 2
+DAXFlash - DA SLA is disabled
+DAXFlash - UFS Blocksize: 0x1000
+DAXFlash - UFS ID:       HN8T162EHKX041
+DAXFlash - UFS MID:      0xad
+DAXFlash - UFS CID:      ad01484e385431363245484b58303431
+DAXFlash - UFS FWVer:    41303033
+DAXFlash - UFS Serial:   333331384233323934424330
+DAXFlash - UFS LU0 Size: 0x3b96000000
+DAXFlash - UFS LU1 Size: 0x400000
+DAXFlash - UFS LU2 Size: 0x400000
+== DA connected
+== penumbra ext len=33632 -> 0x68000000
+DAXFlash - Upload data was accepted. Jumping to stage 2...
+DAXFlash
+DAXFlash - [LIB]: [31mStage was't executed. Maybe dram issue ?.[0m
+PENUMBRA_LOAD_FAILED

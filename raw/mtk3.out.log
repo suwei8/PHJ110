@@ -1,0 +1,71 @@
+DAconfig - Using custom loader: tools\downloads\MT6833_geek_2025_sig0.bin
+Preloader - Status: Waiting for PreLoader VCOM, please reconnect mobile/iot device to brom mode
+Port
+Port - [LIB]: [33mUSB enumeration error: Operation not supported or unimplemented on this platform - retrying...[0m
+Port - Device detected :)
+Preloader - Detected regular mode !
+Preloader - 	CPU:			MT6833(Dimensity 700 5G k6833)
+Preloader - 	HW version:		0x0
+Preloader - 	WDT:			0x10007000
+Preloader - 	Uart:			0x11002000
+Preloader - 	Brom payload addr:	0x100a00
+Preloader - 	DA payload addr:	0x201000
+Preloader - 	CQ_DMA addr:		0x10212000
+Preloader - 	Var1:			0x73
+Preloader - Disabling Watchdog...
+Preloader - HW code:			0x989
+Preloader - Target config:		0x5
+Preloader - 	SBC enabled:		True
+Preloader - 	SLA enabled:		False
+Preloader - 	DAA enabled:		True
+Preloader - 	SWJTAG enabled:		True
+Preloader - 	EPP_PARAM at 0x600 after EMMC_BOOT/SDMMC_BOOT:	False
+Preloader - 	Root cert required:	False
+Preloader - 	Mem read auth:		False
+Preloader - 	Mem write auth:		False
+Preloader - 	Cmd 0xC8 blocked:	False
+Preloader - Get Target info
+Preloader - 	HW subcode:		0x8a00
+Preloader - 	HW Ver:			0xca00
+Preloader - 	SW Ver:			0x0
+Preloader - ME_ID:			6B5B1706567183D3D0B605F792B3A3D4
+Preloader - SOC_ID:			56C7B2322ADD5494956F35625EC7C65DC72E6A3179ACCB07AEDAF1D9704B46C2
+DaHandler - Device is protected.
+DaHandler - Device is in Preloader-Mode.
+DAXFlash - Uploading xflash stage 1 from MT6833_geek_2025_sig0.bin
+DAXFlash - Successfully uploaded stage 1, jumping ..
+Preloader - Jumping to 0x200000
+Preloader - Jumping to 0x200000: ok.
+DAXFlash - Successfully received DA sync
+DAXFlash - Uploading stage 2...
+Mtk - Patched "Patched loader msg" in preloader
+Mtk - Patched "get_vfy_policy" in preloader
+XFlashExt - Patching da2 ...
+XFlashExt - Security check patched
+XFlashExt - DA version anti-rollback patched
+XFlashExt - SBC patched to be disabled
+XFlashExt - Register read/write not allowed patched
+DAXFlash
+DAXFlash - [LIB]: [31mError on sending data: DA hash mismatch (0xc0070004)[0m
+DAXFlash
+DAXFlash - [LIB]: [31mError on boot to send_data, addr: 0x23b439[0m
+DAXFlash - Upload data was accepted. Jumping to stage 2...
+DAXFlash - Boot to succeeded.
+DAXFlash - Successfully uploaded stage 2
+DAXFlash - DA SLA is disabled
+DAXFlash - UFS Blocksize: 0x1000
+DAXFlash - UFS ID:       HN8T162EHKX041
+DAXFlash - UFS MID:      0xad
+DAXFlash - UFS CID:      ad01484e385431363245484b58303431
+DAXFlash - UFS FWVer:    41303033
+DAXFlash - UFS Serial:   333331384233323934424330
+DAXFlash - UFS LU0 Size: 0x3b96000000
+DAXFlash - UFS LU1 Size: 0x400000
+DAXFlash - UFS LU2 Size: 0x400000
+DAXFlash - Starting DA extensions ...
+DAXFlash - Extensions were accepted. Jumping to extensions...
+DAXFlash - Boot to succeeded.
+DAXFlash - DA Extensions successfully added at 0x4fff0000
+Main - Handling da commands ...
+Done |----------| 1.6% Read: (0x10000/0x400000),0.00 MB/sProgress: |----------| 3.1% Read: (0x20000/0x400000), 6.57 MB/s  Progress: |----------| 4.7% Read: (0x30000/0x400000), 6.25 MB/s  Progress: |█---------| 6.2% Read: (0x40000/0x400000), 64.0 KB/s  Progress: |█---------| 7.8% Read: (0x50000/0x400000), 6.25 MB/s  Progress: |█---------| 9.4% Read: (0x60000/0x400000), 64.0 KB/s  Progress: |█---------| 10.9% Read: (0x70000/0x400000), 6.25 MB/s  Progress: |█---------| 12.5% Read: (0x80000/0x400000), 64.0 KB/s  Progress: |█---------| 14.1% Read: (0x90000/0x400000), 64.0 KB/s  Progress: |██--------| 15.6% Read: (0xA0000/0x400000), 6.25 MB/s  Progress: |██--------| 17.2% Read: (0xB0000/0x400000), 64.0 KB/s  Progress: |██--------| 18.8% Read: (0xC0000/0x400000), 64.0 KB/s  Progress: |██--------| 20.3% Read: (0xD0000/0x400000), 5.4 MB/s  Progress: |██--------| 21.9% Read: (0xE0000/0x400000), 64.0 KB/s  Progress: |██--------| 23.4% Read: (0xF0000/0x400000), 64.0 KB/s  Progress: |██--------| 25.0% Read: (0x100000/0x400000), 6.26 MB/s  Progress: |███-------| 26.6% Read: (0x110000/0x400000), 64.0 KB/s  Progress: |███-------| 28.1% Read: (0x120000/0x400000), 6.25 MB/s  Progress: |███-------| 29.7% Read: (0x130000/0x400000), 16.97 MB/s  Progress: |███-------| 31.2% Read: (0x140000/0x400000), 64.0 KB/s  Progress: |███-------| 32.8% Read: (0x150000/0x400000), 64.0 KB/s  Progress: |███-------| 34.4% Read: (0x160000/0x400000), 6.26 MB/s  Progress: |████------| 35.9% Read: (0x170000/0x400000), 64.0 KB/s  Progress: |████------| 37.5% Read: (0x180000/0x400000), 64.0 KB/s  Progress: |████------| 39.1% Read: (0x190000/0x400000), 6.25 MB/s  Progress: |████------| 40.6% Read: (0x1A0000/0x400000), 4.11 MB/s  Progress: |████------| 42.2% Read: (0x1B0000/0x400000), 4.01 MB/s  Progress: |████------| 43.8% Read: (0x1C0000/0x400000), 6.53 MB/s  Progress: |█████-----| 45.3% Read: (0x1D0000/0x400000), 6.25 MB/s  Progress: |█████-----| 46.9% Read: (0x1E0000/0x400000), 10.38 MB/s  Progress: |█████-----| 48.4% Read: (0x1F0000/0x400000), 6.25 MB/s  Progress: |█████-----| 50.0% Read: (0x200000/0x400000), 3.98 MB/s  Progress: |█████-----| 51.6% Read: (0x210000/0x400000), 6.23 MB/s  Progress: |█████-----| 53.1% Read: (0x220000/0x400000), 6.27 MB/s  Progress: |█████-----| 54.7% Read: (0x230000/0x400000), 6.25 MB/s  Progress: |██████----| 56.2% Read: (0x240000/0x400000), 4.96 MB/s  Progress: |██████----| 57.8% Read: (0x250000/0x400000), 6.26 MB/s  Progress: |██████----| 59.4% Read: (0x260000/0x400000), 3.13 MB/s  Progress: |██████----| 60.9% Read: (0x270000/0x400000), 64.0 KB/s  Progress: |██████----| 62.5% Read: (0x280000/0x400000), 3.92 MB/s  Progress: |██████----| 64.1% Read: (0x290000/0x400000), 3.9 MB/s  Progress: |███████---| 65.6% Read: (0x2A0000/0x400000), 6.52 MB/s  Progress: |███████---| 67.2% Read: (0x2B0000/0x400000), 6.29 MB/s  Progress: |███████---| 68.8% Read: (0x2C0000/0x400000), 6.25 MB/s  Progress: |███████---| 70.3% Read: (0x2D0000/0x400000), 6.25 MB/s  Progress: |███████---| 71.9% Read: (0x2E0000/0x400000), 5.76 MB/s  Progress: |███████---| 73.4% Read: (0x2F0000/0x400000), 6.25 MB/s  Progress: |████████--| 75.0% Read: (0x300000/0x400000), 6.05 MB/s  Progress: |████████--| 76.6% Read: (0x310000/0x400000), 2.9 MB/s  Progress: |████████--| 78.1% Read: (0x320000/0x400000), 17.8 MB/s  Progress: |████████--| 79.7% Read: (0x330000/0x400000), 6.25 MB/s  Progress: |████████--| 81.2% Read: (0x340000/0x400000), 6.05 MB/s  Progress: |████████--| 82.8% Read: (0x350000/0x400000), 4.58 MB/s  Progress: |████████--| 84.4% Read: (0x360000/0x400000), 6.24 MB/s  Progress: |█████████-| 85.9% Read: (0x370000/0x400000), 6.25 MB/s  Progress: |█████████-| 87.5% Read: (0x380000/0x400000), 2.85 MB/s  Progress: |█████████-| 89.1% Read: (0x390000/0x400000), 50.11 MB/s  Progress: |█████████-| 90.6% Read: (0x3A0000/0x400000), 3.13 MB/s  Progress: |█████████-| 92.2% Read: (0x3B0000/0x400000), 64.0 KB/s  Progress: |█████████-| 93.8% Read: (0x3C0000/0x400000), 3.12 MB/s  Progress: |██████████| 95.3% Read: (0x3D0000/0x400000), 12.28 MB/s  Progress: |██████████| 96.9% Read: (0x3E0000/0x400000), 3.12 MB/s  Progress: |██████████| 98.4% Read: (0x3F0000/0x400000), 64.0 KB/s  Progress: |██████████| 100.0% Read: (0x400000/0x400000), 2.92 MB/s  
+Dumped partition preloader as raw\boot1_verify_20261212.bin.

@@ -1,13 +1,74 @@
 DAconfig - Using custom loader: tools\downloads\MT6833_geek_2025_sig0.bin
+Preloader - Status: Waiting for PreLoader VCOM, please reconnect mobile/iot device to brom mode
+Port - Device detected :)
+Preloader - Detected regular mode !
+Preloader - 	CPU:			MT6833(Dimensity 700 5G k6833)
+Preloader - 	HW version:		0x0
+Preloader - 	WDT:			0x10007000
+Preloader - 	Uart:			0x11002000
+Preloader - 	Brom payload addr:	0x100a00
+Preloader - 	DA payload addr:	0x201000
+Preloader - 	CQ_DMA addr:		0x10212000
+Preloader - 	Var1:			0x73
+Preloader - Disabling Watchdog...
+Preloader - HW code:			0x989
+Preloader - Target config:		0x5
+Preloader - 	SBC enabled:		True
+Preloader - 	SLA enabled:		False
+Preloader - 	DAA enabled:		True
+Preloader - 	SWJTAG enabled:		True
+Preloader - 	EPP_PARAM at 0x600 after EMMC_BOOT/SDMMC_BOOT:	False
+Preloader - 	Root cert required:	False
+Preloader - 	Mem read auth:		False
+Preloader - 	Mem write auth:		False
+Preloader - 	Cmd 0xC8 blocked:	False
+Preloader - Get Target info
+Preloader - 	HW subcode:		0x8a00
+Preloader - 	HW Ver:			0xca00
+Preloader - 	SW Ver:			0x0
+Preloader - ME_ID:			6B5B1706567183D3D0B605F792B3A3D4
+Preloader - SOC_ID:			56C7B2322ADD5494956F35625EC7C65DC72E6A3179ACCB07AEDAF1D9704B46C2
+DaHandler - Device is protected.
+DaHandler - Device is in Preloader-Mode.
+DAXFlash - Uploading xflash stage 1 from MT6833_geek_2025_sig0.bin
+DAXFlash - Successfully uploaded stage 1, jumping ..
+Preloader - Jumping to 0x200000
+Preloader - Jumping to 0x200000: ok.
+DAXFlash - Successfully received DA sync
+DAXFlash - Uploading stage 2...
+Mtk - Patched "Patched loader msg" in preloader
+Mtk - Patched "get_vfy_policy" in preloader
+XFlashExt - Patching da2 ...
+XFlashExt - Security check patched
+XFlashExt - DA version anti-rollback patched
+XFlashExt - SBC patched to be disabled
+XFlashExt - Register read/write not allowed patched
+DAXFlash
+DAXFlash - [LIB]: [31mError on sending data: DA hash mismatch (0xc0070004)[0m
+DAXFlash
+DAXFlash - [LIB]: [31mError on boot to send_data, addr: 0x23b439[0m
+DAXFlash - Upload data was accepted. Jumping to stage 2...
+DAXFlash - Boot to succeeded.
+DAXFlash - Successfully uploaded stage 2
+DAXFlash - DA SLA is disabled
+DAXFlash - UFS Blocksize: 0x1000
+DAXFlash - UFS ID:       HN8T162EHKX041
+DAXFlash - UFS MID:      0xad
+DAXFlash - UFS CID:      ad01484e385431363245484b58303431
+DAXFlash - UFS FWVer:    41303033
+DAXFlash - UFS Serial:   333331384233323934424330
+DAXFlash - UFS LU0 Size: 0x3b96000000
+DAXFlash - UFS LU1 Size: 0x400000
+DAXFlash - UFS LU2 Size: 0x400000
+DAXFlash - Starting DA extensions ...
+DAXFlash - Extensions were accepted. Jumping to extensions...
+DAXFlash - Boot to succeeded.
+DAXFlash - DA Extensions successfully added at 0x4fff0000
 == DA connected
-XFlashExt - Generating sej rpmbkey...
-Sej - AES128 CBC - HACC init
-Sej - AES128 CBC - HACC run
-Sej - AES128 CBC - HACC terminate
-XFlashExt - Setting rpmbkey: ok
-XFlashExt
-XFlashExt - [LIB]: [31mFailed to derive a valid rpmb key.[0m
-== old-protocol rpmb init (mode=1) -> False
-XFlashExt
-XFlashExt - [LIB]: [31mError on sector 0x0: Unknown RPMB error: 0x0)[0m
-== sector 0x0: empty
+== flash boot_b: raw\magisk_patched_boot_b_20261213.img (67108864B) sha256=14095b6933533172e8d6c511ed739dae4412a59eaea9c3a96a27598c144f3782
+== partition boot_b: sector=360448 size=0x4000000
+DaHandler - Writing partition "boot_b"
+Done |----------| 3.1% Write: (0x200000/0x4000000),0.00 MB/sProgress: |█---------| 6.2% Write: (0x400000/0x4000000), 12.92 MB/s 04s left Progress: |█---------| 9.4% Write: (0x600000/0x4000000), 7.23 MB/s 05s left Progress: |█---------| 12.5% Write: (0x800000/0x4000000), 6.98 MB/s 05s left Progress: |██--------| 15.6% Write: (0xA00000/0x4000000), 7.23 MB/s 06s left Progress: |██--------| 18.8% Write: (0xC00000/0x4000000), 7.23 MB/s 06s left Progress: |██--------| 21.9% Write: (0xE00000/0x4000000), 7.23 MB/s 06s left Progress: |██--------| 25.0% Write: (0x1000000/0x4000000), 7.24 MB/s 05s left Progress: |███-------| 28.1% Write: (0x1200000/0x4000000), 7.49 MB/s 05s left Progress: |███-------| 31.2% Write: (0x1400000/0x4000000), 7.05 MB/s 05s left Progress: |███-------| 34.4% Write: (0x1600000/0x4000000), 7.41 MB/s 05s left Progress: |████------| 37.5% Write: (0x1800000/0x4000000), 7.24 MB/s 05s left Progress: |████------| 40.6% Write: (0x1A00000/0x4000000), 7.2 MB/s 04s left Progress: |████------| 43.8% Write: (0x1C00000/0x4000000), 7.26 MB/s 04s left Progress: |█████-----| 46.9% Write: (0x1E00000/0x4000000), 7.22 MB/s 04s left Progress: |█████-----| 50.0% Write: (0x2000000/0x4000000), 7.23 MB/s 04s left Progress: |█████-----| 53.1% Write: (0x2200000/0x4000000), 7.23 MB/s 03s left Progress: |██████----| 56.2% Write: (0x2400000/0x4000000), 7.22 MB/s 03s left Progress: |██████----| 59.4% Write: (0x2600000/0x4000000), 6.94 MB/s 03s left Progress: |██████----| 62.5% Write: (0x2800000/0x4000000), 7.27 MB/s 03s left Progress: |███████---| 65.6% Write: (0x2A00000/0x4000000), 7.23 MB/s 02s left Progress: |███████---| 68.8% Write: (0x2C00000/0x4000000), 6.62 MB/s 02s left Progress: |███████---| 71.9% Write: (0x2E00000/0x4000000), 7.23 MB/s 02s left Progress: |████████--| 75.0% Write: (0x3000000/0x4000000), 7.23 MB/s 02s left Progress: |████████--| 78.1% Write: (0x3200000/0x4000000), 7.22 MB/s 01s left Progress: |████████--| 81.2% Write: (0x3400000/0x4000000), 7.23 MB/s 01s left Progress: |████████--| 84.4% Write: (0x3600000/0x4000000), 6.83 MB/s 01s left Progress: |█████████-| 87.5% Write: (0x3800000/0x4000000), 7.22 MB/s 01s left Progress: |█████████-| 90.6% Write: (0x3A00000/0x4000000), 7.24 MB/s  Progress: |█████████-| 93.8% Write: (0x3C00000/0x4000000), 7.11 MB/s  Progress: |██████████| 96.9% Write: (0x3E00000/0x4000000), 7.33 MB/s  Progress: |██████████| 100.0% Write: (0x4000000/0x4000000), 7.23 MB/s  
+== write -> True
+== readback sha256=14095b6933533172e8d6c511ed739dae4412a59eaea9c3a96a27598c144f3782 match=True
+FLASH_PARTITION_OK

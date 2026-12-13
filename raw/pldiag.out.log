@@ -1,0 +1,23 @@
+﻿DAconfig - Using custom loader: raw\da_penumbra_ctx.bin
+DaHandler
+DaHandler - [LIB]: [33mTarget config is still unset after the initial connection attempt; retrying preloader initialization.[0m
+Preloader - Status: Waiting for PreLoader VCOM, please reconnect mobile/iot device to brom mode
+Port - Handshake failed after retries
+Port - Handshake failed after retries
+Port - Handshake failed after retries
+Port - Hint:
+
+Power off the phone before connecting.
+For brom mode, press and hold vol up, vol dwn, or all hw buttons and connect usb.
+For preloader mode, don't press any hw button and connect usb.
+If it is already connected and on, hold power for 10 seconds to reset.
+
+Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+Preloader
+Preloader - [LIB]: [31mStatus: Handshake failed, retrying...[0m
+== hard timeout after 150s

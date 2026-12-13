@@ -4,3 +4,27 @@ __pycache__/
 tools/mtkclient/
 tools/downloads/geekcore/.git/
 raw/lu0_dump.bin
+
+# 大体积镜像备份：仅本地留档，不入库（文档里记录了大小与 SHA-256）
+raw/boot_b_stock_*.bin
+raw/vbmeta_b_stock_*.bin
+raw/magisk_patched_*.img
+raw/seccfg_before_unlock_*.bin
+raw/seccfg_verify_*.bin
+raw/boot1_verify_*.bin
+raw/logo_backup_*.bin
+raw/lk_b_*.bin
+raw/rpmb_bootinfo_backup_*.bin
+raw/rpmb_r0_*.bin
+raw/da_*.bin
+raw/extloader*.bin
+raw/probe_*.bin
+raw/stock_mtkda_v5_da2.bin
+raw/penumbra_*.txt
+
+tools/downloads/*.apk
+
+# 会话临时状态与截图
+raw/.state_*
+ScreenShot_*.png
+微信图片_*.jpg
