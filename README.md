@@ -10,6 +10,7 @@
 | [`docs\09-解锁与Root实录.md`](docs/09-解锁与Root实录.md) | ★ **可复现的完整配方**（备份 → RPMB 镜像 → seccfg → 解锁 → Magisk），接手先读 |
 | [`docs\10-GSI刷入实录.md`](docs/10-GSI刷入实录.md) | ★ GSI 刷写实录（LineageOS 20 / fastbootd / `-w` 坑 / 首启验证 / 回滚） |
 | [`docs\11-Termux服务器化实录.md`](docs/11-Termux服务器化实录.md) | ★ Termux 服务器化（openssh 8022 / 密钥登录 / 开机自启 / 重启实测） |
+| [`docs\12-Termux扩展实录.md`](docs/12-Termux扩展实录.md) | ★ Devin / OpenCode / Tailscale / v2rayNG 在 Termux 的装法与坑（凭据不入仓库） |
 | [`docs\03-操作日志.md`](docs/03-操作日志.md) | 全部实测命令与结果（断点续做依据） |
 | [`docs\08-移交文档-2026-12-12.md`](docs/08-移交文档-2026-12-12.md) | 环境重建、脚本清单、踩坑记录 |
 | [`docs\05-解锁可行性结论.md`](docs/05-解锁可行性结论.md) | 历史：为什么一开始所有免费路线都被判死（已被 12-13 的实证推翻） |
@@ -114,7 +115,8 @@ D:\dev_root\PHJ110\
 | 4 | 首次开机验证（wifi / 存储 / 温度 / adb） | ✅ **已进桌面**：`boot_completed=1`、223G 可用、26.5°C、无 OPPO 包 |
 | 5 | Magisk 重新安装并授权 | ✅ 完成（App 31.1 重装，Shell policy=2，`su` 实测 uid=0） |
 | 6 | Termux + openssh + Termux:Boot（ssh 服务器化） | ✅ 完成：8022 密钥登录 + 开机自启 + wake-lock 已重启实测（`docs\11`） |
-| 7 | （可选）Tailscale / Debian chroot / 固定 IP | 待办 |
+| 7 | Devin / OpenCode / Tailscale / v2rayNG（Termux 内） | ✅ 完成：Devin 3000.17.16、OpenCode 1.17.9、Tailscale 节点 `phj110@100.115.241.11`（含开机自启）、v2rayNG 2.3.15 节点已导入（`docs\12`） |
+| 8 | （可选）AI 工具登录授权 / 路由器固定 IP | 待手动：`devin` OAuth、`opencode auth`、v2rayNG 点连接、MAC `12:d2:e9:ee:f2:6c` 绑 `192.168.1.48` |
 | 7 | （可选）自建 GSI 构建流水线（self-hosted runner） | 讨论中 |
 
 ## 7. 历史结论（阶段 1，保留备查）
