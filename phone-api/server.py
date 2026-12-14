@@ -111,7 +111,7 @@ sleep 1.5
 input tap {XY_INPUT[0]} {XY_INPUT[1]}
 sleep 1.2
 input keyevent 279
-sleep 1
+sleep 2
 screencap -p /data/local/tmp/mid.png
 input tap {XY_SEND[0]} {XY_SEND[1]}
 sleep 0.5
@@ -175,7 +175,7 @@ class H(BaseHTTPRequestHandler):
         text = (body.get("text") or "").strip()
         if not text:
             return self._reply(400, {"error": "text required"})
-        if len(text) > 2000:
+        if len(text) > 20000:
             return self._reply(400, {"error": "text too long"})
 
         if not LOCK.acquire(timeout=45):
