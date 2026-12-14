@@ -1,0 +1,11 @@
+serverAddr = "47.108.148.243"
+serverPort = 7000
+auth.method = "token"
+auth.token = "${FRP_TOKEN}"
+
+[[proxies]]
+name = "phj110-sj-adbcap2"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 29000
+remotePort = 25557

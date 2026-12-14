@@ -49,3 +49,5 @@ ScreenShot_*.png
 raw/diag/start-tunnel.sh
 tools/downloads/*.tgz
 tools/downloads/*SHA256SUMS
+tools/downloads/frp_win.zip
+tools/downloads/frp_win/

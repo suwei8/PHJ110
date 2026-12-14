@@ -1,0 +1,27 @@
+# 手机 -> 国内 frps (47.108.148.243) — 2026-12-14 重建版
+# token 经环境变量注入，不落盘
+serverAddr = "47.108.148.243"
+serverPort = 7000
+auth.method = "token"
+auth.token = "${FRP_TOKEN}"
+
+[[proxies]]
+name = "phj110-sj-adb"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 5555
+remotePort = 25557
+
+[[proxies]]
+name = "phj110-api"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8777
+remotePort = 28777
+
+[[proxies]]
+name = "phj110-sshd"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8022
+remotePort = 28022
