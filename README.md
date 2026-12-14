@@ -117,7 +117,7 @@ D:\dev_root\PHJ110\
 | 4 | 首次开机验证（wifi / 存储 / 温度 / adb） | ✅ **已进桌面**：`boot_completed=1`、223G 可用、26.5°C、无 OPPO 包 |
 | 5 | Magisk 重新安装并授权 | ✅ 完成（App 31.1 重装，Shell policy=2，`su` 实测 uid=0） |
 | 6 | Termux + openssh + Termux:Boot（ssh 服务器化） | ✅ 完成：8022 登录 + 开机自启 + wake-lock 已重启实测（`docs\11`；12-14 重刷后 uid 变 `u0_a185`） |
-| 7 | cloudflared / v2rayNG / Devin / OpenCode（Termux 内） | ✅ 部分：**外网 SSH 改用 Cloudflare Tunnel**（`phj110-ssh.hhwpxh.com`，开机自启已验证；Tailscale 弃用）、v2rayNG 2.3.15 运行中；Devin/OpenCode 重刷后未重装，装法见 `docs\12` |
+| 7 | cloudflared / v2rayNG / Devin / OpenCode（Termux 内） | ✅ 完成：**外网 SSH 改用 Cloudflare Tunnel**（`phj110-ssh.hhwpxh.com`，开机自启已验证；Tailscale 弃用）、v2rayNG 2.3.15 运行中；Devin 3000.17.16 / OpenCode 1.17.9 已重装，**`su`(`#`) 环境可用**（`/product/bin` 经 scratch overlay 持久化，重启实测，`docs\12` 末节） |
 | 8 | （可选）AI 工具登录授权 / 路由器固定 IP | 待手动：`devin` OAuth、`opencode auth`、路由器绑固定 IP（当前 CMCC-DDD 下 `192.168.1.4`，DHCP 会变） |
 | 7 | （可选）自建 GSI 构建流水线（self-hosted runner） | 讨论中 |
 

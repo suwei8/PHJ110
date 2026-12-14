@@ -7,7 +7,8 @@
 > **2026-12-14 更新**：重刷 GSI 后 **Tailscale 已弃用**（Android App 占
 > VPN 槽位与 v2rayNG 冲突 + OAuth 登录不便），外网 SSH 改走
 > **Cloudflare Tunnel**（`cloudflared` userspace，见本文末节与 `docs\03` 末节）。
-> Termux uid 变为 `u0_a185`；Devin / OpenCode 暂未重装（装法仍适用）。
+> Termux uid 变为 `u0_a185`；**Devin / OpenCode 已于 12-14 重装**并恢复
+> `su` 环境可用（持久化方式改了，见末节）。
 
 ---
 
@@ -326,6 +327,50 @@ Chrome：未装成。无 Play 商店时官方 CDN 私有桶 403、APKMirror/APKP
 - 电脑侧经隧道 SSH 返回 `TUNNEL_SSH_OK`，`uname -m` = aarch64 ✓
 
 更完整的过程记录见 `docs\03` 「2026-12-14 04:20 外网 SSH」条。
+
+---
+
+## 13. 重刷后重装 Devin / OpenCode 与 su 持久化修正（2026-12-14）
+
+12-14 重刷 GSI 后 Termux 全量重装（uid `u0_a185`），本节为当前有效配方，
+§9/§10 中关于 `/sbin` + Magisk 模块的持久化结论已被本轮实测**部分推翻**。
+
+### 安装（均复用旧配方，一次跑通）
+
+- **Devin**：二进制来自 npm 包 `devin` 的平台版本
+  `devin@3000.17.16-linux-arm64`（registry tarball `devin-3000.17.16-linux-arm64.tgz`
+  92.7MB，抽 `package/bin/devin` 236MB 静态二进制）→ `$PREFIX/libexec/devin-real`
+  + 环境校正 wrapper → `$PREFIX/bin/devin`。
+- **OpenCode**：guysoft `opencode_1.17.9_aarch64.deb`（SHA-256 同 §4 核对值）；
+  依赖 `ripgrep`（清华源 `pkg install`）；`dpkg -i` 后把 guysoft 原版 wrapper
+  改名 `opencode-guysoft`（保留 libtagfix LD_PRELOAD），再叠我们的 wrapper。
+
+### su 环境持久化：/sbin 不可靠，改走 /mnt/scratch overlay
+
+- Magisk `su` 的 PATH：`/sbin:/product/bin:…:/system/bin:/system/xbin:…`
+- **实测**：模块 `termux_devin_path` 的 `post-fs-data.sh` 部署后**重启未执行**
+  （`/sbin` 为空；与 `docs\03` 早前"post-fs-data.d 不执行"观察一致），
+  `/sbin` 是 magisk tmpfs，只能靠每次开机重放，不可靠。
+- **可靠方案**：`/product` 是指向 `/system/product` 的符号链接，而 `/system`
+  挂了 PHH persistent overlay（upperdir=`/mnt/scratch/overlay/system/upper`，
+  独立分区 dm-12，重启保留）。把 wrapper 放进
+  `upper/product/bin/{devin,opencode}`，重启后出现在 `/product/bin/`（su PATH
+  第 2 位）。
+- 注意两个坑：
+  1. overlay 挂载时直接写 upper，**已缓存的目录不会看到新文件**
+     （dcache 不失效）——写进去后要**重启一次**才生效；
+  2. 放进去的文件要 `chmod 755` + `chcon u:object_r:system_file:s0`。
+- wrapper 同步两处改进：chown 目标 uid 改为动态
+  `stat -c %u /data/data/com.termux`（Termux 重装换 uid 不用再改脚本）；
+  脚本须为 **LF 行尾**（CRLF 会让 `#!/system/bin/sh` 解释器找不到，报 126）。
+
+### 验收（2026-12-14 15:0x，重启后）
+
+```
+Termux 普通 shell : devin 3000.17.16 / opencode 1.17.9
+su -c / "#" 环境  : command -v → /product/bin/{devin,opencode}，版本同上
+Termux:Boot       : sshd + cloudflared 重启后自动拉起
+```
 
 ---
 
