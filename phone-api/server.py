@@ -34,21 +34,24 @@ XY_INPUT = (329, 1465)
 XY_SEND = (658, 943)
 
 
-def load_token():
-    tok = os.environ.get("API_TOKEN")
-    if tok:
-        return tok
+def load_tokens():
+    """多 token 支持：env API_TOKEN 或 ~/.phone-api.env 里 API_TOKEN=a,b,c
+    （也允许 API_TOKEN_2/API_TOKEN_3 行）；返回集合。"""
+    out = set()
+    for src in [os.environ.get("API_TOKEN", "")]:
+        out.update(t.strip() for t in src.split(",") if t.strip())
     try:
         for line in open(ENV_FILE):
-            m = re.match(r"\s*(?:export\s+)?API_TOKEN=(.+)", line)
+            m = re.match(r"\s*(?:export\s+)?API_TOKEN(?:_\d+)?=(.+)", line)
             if m:
-                return m.group(1).strip().strip('"').strip("'")
+                v = m.group(1).strip().strip('"').strip("'")
+                out.update(t.strip() for t in v.split(",") if t.strip())
     except OSError:
         pass
-    return None
+    return out
 
 
-TOKEN = load_token()
+TOKENS = load_tokens()
 
 
 def run(cmd, timeout=30):
@@ -134,7 +137,8 @@ class H(BaseHTTPRequestHandler):
         pass
 
     def _auth(self):
-        return TOKEN and self.headers.get("Authorization") == f"Bearer {TOKEN}"
+        h = self.headers.get("Authorization", "")
+        return h.startswith("Bearer ") and h[7:] in TOKENS
 
     def _reply(self, code, obj=None, raw=None, ctype="application/json"):
         body = raw if raw is not None else json.dumps(obj or {}).encode()
@@ -194,7 +198,7 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    if not TOKEN:
+    if not TOKENS:
         raise SystemExit("API_TOKEN missing (env or ~/.phone-api.env)")
     print(f"phone-api on 127.0.0.1:{PORT}")
     ThreadingHTTPServer(("127.0.0.1", PORT), H).serve_forever()
