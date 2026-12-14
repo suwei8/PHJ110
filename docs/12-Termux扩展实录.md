@@ -3,6 +3,11 @@
 > 2026-12-13 实测：在 `docs\11` 的 Termux（openssh）基础上，装齐
 > **Devin CLI、OpenCode、Tailscale、v2rayNG**，重启后全部自启可用。
 > 节点链接、Tailscale 授权链接、SOCKS5 密码等凭据**不在本仓库记录**。
+>
+> **2026-12-14 更新**：重刷 GSI 后 **Tailscale 已弃用**（Android App 占
+> VPN 槽位与 v2rayNG 冲突 + OAuth 登录不便），外网 SSH 改走
+> **Cloudflare Tunnel**（`cloudflared` userspace，见本文末节与 `docs\03` 末节）。
+> Termux uid 变为 `u0_a185`；Devin / OpenCode 暂未重装（装法仍适用）。
 
 ---
 
@@ -12,7 +17,7 @@
 |---|---|---|---|
 | Devin CLI | `3000.17.16 (fd34b432f577)` | npm `devin` 的 linux-arm64 静态二进制 | ✅ `devin --version` / `version` / `--help` |
 | OpenCode | `1.17.9` | `guysoft/opencode-termux` 的 `.deb`（native bionic） | ✅ `opencode --version` |
-| Tailscale | `1.106.5-dev20261124` | `bropines/tailscale-termux-cli` 的 `.deb`（patched，userspace） | ✅ 节点 `phj110` @ `100.115.241.11` |
+| Tailscale | `1.106.5-dev20261124` | `bropines/tailscale-termux-cli` 的 `.deb`（patched，userspace） | ❌ **已弃用（12-14）**，改用 Cloudflare Tunnel（见末节） |
 | v2rayNG | `2.3.15` | `2dust/v2rayNG` GitHub arm64 APK | ✅ 已装，KR 节点已导入（待手点连接） |
 | 基础工具 | Node `v26.14.0`、npm `12.2.3`、ripgrep `16.0.0`、git `2.56.1` | Termux 清华镜像 | ✅ |
 
@@ -98,7 +103,10 @@ SIGKILL 掉进程，Termux 侧靠 wake-lock + 前台会话缓解。
 
 ---
 
-## 5. Tailscale（Termux userspace）
+## 5. Tailscale（Termux userspace）—— 已弃用（2026-12-14）
+
+> **弃用**：Android 上系统 VPN 只有一个槽位，Tailscale 与 v2rayNG 冲突；
+> 外网 SSH 已改走 Cloudflare Tunnel（见末节）。以下内容仅作存档。
 
 官方静态构建在 Termux 上有崩溃报告（`exit 2 / fault 0x0`），
 用 `bropines/tailscale-termux-cli` 的 patched 构建（其上游 1.104+
@@ -286,6 +294,40 @@ Chrome：未装成。无 Play 商店时官方 CDN 私有桶 403、APKMirror/APKP
 挡自动化；Aurora Store 匿名登录被 Google 按 VPN/机房 IP 拒
 （“你在使⽤VPN或Tor吗”），用户改走谷歌账号登录又删除了 Aurora，
 此事先放着，回头另行处理（官方包或用户登录二选一）。
+
+## 12. 远程 SSH：Cloudflare Tunnel（替代 Tailscale，2026-12-14）
+
+**选型原因**：Tailscale App 占 Android 唯一 VPN 槽位（与 v2rayNG 冲突），
+且登录要走 Google/OAuth。`cloudflared` 是 userspace 出向进程，不占 VPN
+槽位，与 v2rayNG 共存。
+
+### 部署（Termux，uid `u0_a185`）
+
+| 项 | 值 |
+|---|---|
+| 隧道 | 复用既有隧道 `phj110`（`0e62430f-67f7-40a5-b216-e7f57884930c`），token 模式 |
+| cloudflared | Termux 包 `2026.12.0`（`pkg install cloudflared`） |
+| `~/start-tunnel.sh` | `cloudflared tunnel --no-autoupdate run --token <TOKEN>`（含凭据，700，**不入 git**） |
+| `~/start-all.sh` | 幂等补起 `sshd` + `cloudflared` |
+| `~/.termux/boot/10-sshd.sh` | 开机自启：`termux-wake-lock` + `start-all.sh` + `sshd -D` |
+| 日志 | `~/cloudflared.log` |
+
+### 访问方式
+
+- 外网：`ssh u0_a185@phj110-ssh.hhwpxh.com`（电脑侧 ssh config 里
+  `ProxyCommand cloudflared access ssh --hostname %h` + Service Token）
+- 局域网：`ssh -p 8022 u0_a185@<LAN IP>`（DHCP，IP 会变）
+- sshd 只校验密码，用户名随意（密码同各节点 `sw`）
+
+### 实测（2026-12-14）
+
+- `Registered tunnel connection`（lax12 / quic）；Wi-Fi 切换期间 quic
+  重拨几次后自动恢复，无需干预
+- 电脑侧经隧道 SSH 返回 `TUNNEL_SSH_OK`，`uname -m` = aarch64 ✓
+
+更完整的过程记录见 `docs\03` 「2026-12-14 04:20 外网 SSH」条。
+
+---
 
 ## 8. 待办（手动）
 

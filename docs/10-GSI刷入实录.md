@@ -149,7 +149,7 @@ USB 设备为 `22D9:2769`（PHJ110），**新系统默认开启 adb**（userdebu
    `su -c id` = `uid=0(root)`；
 3. Termux（F-Droid）+ openssh + Termux:Boot + wake-lock；
 4. Debian arm64 chroot（proot-distro）或直接 Termux 跑服务；
-5. Tailscale（远程 SSH）；
+5. Tailscale（远程 SSH）—— 后改为 Cloudflare Tunnel（cloudflared，见 `docs\03` 12-14 条）；
 6. 验证相机/蓝牙/传感器等 —— GSI 下相机大概率不可用（原厂 camera HAL 绑定）。
 
 ---

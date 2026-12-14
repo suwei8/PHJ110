@@ -3,6 +3,11 @@
 > 2026-12-13 实测：在 LineageOS 20 GSI（已解锁 + Magisk root）上装 Termux，
 > 配 openssh（8022 端口、密钥登录）+ Termux:Boot 开机自启 + wake-lock，
 > **重启后不打开 Termux 也能直接 SSH 登录**。
+>
+> **2026-12-14 更新**：重刷 GSI 后 Termux 重装，uid 变为 **`u0_a185`**
+> （本文中的 `u0_a183`/`192.168.1.48` 为当时快照）；外网 SSH 改走
+> **Cloudflare Tunnel**（`phj110-ssh.hhwpxh.com`，Tailscale 已弃用），
+> 最新部署与验证见 `docs\03` 末节与 `docs\12` 末节。
 
 ---
 

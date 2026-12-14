@@ -3,21 +3,21 @@
 > **目标**：免拆机解锁 bootloader → Magisk root → 刷 Treble GSI，最终作为 **24h 挂机的 APK 调试机 / 小型 Linux 服务器**使用。
 >
 > **当前阶段**：**解锁 ✅ + Magisk root ✅ 已完成**，进入 **GSI / 服务器化** 阶段。
-> 最后更新：2026-12-13
+> 最后更新：2026-12-14
 
 | 关键文档 | 说明 |
 |---|---|
 | [`docs\09-解锁与Root实录.md`](docs/09-解锁与Root实录.md) | ★ **可复现的完整配方**（备份 → RPMB 镜像 → seccfg → 解锁 → Magisk），接手先读 |
 | [`docs\10-GSI刷入实录.md`](docs/10-GSI刷入实录.md) | ★ GSI 刷写实录（LineageOS 20 / fastbootd / `-w` 坑 / 首启验证 / 回滚） |
 | [`docs\11-Termux服务器化实录.md`](docs/11-Termux服务器化实录.md) | ★ Termux 服务器化（openssh 8022 / 密钥登录 / 开机自启 / 重启实测） |
-| [`docs\12-Termux扩展实录.md`](docs/12-Termux扩展实录.md) | ★ Devin / OpenCode / Tailscale / v2rayNG 在 Termux 的装法与坑（凭据不入仓库） |
+| [`docs\12-Termux扩展实录.md`](docs/12-Termux扩展实录.md) | ★ Devin / OpenCode / cloudflared / v2rayNG 在 Termux 的装法与坑（Tailscale 已弃用；凭据不入仓库） |
 | [`docs\03-操作日志.md`](docs/03-操作日志.md) | 全部实测命令与结果（断点续做依据） |
 | [`docs\08-移交文档-2026-12-12.md`](docs/08-移交文档-2026-12-12.md) | 环境重建、脚本清单、踩坑记录 |
 | [`docs\05-解锁可行性结论.md`](docs/05-解锁可行性结论.md) | 历史：为什么一开始所有免费路线都被判死（已被 12-13 的实证推翻） |
 
 ---
 
-## 1. 设备现状（2026-12-13）
+## 1. 设备现状（2026-12-14）
 
 | 项 | 值 |
 |---|---|
@@ -27,6 +27,8 @@
 | 系统 | **LineageOS 20 GSI（Android 13 / `tdgsi_arm64_ab`）**，槽位 **b**；原厂 vendor/odm/system_ext 保留 |
 | Bootloader | **已解锁**：`ro.boot.flash.locked=0`、`verifiedbootstate=orange`、`fastbootd unlocked: yes` |
 | Root | Magisk v31.1 已恢复：App 重装，`policies` 里 Shell=`policy=2`，`su -c id` → `uid=0(root)`（2026-12-13 13:06） |
+| Termux | uid `u0_a185`（12-14 重刷后重装，旧文档的 `u0_a183`/`u0_a244` 作废）；sshd `:8022` 密码登录 |
+| 远程 SSH | **Cloudflare Tunnel**（12-14 起，**弃用 Tailscale**）：手机 Termux 跑 `cloudflared`，电脑侧 `ssh u0_a185@phj110-ssh.hhwpxh.com`（ProxyCommand `cloudflared access ssh`）；局域网直连 `ssh -p 8022 u0_a185@<LAN IP>` |
 | preloader | 补丁版（硬锁标志清零），原版在 `raw\boot1_backup.bin` |
 | seccfg | `lock_state=3`、`dm_verity=1`，SEJ V4 硬件 keyed 摘要有效 |
 | RPMB boot-info | region 0 block `0x1DC..0x1DF`，镜像 `+0xC=3`（非 1 → LK 不回锁） |
@@ -114,9 +116,9 @@ D:\dev_root\PHJ110\
 | 3 | fastbootd：删 `my_*` 逻辑分区 + resize + 刷 GSI + 关 verity | ✅ 完成（`-w` 不被 OPPO fastbootd 支持，改用恢复模式格式化 /data） |
 | 4 | 首次开机验证（wifi / 存储 / 温度 / adb） | ✅ **已进桌面**：`boot_completed=1`、223G 可用、26.5°C、无 OPPO 包 |
 | 5 | Magisk 重新安装并授权 | ✅ 完成（App 31.1 重装，Shell policy=2，`su` 实测 uid=0） |
-| 6 | Termux + openssh + Termux:Boot（ssh 服务器化） | ✅ 完成：8022 密钥登录 + 开机自启 + wake-lock 已重启实测（`docs\11`） |
-| 7 | Devin / OpenCode / Tailscale / v2rayNG（Termux 内） | ✅ 完成：Devin 3000.17.16、OpenCode 1.17.9、Tailscale 节点 `phj110@100.115.241.11`（含开机自启）、v2rayNG 2.3.15 节点已导入（`docs\12`） |
-| 8 | （可选）AI 工具登录授权 / 路由器固定 IP | 待手动：`devin` OAuth、`opencode auth`、v2rayNG 点连接、MAC `12:d2:e9:ee:f2:6c` 绑 `192.168.1.48` |
+| 6 | Termux + openssh + Termux:Boot（ssh 服务器化） | ✅ 完成：8022 登录 + 开机自启 + wake-lock 已重启实测（`docs\11`；12-14 重刷后 uid 变 `u0_a185`） |
+| 7 | cloudflared / v2rayNG / Devin / OpenCode（Termux 内） | ✅ 部分：**外网 SSH 改用 Cloudflare Tunnel**（`phj110-ssh.hhwpxh.com`，开机自启已验证；Tailscale 弃用）、v2rayNG 2.3.15 运行中；Devin/OpenCode 重刷后未重装，装法见 `docs\12` |
+| 8 | （可选）AI 工具登录授权 / 路由器固定 IP | 待手动：`devin` OAuth、`opencode auth`、路由器绑固定 IP（当前 CMCC-DDD 下 `192.168.1.4`，DHCP 会变） |
 | 7 | （可选）自建 GSI 构建流水线（self-hosted runner） | 讨论中 |
 
 ## 7. 历史结论（阶段 1，保留备查）
