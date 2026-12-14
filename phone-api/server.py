@@ -111,8 +111,12 @@ done
 sleep 1.5
 input tap {XY_CHAT1[0]} {XY_CHAT1[1]}
 sleep 1.5
+# 输入框可能被「无法连接服务器」横幅挡住：点两下 + 验证键盘弹起，否则重试
 input tap {XY_INPUT[0]} {XY_INPUT[1]}
-sleep 1.2
+sleep 0.8
+input tap {XY_INPUT[0]} {XY_INPUT[1]}
+sleep 1
+dumpsys input_method | grep -q 'mInputShown=true' || {{ input tap {XY_INPUT[0]} {XY_INPUT[1]}; sleep 1.2; }}
 input keyevent 279
 sleep 2
 screencap -p /data/local/tmp/mid.png
